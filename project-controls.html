@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMON GROUP | Project Controls</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--navy:#091725;--navy2:#12283b;--gold:#c9a45c;
+--gold2:#e2c787;--white:#fff;--ink:#182635;
+--muted:#66727e;--light:#f5f6f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Vazirmatn,sans-serif;color:var(--ink);line-height:1.8;background:#fff}
+body.fa{font-family:Vazirmatn,sans-serif;direction:rtl;text-align:right}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:2px solid var(--gold);box-shadow:0 5px 24px #0917250b}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{display:block;width:150px;height:72px;object-fit:contain}
+nav{display:flex;align-items:center;gap:24px}
+nav a{font-size:13px;font-weight:700;color:var(--navy);transition:.2s}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{background:#fff;color:var(--navy);border:1px solid var(--gold);padding:8px 13px;border-radius:3px;font-weight:700}
+.menu-button{display:none}
+
+/* DROPDOWN */
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.dropdown-toggle{display:inline-block;padding:30px 0}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border-top:3px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.14);padding:8px 0;z-index:1000}
+.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:11px 18px;color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap}
+.dropdown-menu a:hover{background:#f7f5ef;color:#a47c32}
+body.fa .dropdown-menu{left:auto;right:0;text-align:right}
+
+/* PAGE HERO */
+.page-hero{
+background:linear-gradient(120deg,#091725,#19334a);
+color:#fff;padding:82px 20px 76px;
+border-bottom:4px solid var(--gold);
+}
+.page-hero .container{max-width:1000px}
+.eyebrow{color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:2px}
+.page-hero h1{font-size:clamp(32px,5vw,48px);line-height:1.4;margin:15px 0}
+.page-hero p{color:#d0d9e1;font-size:16px;max-width:800px}
+body.fa .eyebrow{letter-spacing:0}
+
+/* COMMON CONTENT */
+section{padding:75px 0}
+.section-heading{text-align:center;max-width:800px;margin:0 auto 42px}
+.section-heading span{color:#a47c32;font-size:13px;font-weight:700}
+.section-heading h2{color:var(--navy);font-size:clamp(26px,4vw,36px);line-height:1.5;margin:8px 0 12px}
+.section-heading p{color:var(--muted);font-size:15px}
+.intro-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center}
+.intro-copy h2{color:var(--navy);font-size:29px;line-height:1.5;margin-bottom:16px}
+.intro-copy p{color:var(--muted);margin-bottom:14px}
+.intro-panel{background:var(--navy);color:#fff;padding:32px;border-top:4px solid var(--gold)}
+.intro-panel h3{color:var(--gold2);font-size:21px;margin-bottom:14px}
+.intro-panel ul{padding-inline-start:20px}
+.intro-panel li{margin:8px 0;color:#d4dde5}
+
+/* SCOPE */
+.scope{background:var(--light)}
+.scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scope-card{background:#fff;padding:27px 23px;border-bottom:3px solid var(--gold);box-shadow:0 8px 30px #0a1e300d}
+.scope-card .number{font-size:25px;font-weight:800;color:var(--gold)}
+.scope-card h3{color:var(--navy);font-size:17px;margin:8px 0}
+.scope-card p{color:var(--muted);font-size:14px}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.process-item{border:1px solid #e4e8eb;padding:22px 18px;background:#fff}
+.process-item strong{display:block;color:var(--gold);font-size:23px;margin-bottom:8px}
+.process-item h3{color:var(--navy);font-size:16px;margin-bottom:7px}
+.process-item p{font-size:13px;color:var(--muted)}
+
+/* INDUSTRIES */
+.industries{background:var(--navy);color:#fff}
+.industries .section-heading h2{color:#fff}
+.industries .section-heading p{color:#c3ccd4}
+.industry-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:13px}
+.industry-tags span{padding:12px 22px;border:1px solid #c9a45c80;color:var(--gold2);font-size:14px}
+
+/* CTA */
+.contact{background:#fff}
+.contact-panel{background:var(--navy);padding:45px 30px;text-align:center;color:#fff;border-top:4px solid var(--gold)}
+.contact-panel h2{font-size:clamp(25px,4vw,32px);margin-bottom:12px}
+.contact-panel p{color:#c6d0d9;max-width:720px;margin:0 auto 22px}
+.contact-link{display:inline-block;padding:11px 22px;border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:14px;transition:.2s}
+.contact-link:hover{background:var(--gold);color:var(--navy)}
+
+/* FOOTER */
+footer{background:#fff;color:var(--ink);padding:38px 0 20px;border-top:2px solid var(--gold)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-bottom:25px}
+.footer-logo img{width:145px;height:75px;object-fit:contain}
+.footer-description{max-width:520px;color:#526170;font-size:13px}
+.footer-social{display:flex;gap:12px;flex-wrap:wrap}
+.footer-social a{font-size:13px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold)}
+.copyright{border-top:1px solid #e5e5e5;padding-top:17px;color:#687581;text-align:center;font-size:12px}
+
+/* RESPONSIVE */
+body.fa nav{direction:rtl}
+@media(max-width:900px){
+.header-inner{flex-wrap:wrap;padding:9px 0}
+.brand img{width:130px}
+.menu-button{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+nav.open{display:flex}
+nav a{padding:10px 5px;border-top:1px solid #09172512}
+.nav-dropdown{display:block;width:100%}
+.dropdown-toggle{display:block;padding:12px 5px}
+.dropdown-menu{position:static;display:none;width:100%;min-width:0;box-shadow:none;border:0;padding:0}
+.nav-dropdown:focus-within .dropdown-menu,.nav-dropdown.open .dropdown-menu{display:block}
+.dropdown-menu a{padding:10px 25px}
+.intro-layout{grid-template-columns:1fr;gap:25px}
+.scope-grid{grid-template-columns:repeat(2,1fr)}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+.footer-inner{flex-wrap:wrap}
+}
+@media(max-width:600px){
+.page-hero{padding:55px 15px}
+section{padding:60px 0}
+.scope-grid,.process-grid{grid-template-columns:1fr}
+.footer-inner{flex-direction:column;align-items:flex-start}
+.footer-social{gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+<nav id="mainNav">
+<a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+<div class="nav-dropdown">
+<a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+<div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a>
+<div class="dropdown-menu">
+<a href="oil-gas.html" data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</a>
+<a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a>
+<a href="civil-projects.html" data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</a>
+<a href="roads-water.html" data-en="Roads & Water" data-fa="راه و انتقال آب">Roads & Water</a>
+</div>
+</div>
+<a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
+</nav>
+<div class="header-actions">
+<button class="language-button" id="languageButton" type="button">فارسی</button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="page-hero">
+<div class="container">
+<span class="eyebrow" data-en="RAMON GROUP | INTERNATIONAL PROJECT SERVICES" data-fa="گروه رامون | خدمات بین‌المللی پروژه">RAMON GROUP | INTERNATIONAL PROJECT SERVICES</span>
+<h1 data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</h1>
+<p data-en="Integrated project control solutions to monitor performance, manage time and cost, measure progress and support informed management decisions." data-fa="راهکارهای یکپارچه کنترل پروژه برای پایش عملکرد، مدیریت زمان و هزینه، سنجش پیشرفت و پشتیبانی از تصمیم‌گیری‌های مدیریتی.">Integrated project control solutions to monitor performance, manage time and cost, measure progress and support informed management decisions.</p>
+</div>
+</section>
+
+<section>
+<div class="container intro-layout">
+<div class="intro-copy">
+<h2 data-en="Turning Project Data into Management Insight" data-fa="تبدیل داده‌های پروژه به بینش مدیریتی">Turning Project Data into Management Insight</h2>
+<p data-en="Project Controls is a structured management discipline that helps project teams understand where a project stands, compare actual performance with approved plans, identify deviations and take corrective action." data-fa="کنترل پروژه یک نظام مدیریتی ساختاریافته است که به تیم پروژه کمک می‌کند وضعیت واقعی پروژه را بشناسد، عملکرد را با برنامه مصوب مقایسه کند، انحرافات را شناسایی کند و اقدامات اصلاحی مناسب را انجام دهد.">Project Controls is a structured management discipline that helps project teams understand where a project stands, compare actual performance with approved plans, identify deviations and take corrective action.</p>
+<p data-en="RAMON GROUP supports project owners, consultants and contractors with practical project control processes, reliable reporting and performance analysis throughout the project lifecycle." data-fa="گروه رامون با ارائه فرآیندهای کاربردی کنترل پروژه، گزارش‌دهی قابل اتکا و تحلیل عملکرد، از کارفرمایان، مشاوران و پیمانکاران در طول چرخه عمر پروژه پشتیبانی می‌کند.">RAMON GROUP supports project owners, consultants and contractors with practical project control processes, reliable reporting and performance analysis throughout the project lifecycle.</p>
+</div>
+<div class="intro-panel">
+<h3 data-en="Our Focus" data-fa="محورهای تمرکز ما">Our Focus</h3>
+<ul>
+<li data-en="Reliable project performance information" data-fa="اطلاعات قابل اتکای عملکرد پروژه">Reliable project performance information</li>
+<li data-en="Early identification of risks and deviations" data-fa="شناسایی زودهنگام ریسک‌ها و انحرافات">Early identification of risks and deviations</li>
+<li data-en="Integrated time and cost monitoring" data-fa="پایش یکپارچه زمان و هزینه">Integrated time and cost monitoring</li>
+<li data-en="Clear reports for management decisions" data-fa="گزارش‌های شفاف برای تصمیم‌گیری مدیریت">Clear reports for management decisions</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="scope">
+<div class="container">
+<div class="section-heading">
+<span data-en="OUR CAPABILITIES" data-fa="توانمندی‌های ما">OUR CAPABILITIES</span>
+<h2 data-en="Project Controls Services" data-fa="خدمات کنترل پروژه">Project Controls Services</h2>
+<p data-en="A coordinated set of services designed to provide visibility and control over project performance." data-fa="مجموعه‌ای هماهنگ از خدمات برای ایجاد شفافیت و کنترل بر عملکرد پروژه.">A coordinated set of services designed to provide visibility and control over project performance.</p>
+</div>
+<div class="scope-grid">
+
+<div class="scope-card">
+<div class="number">01</div>
+<h3 data-en="Project Performance Monitoring" data-fa="پایش عملکرد پروژه">Project Performance Monitoring</h3>
+<p data-en="Monitoring project status, identifying deviations and tracking corrective actions against approved targets." data-fa="پایش وضعیت پروژه، شناسایی انحرافات و پیگیری اقدامات اصلاحی در مقایسه با اهداف مصوب.">Monitoring project status, identifying deviations and tracking corrective actions against approved targets.</p>
+</div>
+
+<div class="scope-card">
+<div class="number">02</div>
+<h3 data-en="Progress Measurement" data-fa="سنجش و اندازه‌گیری پیشرفت">Progress Measurement</h3>
+<p data-en="Developing progress measurement methods, physical progress rules and progress reporting structures." data-fa="تدوین روش‌های اندازه‌گیری پیشرفت، قواعد پیشرفت فیزیکی و ساختارهای گزارش‌دهی پیشرفت.">Developing progress measurement methods, physical progress rules and progress reporting structures.</p>
+</div>
+
+<div class="scope-card">
+<div class="number">03</div>
+<h3 data-en="Cost Control" data-fa="کنترل هزینه">Cost Control</h3>
+<p data-en="Monitoring budgets, commitments, actual costs and cost trends to support financial control." data-fa="پایش بودجه، تعهدات، هزینه‌های واقعی و روند هزینه‌ها برای پشتیبانی از کنترل مالی پروژه.">Monitoring budgets, commitments, actual costs and cost trends to support financial control.</p>
+</div>
+
+<div class="scope-card">
+<div class="number">04</div>
+<h3 data-en="Earned Value Management" data-fa="مدیریت ارزش کسب‌شده">Earned Value Management</h3>
+<p data-en="Applying EVM indicators to evaluate schedule and cost performance and forecast project outcomes." data-fa="به‌کارگیری شاخص‌های ارزش کسب‌شده برای ارزیابی عملکرد زمان و هزینه و پیش‌بینی نتایج پروژه.">Applying EVM indicators to evaluate schedule and cost performance and forecast project outcomes.</p>
+</div>
+
+<div class="scope-card">
+<div class="number">05</div>
+<h3 data-en="Management Reporting" data-fa="گزارش‌دهی مدیریتی">Management Reporting</h3>
+<p data-en="Preparing periodic reports, progress summaries, performance indicators and executive dashboards." data-fa="تهیه گزارش‌های دوره‌ای، خلاصه وضعیت پیشرفت، شاخص‌های عملکرد و داشبوردهای مدیریتی.">Preparing periodic reports, progress summaries, performance indicators and executive dashboards.</p>
+</div>
+
+<div class="scope-card">
+<div class="number">06</div>
+<h3 data-en="Risk & Deviation Analysis" data-fa="تحلیل ریسک و انحرافات">Risk & Deviation Analysis</h3>
+<p data-en="Reviewing project trends, highlighting potential impacts and supporting timely management actions." data-fa="بررسی روندهای پروژه، مشخص‌کردن پیامدهای احتمالی و پشتیبانی از اقدامات به‌موقع مدیریتی.">Reviewing project trends, highlighting potential impacts and supporting timely management actions.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-heading">
+<span data-en="HOW WE WORK" data-fa="رویکرد اجرایی ما">HOW WE WORK</span>
+<h2 data-en="An Integrated Control Cycle" data-fa="چرخه یکپارچه کنترل پروژه">An Integrated Control Cycle</h2>
+<p data-en="A consistent process connects planning, measurement, analysis and management action." data-fa="یک فرآیند منسجم، برنامه‌ریزی، اندازه‌گیری، تحلیل و اقدام مدیریتی را به یکدیگر متصل می‌کند.">A consistent process connects planning, measurement, analysis and management action.</p>
+</div>
+<div class="process-grid">
+<div class="process-item">
+<strong>01</strong>
+<h3 data-en="Establish the Baseline" data-fa="تعیین خط مبنا">Establish the Baseline</h3>
+<p data-en="Define approved targets, control structures and measurement criteria." data-fa="تعیین اهداف مصوب، ساختارهای کنترلی و معیارهای اندازه‌گیری.">Define approved targets, control structures and measurement criteria.</p>
+</div>
+<div class="process-item">
+<strong>02</strong>
+<h3 data-en="Measure Performance" data-fa="اندازه‌گیری عملکرد">Measure Performance</h3>
+<p data-en="Collect actual progress, cost and performance information." data-fa="جمع‌آوری اطلاعات واقعی پیشرفت، هزینه و عملکرد.">Collect actual progress, cost and performance information.</p>
+</div>
+<div class="process-item">
+<strong>03</strong>
+<h3 data-en="Analyze Variances" data-fa="تحلیل انحرافات">Analyze Variances</h3>
+<p data-en="Compare actual results with plans and identify emerging trends." data-fa="مقایسه نتایج واقعی با برنامه‌ها و شناسایی روندهای در حال شکل‌گیری.">Compare actual results with plans and identify emerging trends.</p>
+</div>
+<div class="process-item">
+<strong>04</strong>
+<h3 data-en="Report & Act" data-fa="گزارش‌دهی و اقدام">Report & Act</h3>
+<p data-en="Communicate findings and support corrective management decisions." data-fa="ارائه نتایج و پشتیبانی از تصمیم‌های اصلاحی مدیریت.">Communicate findings and support corrective management decisions.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="industries">
+<div class="container">
+<div class="section-heading">
+<span data-en="INDUSTRY EXPERIENCE" data-fa="حوزه‌های صنعتی">INDUSTRY EXPERIENCE</span>
+<h2 data-en="Project Controls Across Industries" data-fa="کنترل پروژه در صنایع مختلف">Project Controls Across Industries</h2>
+<p data-en="Project control methods adapted to the needs and complexity of different project environments." data-fa="روش‌های کنترل پروژه متناسب با نیازها و پیچیدگی محیط‌های مختلف پروژه.">Project control methods adapted to the needs and complexity of different project environments.</p>
+</div>
+<div class="industry-tags">
+<span data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</span>
+<span data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</span>
+<span data-en="Refinery" data-fa="پالایشگاه">Refinery</span>
+<span data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</span>
+<span data-en="Roads & Infrastructure" data-fa="راه و زیرساخت">Roads & Infrastructure</span>
+<span data-en="Water Transmission" data-fa="انتقال آب">Water Transmission</span>
+</div>
+</div>
+</section>
+
+<section class="contact">
+<div class="container">
+<div class="contact-panel">
+<h2 data-en="Need Project Controls Support?" data-fa="به خدمات کنترل پروژه نیاز دارید؟">Need Project Controls Support?</h2>
+<p data-en="Contact RAMON GROUP to discuss your project requirements and explore suitable project control solutions." data-fa="برای بررسی نیازهای پروژه و انتخاب راهکار مناسب کنترل پروژه با گروه رامون در ارتباط باشید.">Contact RAMON GROUP to discuss your project requirements and explore suitable project control solutions.</p>
+<a class="contact-link" href="contact.html" data-en="Contact Us" data-fa="تماس با ما">Contact Us</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-inner">
+<a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+<p class="footer-description" data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training." data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training.</p>
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/ramin-mehdizadeh-634a57381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a>
+<a href="https://wa.me/989129439104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+</div>
+<div class="copyright" data-en="© 2026 RAMON GROUP. All Rights Reserved." data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.">© 2026 RAMON GROUP. All Rights Reserved.</div>
+</div>
+</footer>
+
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+let currentLanguage='en';
+
+function setLanguage(language){
+currentLanguage=language;
+document.documentElement.lang=language;
+document.documentElement.dir=language==='fa'?'rtl':'ltr';
+document.body.classList.toggle('fa',language==='fa');
+document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+language);
+});
+languageButton.textContent=language==='en'?'فارسی':'English';
+document.title=language==='en'
+?'RAMON GROUP | Project Controls'
+:'گروه رامون | کنترل پروژه';
+}
+
+languageButton.addEventListener('click',()=>{
+setLanguage(currentLanguage==='en'?'fa':'en');
+});
+menuButton.addEventListener('click',()=>{
+mainNav.classList.toggle('open');
+});
+mainNav.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>{
+mainNav.classList.remove('open');
+});
+});
+setLanguage('en');
+</script>
+
+</body>
+</html>
