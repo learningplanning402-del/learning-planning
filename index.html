@@ -496,11 +496,24 @@ section{padding:65px 0}
   box-shadow: 0 5px 18px rgba(0,0,0,.25);
 }
 
+.instructor-photo {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #e2c787;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+  flex-shrink: 0;
+}
+
 .instructor-photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   display: block;
+  transform: none;
 }
 .instructor-info h3 {
   margin: 12px 0;
