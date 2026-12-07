@@ -463,6 +463,129 @@ section{padding:65px 0}
 .footer-inner{flex-direction:column;align-items:flex-start}
 .footer-social{gap:15px}
 }
+ 
+/* INSTRUCTORS */
+.instructors {
+  padding: 90px 20px;
+  background: #f7f7f5;
+  color: #17243a;
+}
+
+.instructor-card {
+  max-width: 950px;
+  margin: 35px auto 0;
+  background: #fff;
+  border: 1px solid #d9c18e;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,.07);
+}
+
+.instructor-profile {
+  padding: 35px;
+  background: linear-gradient(120deg, #091725, #19334a);
+  color: #fff;
+}
+
+.instructor-info h3 {
+  margin: 12px 0;
+  font-size: 27px;
+  color: #e2c787;
+}
+
+.instructor-role {
+  color: #e2c787;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.instructor-title {
+  color: #d5dce2;
+  margin: 0;
+}
+
+.instructor-content {
+  padding: 32px 35px;
+  line-height: 2;
+}
+
+.instructor-content h4 {
+  color: #a47d31;
+  font-size: 18px;
+  margin: 22px 0 8px;
+}
+
+.instructor-content p {
+  color: #4c5965;
+  margin: 0 0 15px;
+}
+
+.instructor-content ul {
+  padding-inline-start: 22px;
+  color: #4c5965;
+}
+
+.instructor-content li {
+  margin-bottom: 5px;
+}
+
+.instructor-more {
+  margin-top: 30px;
+  border-top: 1px solid #e8dfcc;
+  padding-top: 22px;
+}
+
+.instructor-more summary {
+  cursor: pointer;
+  color: #a47d31;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 10px 0;
+}
+
+.instructor-more summary:hover {
+  color: #17243a;
+}
+
+.resume-details {
+  padding-top: 15px;
+  animation: resumeOpen .35s ease;
+}
+
+@keyframes resumeOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:600px) {
+  .instructors {
+    padding: 65px 15px;
+  }
+
+  .instructor-profile {
+    padding: 25px 22px;
+  }
+
+  .instructor-info h3 {
+    font-size: 22px;
+  }
+
+  .instructor-content {
+    padding: 22px;
+  }
+
+  .instructor-content h4 {
+    font-size: 16px;
+  }
+}
+
 </style>
 </head>
 
