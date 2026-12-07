@@ -84,118 +84,31 @@ border-radius:3px;
 font-weight:700;
 }
 .menu-button{display:none}
+/* HERO - STATIC BACKGROUND */
+.hero {
+  position: relative;
+  width: 100%;
+  height: min(78vh, 760px);
+  min-height: 500px;
+  overflow: hidden;
+  background: #101c2e;
+}
 
-/* HERO SLIDER */
-.hero{
-height:min(78vh,760px);
-min-height:640px;
-position:relative;
-overflow:hidden;
-background:var(--navy);
-isolation:isolate;
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-.slides,.slide{position:absolute;inset:0}
-.slide{
-opacity:0;
-visibility:hidden;
-transition:opacity 1s ease,visibility 1s;
-}
-.slide.active{opacity:1;visibility:visible}
-.slide img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
-}
-.hero:after{
-content:"";
-position:absolute;
-inset:0;
-z-index:1;
-background:linear-gradient(90deg,rgba(5,17,29,.93),rgba(5,17,29,.68) 58%,rgba(5,17,29,.22));
-}
-body.fa .hero:after{
-background:linear-gradient(-90deg,rgba(5,17,29,.93),rgba(5,17,29,.68) 58%,rgba(5,17,29,.22));
-}
-.hero-content{
-position:relative;
-z-index:2;
-height:100%;
-min-height:640px;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:flex-start;
-color:#fff;
-padding-top:25px;
-padding-bottom:65px;
-}
-.eyebrow{
-color:var(--gold2);
-font-size:12px;
-font-weight:800;
-letter-spacing:3px;
-text-transform:uppercase;
-margin-bottom:18px;
-}
-body.fa .eyebrow{letter-spacing:0;font-size:14px}
-.hero h1{
-font-size:clamp(32px,5vw,60px);
-line-height:1.3;
-max-width:850px;
-margin-bottom:20px;
-font-weight:800;
-}
-.hero p{
-max-width:780px;
-color:#e1e7ed;
-font-size:16px;
-line-height:2;
-margin-bottom:28px;
-}
-.gold-button{
-display:inline-block;
-background:var(--gold);
-color:var(--navy);
-border:1px solid var(--gold);
-padding:12px 25px;
-font-size:13px;
-font-weight:800;
-transition:.25s;
-}
-.gold-button:hover{
-background:transparent;
-color:var(--gold2);
-}
-.slide-controls{
-position:absolute;
-z-index:3;
-bottom:28px;
-left:5%;
-display:flex;
-align-items:center;
-gap:12px;
-}
-body.fa .slide-controls{left:auto;right:5%}
-.slide-arrow{
-width:38px;
-height:38px;
-border:1px solid #ffffff99;
-background:#09172577;
-color:#fff;
-font-size:21px;
-}
-.slide-arrow:hover{background:var(--gold);color:var(--navy)}
-.slide-dots{display:flex;gap:8px}
-.slide-dot{
-width:9px;
-height:9px;
-border:0;
-border-radius:50%;
-background:#ffffff80;
-}
-.slide-dot.active{background:var(--gold2);transform:scale(1.3)}
 
+@media (max-width: 768px) {
+  .hero {
+    height: 55vh;
+    min-height: 350px;
+  }
+}
 /* GENERAL SECTIONS */
 section{padding:88px 0;scroll-margin-top:86px}
 .section-heading{
@@ -644,58 +557,13 @@ section{padding:65px 0}
 </header>
 
 <main id="home">
-
 <section class="hero" aria-label="RAMON GROUP introduction">
-
-<div class="slides">
-
- 
-<div class="slides">
-
-  <div class="slide active">
-    <img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide1.png" alt="Tender Services">
-  </div>
-
-  <div class="slide">
-    <img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide2.jpg" alt="Oil, Gas, Petrochemical and Refinery Projects">
-  </div>
-
-  <div class="slide">
-    <img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide3.jpg" alt="Building and Civil Works">
-  </div>
-
-  <div class="slide">
-    <img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide4.jpg" alt="Water Transmission Pipelines and Stations">
-  </div>
-
-  <div class="slide">
-    <img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide5.jpg" alt="Roads and Runways">
-  </div>
-
-</div>
-
-<div class="container hero-content">
-  <span class="eyebrow" id="slideEyebrow"></span>
-  <h1 id="slideTitle"></h1>
-  <p id="slideDescription"></p>
-  <a href="#services" class="gold-button" data-en="EXPLORE OUR SERVICES" data-fa="مشاهده خدمات ما">EXPLORE OUR SERVICES</a>
-</div>
-
-<div class="slide-controls">
-  <button class="slide-arrow" id="prevSlide" type="button" aria-label="Previous slide">‹</button>
-  <div class="slide-dots">
-    <button class="slide-dot active" type="button" aria-label="Slide 1"></button>
-    <button class="slide-dot" type="button" aria-label="Slide 2"></button>
-    <button class="slide-dot" type="button" aria-label="Slide 3"></button>
-    <button class="slide-dot" type="button" aria-label="Slide 4"></button>
-    <button class="slide-dot" type="button" aria-label="Slide 5"></button>
-  </div>
-  <button class="slide-arrow" id="nextSlide" type="button" aria-label="Next slide">›</button>
-</div>
-
-
+  <img
+    class="hero-image"
+    src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide2.jpg"
+    alt="RAMON GROUP - International Project Services"
+  >
 </section>
-
 <section class="services" id="services">
 <div class="container">
 
@@ -1187,94 +1055,12 @@ document.getElementById('courseForm').addEventListener('submit', function(e) {
 
 </div>
 </footer>
-
 <script>
-const slideContent = [
-
-  {
-    en: {
-      eyebrow: "TENDER SERVICES",
-      title: "Tender Documentation & Consultancy Services",
-      description: "Tender document preparation, compilation, review and completion, together with tender process scheduling."
-    },
-    fa: {
-      eyebrow: "خدمات تخصصی مناقصات",
-      title: "مشاوره و خدمات تهیه و جمع‌آوری اسناد مناقصات پیمان",
-      description: "تهیه، بررسی و تکمیل اسناد مناقصه و ارائه برنامه زمان‌بندی فرآیند مناقصات."
-    }
-  },
-
-  {
-    en: {
-      eyebrow: "OIL, GAS & PETROCHEMICAL",
-      title: "Project Planning & Controls for Oil, Gas, Petrochemical and Refinery Industries",
-      description: "Consultancy and project planning and control services for upstream and downstream oil, gas, petrochemical and refinery projects."
-    },
-    fa: {
-      eyebrow: "صنایع نفت، گاز و پتروشیمی",
-      title: "مشاوره و خدمات برنامه‌ریزی و کنترل پروژه‌های نفت، گاز، پتروشیمی و پالایشگاه",
-      description: "ارائه خدمات برنامه‌ریزی و کنترل پروژه در صنایع بالادستی و پایین‌دستی نفت، گاز، پتروشیمی و پالایشگاه."
-    }
-  },
-
-  {
-    en: {
-      eyebrow: "BUILDING & CIVIL WORKS",
-      title: "Project Planning & Controls for Building and Civil Engineering Projects",
-      description: "Consultancy and project planning and control services for building and civil engineering projects."
-    },
-    fa: {
-      eyebrow: "ساختمان و ابنیه",
-      title: "مشاوره و خدمات برنامه‌ریزی و کنترل پروژه‌های ساختمان و ابنیه",
-      description: "ارائه خدمات تخصصی برنامه‌ریزی و کنترل پروژه در طرح‌ها و پروژه‌های ساختمانی و عمرانی."
-    }
-  },
-
-  {
-    en: {
-      eyebrow: "WATER TRANSMISSION",
-      title: "Project Planning & Controls for Water Transmission Pipelines and Stations",
-      description: "Consultancy and project planning and control services for water transmission pipelines and associated stations."
-    },
-    fa: {
-      eyebrow: "خطوط انتقال آب و ایستگاه‌ها",
-      title: "مشاوره و خدمات برنامه‌ریزی و کنترل پروژه‌های خطوط انتقال آب",
-      description: "ارائه خدمات برنامه‌ریزی و کنترل پروژه‌های خطوط انتقال آب به همراه ایستگاه‌های مربوطه."
-    }
-  },
-
-  {
-    en: {
-      eyebrow: "ROADS & RUNWAYS",
-      title: "Project Planning & Controls for Road and Runway Projects",
-      description: "Consultancy and project planning and control services for road construction and runway projects."
-    },
-    fa: {
-      eyebrow: "راه و باند",
-      title: "مشاوره و خدمات برنامه‌ریزی و کنترل پروژه‌های راه و باند",
-      description: "ارائه خدمات تخصصی برنامه‌ریزی و کنترل پروژه در طرح‌های راه‌سازی و احداث باند."
-    }
-  }
-
-];
-
-
 const languageButton=document.getElementById('languageButton');
 const menuButton=document.getElementById('menuButton');
 const mainNav=document.getElementById('mainNav');
-const slides=[...document.querySelectorAll('.slide')];
-const dots=[...document.querySelectorAll('.slide-dot')];
 
 let currentLanguage='en';
-let currentSlide=0;
-let slideTimer;
-
-function renderSlide(){
-const content=slideContent[currentSlide][currentLanguage];
-document.getElementById('slideEyebrow').textContent=content.eyebrow;
-document.getElementById('slideTitle').textContent=content.title;
-document.getElementById('slideDescription').textContent=content.description;
-}
 
 function setLanguage(language){
 currentLanguage=language;
@@ -1291,8 +1077,6 @@ languageButton.textContent=language==='en'?'فارسی':'English';
 document.title=language==='en'
 ?'RAMON GROUP | International Project Services'
 :'گروه رامون | خدمات بین‌المللی پروژه';
-
-renderSlide();
 }
 
 languageButton.addEventListener('click',()=>{
@@ -1309,49 +1093,7 @@ mainNav.classList.remove('open');
 });
 });
 
-function showSlide(index){
-currentSlide=(index+slides.length)%slides.length;
-
-slides.forEach((slide,i)=>{
-slide.classList.toggle('active',i===currentSlide);
-});
-
-dots.forEach((dot,i)=>{
-dot.classList.toggle('active',i===currentSlide);
-});
-
-renderSlide();
-}
-
-function nextSlide(){
-showSlide(currentSlide+1);
-}
-
-function restartTimer(){
-clearInterval(slideTimer);
-slideTimer=setInterval(nextSlide,5000);
-}
-
-document.getElementById('nextSlide').addEventListener('click',()=>{
-nextSlide();
-restartTimer();
-});
-
-document.getElementById('prevSlide').addEventListener('click',()=>{
-showSlide(currentSlide-1);
-restartTimer();
-});
-
-dots.forEach((dot,i)=>{
-dot.addEventListener('click',()=>{
-showSlide(i);
-restartTimer();
-});
-});
-
 setLanguage('en');
-restartTimer();
 </script>
-
 </body>
 </html>
