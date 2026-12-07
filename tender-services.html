@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMON GROUP | Tender Services</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--navy:#091725;
+--navy2:#12283b;
+--gold:#c9a45c;
+--gold2:#e2c787;
+--ink:#182635;
+--muted:#66727e;
+--light:#f5f6f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Vazirmatn,sans-serif;color:var(--ink);line-height:1.8;background:#fff}
+body.fa{font-family:Vazirmatn,sans-serif;direction:rtl;text-align:right}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:2px solid var(--gold);box-shadow:0 5px 24px #0917250b}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{display:block;width:150px;height:72px;object-fit:contain}
+nav{display:flex;align-items:center;gap:24px}
+nav a{font-size:13px;font-weight:700;color:var(--navy);transition:.2s}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{background:#fff;color:var(--navy);border:1px solid var(--gold);padding:8px 13px;border-radius:3px;font-weight:700}
+.menu-button{display:none}
+
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.dropdown-toggle{display:inline-block;padding:30px 0}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border-top:3px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.14);padding:8px 0;z-index:1000}
+.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:11px 18px;color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap}
+.dropdown-menu a:hover{background:#f7f5ef;color:#a47c32}
+body.fa .dropdown-menu{left:auto;right:0;text-align:right}
+
+.hero{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:95px 20px;text-align:center}
+.eyebrow{color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:2px;margin-bottom:15px}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.3;margin-bottom:18px}
+.hero p{max-width:780px;margin:auto;color:#d5dde4;font-size:16px}
+
+.section{padding:75px 0}
+.section.light{background:var(--light)}
+.section-title{text-align:center;margin-bottom:42px}
+.section-title h2{color:var(--navy);font-size:30px;margin-bottom:12px}
+.section-title p{color:var(--muted);max-width:720px;margin:auto;font-size:14px}
+.intro{max-width:900px;margin:auto;text-align:center;color:#526170;font-size:15px}
+
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.service-card{background:#fff;padding:28px;border:1px solid #e6e8eb;border-top:3px solid var(--gold);box-shadow:0 8px 25px rgba(9,23,37,.04)}
+.service-card h3{color:var(--navy);font-size:17px;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:13px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.step{padding:25px;border:1px solid #e4e7ea;background:#fff}
+.step-number{color:var(--gold);font-size:30px;font-weight:800;margin-bottom:8px}
+.step h3{color:var(--navy);font-size:16px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:13px}
+
+.deliverables{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.deliverable{background:#fff;border:1px solid #e5e8eb;padding:14px 18px;color:#43515e;font-size:14px}
+.deliverable::before{content:"✓";color:var(--gold);font-weight:800;margin-right:10px}
+body.fa .deliverable::before{margin-right:0;margin-left:10px}
+
+.cta{background:var(--navy);color:#fff;text-align:center;padding:65px 20px}
+.cta h2{font-size:27px;margin-bottom:12px}
+.cta p{color:#d5dde4;max-width:700px;margin:0 auto 25px;font-size:14px}
+.cta-button{display:inline-block;background:var(--gold);color:var(--navy);padding:11px 28px;font-weight:800;border-radius:3px;transition:.2s}
+.cta-button:hover{background:var(--gold2)}
+.cta-phone{margin-top:22px;color:var(--gold2);font-size:16px;font-weight:700;direction:ltr}
+.cta-phone a{color:inherit}
+
+footer{background:#fff;color:var(--ink);padding:38px 0 20px;border-top:2px solid var(--gold)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-bottom:25px}
+.footer-logo img{width:145px;height:75px;object-fit:contain}
+.footer-description{max-width:520px;color:#526170;font-size:13px}
+.footer-social{display:flex;gap:12px;flex-wrap:wrap}
+.footer-social a{font-size:13px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold)}
+.copyright{border-top:1px solid #e5e5e5;padding-top:17px;color:#687581;text-align:center;font-size:12px}
+
+@media(max-width:900px){
+.header-inner{flex-wrap:wrap;padding:9px 0}
+.brand img{width:130px}
+.menu-button{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+nav.open{display:flex}
+nav a{padding:10px 5px;border-top:1px solid #09172512}
+.nav-dropdown{display:block;width:100%}
+.dropdown-toggle{display:block;padding:12px 0}
+.dropdown-menu{position:static;display:none;width:100%;min-width:0;box-shadow:none;border-top:0;padding:0}
+.nav-dropdown:focus-within .dropdown-menu,.nav-dropdown.open .dropdown-menu{display:block}
+.dropdown-menu a{padding:10px 25px}
+.footer-inner{flex-wrap:wrap}
+}
+@media(max-width:600px){
+.hero{padding:70px 20px}
+.section{padding:55px 0}
+.section-title h2{font-size:25px}
+.footer-inner{flex-direction:column;align-items:flex-start}
+.footer-social{gap:15px}
+}
+body.fa nav{direction:rtl}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+<nav id="mainNav">
+<a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+<div class="nav-dropdown">
+<a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+<div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a>
+<div class="dropdown-menu">
+<a href="oil-gas.html" data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</a>
+<a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a>
+<a href="civil-projects.html" data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</a>
+<a href="roads-water.html" data-en="Roads & Water" data-fa="راه و انتقال آب">Roads & Water</a>
+</div>
+</div>
+<a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
+</nav>
+<div class="header-actions">
+<button class="language-button" id="languageButton" type="button">فارسی</button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="eyebrow" data-en="RAMON GROUP | INTERNATIONAL PROJECT SERVICES" data-fa="گروه رامون | خدمات بین‌المللی پروژه">RAMON GROUP | INTERNATIONAL PROJECT SERVICES</div>
+<h1 data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</h1>
+<p data-en="Professional support for tender preparation, document compilation, technical and commercial proposals, and tender scheduling."
+data-fa="پشتیبانی تخصصی در آماده‌سازی مناقصات، جمع‌آوری اسناد، تهیه پیشنهادهای فنی و تجاری و برنامه‌ریزی زمان‌بندی مناقصه.">
+Professional support for tender preparation, document compilation, technical and commercial proposals, and tender scheduling.
+</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Structured Tender Preparation" data-fa="آماده‌سازی ساختاریافته مناقصات">Structured Tender Preparation</h2>
+</div>
+<p class="intro"
+data-en="A successful tender requires more than submitting documents. It requires a coordinated process for reviewing requirements, collecting technical and commercial information, preparing compliant submissions and managing deadlines. RAMON GROUP supports organizations throughout this process."
+data-fa="موفقیت در مناقصه تنها به ارسال مدارک محدود نمی‌شود؛ بلکه نیازمند فرآیندی هماهنگ برای بررسی الزامات، جمع‌آوری اطلاعات فنی و تجاری، آماده‌سازی پیشنهاد منطبق با اسناد و مدیریت مهلت‌هاست. گروه رامون در تمام این مراحل از سازمان‌ها پشتیبانی می‌کند.">
+A successful tender requires more than submitting documents. It requires a coordinated process for reviewing requirements, collecting technical and commercial information, preparing compliant submissions and managing deadlines. RAMON GROUP supports organizations throughout this process.
+</p>
+</div>
+</section>
+
+<section class="section light">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Our Tender Services" data-fa="خدمات مناقصاتی ما">Our Tender Services</h2>
+<p data-en="Integrated support from initial tender review to final submission." data-fa="پشتیبانی یکپارچه از بررسی اولیه اسناد مناقصه تا آماده‌سازی و تحویل نهایی پیشنهاد.">Integrated support from initial tender review to final submission.</p>
+</div>
+
+<div class="service-grid">
+<div class="service-card">
+<h3 data-en="Tender Document Collection" data-fa="تهیه و جمع‌آوری اسناد مناقصه">Tender Document Collection</h3>
+<p data-en="Identifying, collecting and organizing the documents and information required for tender participation." data-fa="شناسایی، تهیه و سامان‌دهی اسناد و اطلاعات موردنیاز برای شرکت در مناقصه.">Identifying, collecting and organizing the documents and information required for tender participation.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Tender Document Review" data-fa="بررسی اسناد مناقصه">Tender Document Review</h3>
+<p data-en="Reviewing tender instructions, scope, technical specifications, commercial conditions and submission requirements." data-fa="بررسی دستورالعمل مناقصه، محدوده کار، مشخصات فنی، شرایط تجاری و الزامات ارائه پیشنهاد.">Reviewing tender instructions, scope, technical specifications, commercial conditions and submission requirements.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Technical Proposal Preparation" data-fa="تهیه پیشنهاد فنی">Technical Proposal Preparation</h3>
+<p data-en="Structuring technical submissions, methodologies, execution approaches and supporting documents." data-fa="ساختاردهی پیشنهادهای فنی، روش‌های اجرا، رویکردهای انجام کار و مدارک پشتیبان.">Structuring technical submissions, methodologies, execution approaches and supporting documents.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Commercial Proposal Support" data-fa="پشتیبانی تهیه پیشنهاد تجاری">Commercial Proposal Support</h3>
+<p data-en="Organizing commercial information, pricing inputs and required financial submission documents." data-fa="سامان‌دهی اطلاعات تجاری، داده‌های قیمت‌گذاری و مدارک مالی موردنیاز برای ارائه پیشنهاد.">Organizing commercial information, pricing inputs and required financial submission documents.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Tender Schedule Preparation" data-fa="تهیه برنامه زمان‌بندی مناقصه">Tender Schedule Preparation</h3>
+<p data-en="Developing tender schedules to coordinate activities, responsibilities, reviews and submission deadlines." data-fa="تهیه برنامه زمان‌بندی مناقصه برای هماهنگی فعالیت‌ها، مسئولیت‌ها، بازبینی‌ها و مهلت تحویل پیشنهاد.">Developing tender schedules to coordinate activities, responsibilities, reviews and submission deadlines.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Submission Compliance Check" data-fa="کنترل انطباق مدارک ارسالی">Submission Compliance Check</h3>
+<p data-en="Checking document completeness, consistency and compliance with tender submission instructions." data-fa="کنترل کامل بودن، یکپارچگی و انطباق مدارک با دستورالعمل‌ها و الزامات ارائه پیشنهاد.">Checking document completeness, consistency and compliance with tender submission instructions.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Tender Preparation Process" data-fa="فرآیند آماده‌سازی مناقصه">Tender Preparation Process</h2>
+<p data-en="A clear workflow to coordinate tender activities and submission requirements." data-fa="گردش کاری مشخص برای هماهنگی فعالیت‌ها و الزامات ارائه پیشنهاد مناقصه.">A clear workflow to coordinate tender activities and submission requirements.</p>
+</div>
+<div class="steps">
+<div class="step">
+<div class="step-number">01</div>
+<h3 data-en="Review Requirements" data-fa="بررسی الزامات">Review Requirements</h3>
+<p data-en="Analyze tender documents, scope, instructions and key deadlines." data-fa="تحلیل اسناد مناقصه، محدوده کار، دستورالعمل‌ها و مهلت‌های کلیدی.">Analyze tender documents, scope, instructions and key deadlines.</p>
+</div>
+<div class="step">
+<div class="step-number">02</div>
+<h3 data-en="Collect Information" data-fa="جمع‌آوری اطلاعات">Collect Information</h3>
+<p data-en="Gather technical, commercial, administrative and supporting documents." data-fa="جمع‌آوری مدارک فنی، تجاری، اداری و مستندات پشتیبان.">Gather technical, commercial, administrative and supporting documents.</p>
+</div>
+<div class="step">
+<div class="step-number">03</div>
+<h3 data-en="Prepare Submission" data-fa="آماده‌سازی پیشنهاد">Prepare Submission</h3>
+<p data-en="Coordinate proposal preparation, reviews and tender scheduling." data-fa="هماهنگی تهیه پیشنهاد، بازبینی مدارک و برنامه‌ریزی زمان‌بندی مناقصه.">Coordinate proposal preparation, reviews and tender scheduling.</p>
+</div>
+<div class="step">
+<div class="step-number">04</div>
+<h3 data-en="Final Verification" data-fa="کنترل نهایی">Final Verification</h3>
+<p data-en="Verify completeness and compliance before the submission deadline." data-fa="کنترل کامل بودن و انطباق مدارک پیش از پایان مهلت ارائه پیشنهاد.">Verify completeness and compliance before the submission deadline.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section light">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Typical Deliverables" data-fa="خروجی‌های قابل ارائه">Typical Deliverables</h2>
+</div>
+<div class="deliverables">
+<div class="deliverable" data-en="Tender Document Checklist" data-fa="چک‌لیست اسناد مناقصه">Tender Document Checklist</div>
+<div class="deliverable" data-en="Tender Requirements Review" data-fa="گزارش بررسی الزامات مناقصه">Tender Requirements Review</div>
+<div class="deliverable" data-en="Technical Proposal Documents" data-fa="مدارک پیشنهاد فنی">Technical Proposal Documents</div>
+<div class="deliverable" data-en="Commercial Submission Package" data-fa="بسته مدارک پیشنهاد تجاری">Commercial Submission Package</div>
+<div class="deliverable" data-en="Tender Schedule" data-fa="برنامه زمان‌بندی مناقصه">Tender Schedule</div>
+<div class="deliverable" data-en="Final Submission Checklist" data-fa="چک‌لیست کنترل نهایی مدارک ارسالی">Final Submission Checklist</div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2 data-en="Preparing for a Tender?" data-fa="برای شرکت در یک مناقصه آماده می‌شوید؟">Preparing for a Tender?</h2>
+<p data-en="Contact RAMON GROUP for professional support in tender documentation, proposal preparation and scheduling."
+data-fa="برای دریافت پشتیبانی تخصصی در تهیه اسناد مناقصه، آماده‌سازی پیشنهادها و برنامه‌ریزی زمان‌بندی با گروه رامون در ارتباط باشید.">
+Contact RAMON GROUP for professional support in tender documentation, proposal preparation and scheduling.
+</p>
+<a class="cta-button" href="https://ble.ir/ramongroup402" target="_blank" rel="noopener noreferrer" data-en="Message Us on Bale" data-fa="ارسال پیام در بله">Message Us on Bale</a>
+<div class="cta-phone">
+<a href="tel:+989129439104">+98 912 943 9104</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-inner">
+<a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+<p class="footer-description" data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training." data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training.</p>
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/ramin-mehdizadeh-634a57381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a>
+<a href="https://wa.me/989129439104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+</div>
+<div class="copyright" data-en="© 2026 RAMON GROUP. All Rights Reserved." data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.">© 2026 RAMON GROUP. All Rights Reserved.</div>
+</div>
+</footer>
+
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+let currentLanguage='en';
+
+function setLanguage(language){
+currentLanguage=language;
+document.documentElement.lang=language;
+document.documentElement.dir=language==='fa'?'rtl':'ltr';
+document.body.classList.toggle('fa',language==='fa');
+
+document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+language);
+});
+
+languageButton.textContent=language==='en'?'فارسی':'English';
+document.title=language==='en'
+?'RAMON GROUP | Tender Services'
+:'گروه رامون | خدمات مناقصات';
+}
+
+languageButton.addEventListener('click',()=>{
+setLanguage(currentLanguage==='en'?'fa':'en');
+});
+
+menuButton.addEventListener('click',()=>{
+mainNav.classList.toggle('open');
+});
+
+mainNav.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>{
+mainNav.classList.remove('open');
+});
+});
+
+setLanguage('en');
+</script>
+
+</body>
+</html>
