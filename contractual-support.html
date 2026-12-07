@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMON GROUP | Contractual Support</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--navy:#091725;
+--navy2:#12283b;
+--gold:#c9a45c;
+--gold2:#e2c787;
+--white:#ffffff;
+--ink:#182635;
+--muted:#66727e;
+--light:#f5f6f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,Vazirmatn,sans-serif;
+color:var(--ink);
+line-height:1.8;
+background:#fff;
+}
+body.fa{
+font-family:Vazirmatn,sans-serif;
+direction:rtl;
+text-align:right;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+header{
+position:sticky;
+top:0;
+z-index:1000;
+background:#fff;
+border-bottom:2px solid var(--gold);
+box-shadow:0 5px 24px #0917250b;
+}
+.header-inner{
+min-height:86px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+}
+.brand img{
+display:block;
+width:150px;
+height:72px;
+object-fit:contain;
+}
+nav{display:flex;align-items:center;gap:24px}
+nav a{
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+transition:.2s;
+}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{
+background:#fff;
+color:var(--navy);
+border:1px solid var(--gold);
+padding:8px 13px;
+border-radius:3px;
+font-weight:700;
+}
+.menu-button{display:none}
+
+.nav-dropdown{
+position:relative;
+display:flex;
+align-items:center;
+}
+.dropdown-toggle{
+display:inline-block;
+padding:30px 0;
+}
+.dropdown-menu{
+display:none;
+position:absolute;
+top:100%;
+left:0;
+min-width:230px;
+background:#fff;
+border-top:3px solid var(--gold);
+box-shadow:0 12px 30px rgba(0,0,0,.14);
+padding:8px 0;
+z-index:1000;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{
+display:block;
+padding:11px 18px;
+color:var(--navy);
+font-size:13px;
+font-weight:600;
+white-space:nowrap;
+}
+.dropdown-menu a:hover{
+background:#f7f5ef;
+color:#a47c32;
+}
+body.fa .dropdown-menu{
+left:auto;
+right:0;
+text-align:right;
+}
+
+.hero{
+background:linear-gradient(115deg,var(--navy),var(--navy2));
+color:#fff;
+padding:95px 20px;
+text-align:center;
+}
+.hero .eyebrow{
+color:var(--gold2);
+font-size:13px;
+font-weight:800;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+.hero h1{
+font-size:clamp(32px,5vw,48px);
+line-height:1.3;
+margin-bottom:18px;
+}
+.hero p{
+max-width:760px;
+margin:auto;
+color:#d5dde4;
+font-size:16px;
+}
+.section{
+padding:75px 0;
+}
+.section.light{background:var(--light)}
+.section-title{
+text-align:center;
+margin-bottom:42px;
+}
+.section-title h2{
+color:var(--navy);
+font-size:30px;
+margin-bottom:12px;
+}
+.section-title p{
+color:var(--muted);
+max-width:720px;
+margin:auto;
+font-size:14px;
+}
+.intro{
+max-width:900px;
+margin:auto;
+text-align:center;
+color:#526170;
+font-size:15px;
+}
+.service-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:22px;
+}
+.service-card{
+background:#fff;
+padding:28px;
+border:1px solid #e6e8eb;
+border-top:3px solid var(--gold);
+box-shadow:0 8px 25px rgba(9,23,37,.04);
+}
+.service-card h3{
+color:var(--navy);
+font-size:17px;
+margin-bottom:10px;
+}
+.service-card p{
+color:var(--muted);
+font-size:13px;
+}
+.steps{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:20px;
+}
+.step{
+padding:25px;
+border:1px solid #e4e7ea;
+background:#fff;
+}
+.step-number{
+color:var(--gold);
+font-size:30px;
+font-weight:800;
+margin-bottom:8px;
+}
+.step h3{
+color:var(--navy);
+font-size:16px;
+margin-bottom:8px;
+}
+.step p{
+color:var(--muted);
+font-size:13px;
+}
+.deliverables{
+max-width:850px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:14px;
+}
+.deliverable{
+background:#fff;
+border:1px solid #e5e8eb;
+padding:14px 18px;
+color:#43515e;
+font-size:14px;
+}
+.deliverable::before{
+content:"✓";
+color:var(--gold);
+font-weight:800;
+margin-right:10px;
+}
+body.fa .deliverable::before{
+margin-right:0;
+margin-left:10px;
+}
+
+.cta{
+background:var(--navy);
+color:#fff;
+text-align:center;
+padding:65px 20px;
+}
+.cta h2{
+font-size:27px;
+margin-bottom:12px;
+}
+.cta p{
+color:#d5dde4;
+max-width:700px;
+margin:0 auto 25px;
+font-size:14px;
+}
+.cta-button{
+display:inline-block;
+background:var(--gold);
+color:var(--navy);
+padding:11px 28px;
+font-weight:800;
+border-radius:3px;
+transition:.2s;
+}
+.cta-button:hover{background:var(--gold2)}
+.cta-phone{
+margin-top:22px;
+color:var(--gold2);
+font-size:16px;
+font-weight:700;
+direction:ltr;
+}
+.cta-phone a{color:inherit}
+
+footer{
+background:#fff;
+color:var(--ink);
+padding:38px 0 20px;
+border-top:2px solid var(--gold);
+}
+.footer-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:28px;
+padding-bottom:25px;
+}
+.footer-logo img{
+width:145px;
+height:75px;
+object-fit:contain;
+}
+.footer-description{
+max-width:520px;
+color:#526170;
+font-size:13px;
+}
+.footer-social{display:flex;gap:12px;flex-wrap:wrap}
+.footer-social a{
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+border-bottom:1px solid var(--gold);
+}
+.copyright{
+border-top:1px solid #e5e5e5;
+padding-top:17px;
+color:#687581;
+text-align:center;
+font-size:12px;
+}
+
+@media(max-width:900px){
+.header-inner{flex-wrap:wrap;padding:9px 0}
+.brand img{width:130px}
+.menu-button{display:block}
+nav{
+display:none;
+width:100%;
+flex-direction:column;
+align-items:stretch;
+gap:0;
+padding:8px 0;
+}
+nav.open{display:flex}
+nav a{padding:10px 5px;border-top:1px solid #09172512}
+.nav-dropdown{display:block;width:100%}
+.dropdown-toggle{display:block;padding:12px 0}
+.dropdown-menu{
+position:static;
+display:none;
+width:100%;
+min-width:0;
+box-shadow:none;
+border-top:0;
+padding:0;
+}
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu{display:block}
+.dropdown-menu a{padding:10px 25px}
+.footer-inner{flex-wrap:wrap}
+}
+@media(max-width:600px){
+.hero{padding:70px 20px}
+.section{padding:55px 0}
+.section-title h2{font-size:25px}
+.footer-inner{flex-direction:column;align-items:flex-start}
+.footer-social{gap:15px}
+}
+body.fa nav{direction:rtl}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+
+<nav id="mainNav">
+<a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+
+<div class="nav-dropdown">
+<a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+<div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+</div>
+</div>
+
+<div class="nav-dropdown">
+<a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a>
+<div class="dropdown-menu">
+<a href="oil-gas.html" data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</a>
+<a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a>
+<a href="civil-projects.html" data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</a>
+<a href="roads-water.html" data-en="Roads & Water" data-fa="راه و انتقال آب">Roads & Water</a>
+</div>
+</div>
+
+<a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
+</nav>
+
+<div class="header-actions">
+<button class="language-button" id="languageButton" type="button">فارسی</button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="eyebrow" data-en="RAMON GROUP | INTERNATIONAL PROJECT SERVICES" data-fa="گروه رامون | خدمات بین‌المللی پروژه">RAMON GROUP | INTERNATIONAL PROJECT SERVICES</div>
+<h1 data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</h1>
+<p data-en="Structured contractual support to strengthen project execution, manage obligations and reduce contractual risks." data-fa="ارائه پشتیبانی ساختاریافته قراردادی با هدف تقویت اجرای پروژه، مدیریت تعهدات و کاهش ریسک‌های قراردادی.">
+Structured contractual support to strengthen project execution, manage obligations and reduce contractual risks.
+</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Managing Contractual Commitments" data-fa="مدیریت تعهدات قراردادی">Managing Contractual Commitments</h2>
+</div>
+<p class="intro" data-en="Effective contractual support helps project owners, consultants and contractors maintain control over contractual obligations, correspondence, changes and project-related commitments. RAMON GROUP supports project teams through systematic review, documentation and coordination throughout the project lifecycle."
+data-fa="پشتیبانی قراردادی مؤثر به کارفرمایان، مشاوران و پیمانکاران کمک می‌کند کنترل مناسبی بر تعهدات قراردادی، مکاتبات، تغییرات و الزامات پروژه داشته باشند. گروه رامون با بررسی نظام‌مند، مستندسازی و هماهنگی در طول چرخه عمر پروژه از تیم‌های اجرایی پشتیبانی می‌کند.">
+Effective contractual support helps project owners, consultants and contractors maintain control over contractual obligations, correspondence, changes and project-related commitments. RAMON GROUP supports project teams through systematic review, documentation and coordination throughout the project lifecycle.
+</p>
+</div>
+</section>
+
+<section class="section light">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Our Contractual Support Services" data-fa="خدمات پشتیبانی قراردادی ما">Our Contractual Support Services</h2>
+<p data-en="Practical support for managing the contractual aspects of complex projects." data-fa="پشتیبانی کاربردی برای مدیریت ابعاد قراردادی پروژه‌های پیچیده.">Practical support for managing the contractual aspects of complex projects.</p>
+</div>
+
+<div class="service-grid">
+<div class="service-card">
+<h3 data-en="Contract Review & Assessment" data-fa="بررسی و ارزیابی قرارداد">Contract Review & Assessment</h3>
+<p data-en="Reviewing contractual documents, key clauses, responsibilities and project requirements." data-fa="بررسی اسناد قراردادی، بندهای کلیدی، مسئولیت‌ها و الزامات پروژه.">Reviewing contractual documents, key clauses, responsibilities and project requirements.</p>
+</div>
+
+<div class="service-card">
+<h3 data-en="Obligation Management" data-fa="مدیریت تعهدات قراردادی">Obligation Management</h3>
+<p data-en="Identifying, organizing and monitoring the contractual obligations of project parties." data-fa="شناسایی، سازمان‌دهی و پایش تعهدات قراردادی طرف‌های پروژه.">Identifying, organizing and monitoring the contractual obligations of project parties.</p>
+</div>
+
+<div class="service-card">
+<h3 data-en="Contractual Correspondence" data-fa="مدیریت مکاتبات قراردادی">Contractual Correspondence</h3>
+<p data-en="Supporting the preparation, tracking and documentation of formal project correspondence." data-fa="پشتیبانی از تهیه، پیگیری و مستندسازی مکاتبات رسمی پروژه.">Supporting the preparation, tracking and documentation of formal project correspondence.</p>
+</div>
+
+<div class="service-card">
+<h3 data-en="Variation Management" data-fa="مدیریت تغییرات قراردادی">Variation Management</h3>
+<p data-en="Reviewing and documenting changes in scope, time, cost and contractual requirements." data-fa="بررسی و مستندسازی تغییرات در محدوده، زمان، هزینه و الزامات قراردادی.">Reviewing and documenting changes in scope, time, cost and contractual requirements.</p>
+</div>
+
+<div class="service-card">
+<h3 data-en="Contractual Risk Monitoring" data-fa="پایش ریسک‌های قراردادی">Contractual Risk Monitoring</h3>
+<p data-en="Identifying potential contractual risks and supporting timely preventive actions." data-fa="شناسایی ریسک‌های احتمالی قراردادی و پشتیبانی از اقدامات پیشگیرانه به‌موقع.">Identifying potential contractual risks and supporting timely preventive actions.</p>
+</div>
+
+<div class="service-card">
+<h3 data-en="Contract Administration Support" data-fa="پشتیبانی مدیریت قرارداد">Contract Administration Support</h3>
+<p data-en="Organizing contract records, tracking deadlines and supporting contract administration activities." data-fa="سامان‌دهی سوابق قرارداد، پیگیری مهلت‌ها و پشتیبانی از فعالیت‌های مدیریت قرارداد.">Organizing contract records, tracking deadlines and supporting contract administration activities.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Our Approach" data-fa="رویکرد اجرایی ما">Our Approach</h2>
+<p data-en="A systematic approach to contractual coordination and control." data-fa="رویکردی نظام‌مند برای هماهنگی و کنترل امور قراردادی.">A systematic approach to contractual coordination and control.</p>
+</div>
+
+<div class="steps">
+<div class="step">
+<div class="step-number">01</div>
+<h3 data-en="Review" data-fa="بررسی">Review</h3>
+<p data-en="Review contract documents, obligations and project requirements." data-fa="بررسی اسناد قرارداد، تعهدات و الزامات پروژه.">Review contract documents, obligations and project requirements.</p>
+</div>
+<div class="step">
+<div class="step-number">02</div>
+<h3 data-en="Organize" data-fa="سامان‌دهی">Organize</h3>
+<p data-en="Establish structured records, registers and tracking mechanisms." data-fa="ایجاد سوابق، فهرست‌ها و سازوکارهای پیگیری ساختاریافته.">Establish structured records, registers and tracking mechanisms.</p>
+</div>
+<div class="step">
+<div class="step-number">03</div>
+<h3 data-en="Monitor" data-fa="پایش">Monitor</h3>
+<p data-en="Monitor obligations, correspondence, changes and key deadlines." data-fa="پایش تعهدات، مکاتبات، تغییرات و مهلت‌های کلیدی.">Monitor obligations, correspondence, changes and key deadlines.</p>
+</div>
+<div class="step">
+<div class="step-number">04</div>
+<h3 data-en="Report" data-fa="گزارش‌دهی">Report</h3>
+<p data-en="Provide clear contractual status information to support decisions." data-fa="ارائه اطلاعات شفاف از وضعیت قراردادی برای پشتیبانی از تصمیم‌گیری.">Provide clear contractual status information to support decisions.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section light">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Typical Deliverables" data-fa="خروجی‌های قابل ارائه">Typical Deliverables</h2>
+</div>
+
+<div class="deliverables">
+<div class="deliverable" data-en="Contract Review Summary" data-fa="خلاصه بررسی قرارداد">Contract Review Summary</div>
+<div class="deliverable" data-en="Contractual Obligations Register" data-fa="فهرست تعهدات قراردادی">Contractual Obligations Register</div>
+<div class="deliverable" data-en="Correspondence Register" data-fa="فهرست مکاتبات قراردادی">Correspondence Register</div>
+<div class="deliverable" data-en="Variation Tracking Register" data-fa="فهرست پیگیری تغییرات قراردادی">Variation Tracking Register</div>
+<div class="deliverable" data-en="Contractual Risk Register" data-fa="فهرست ریسک‌های قراردادی">Contractual Risk Register</div>
+<div class="deliverable" data-en="Contract Status Reports" data-fa="گزارش‌های وضعیت قرارداد">Contract Status Reports</div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2 data-en="Need Contractual Support for Your Project?" data-fa="برای پروژه خود به پشتیبانی قراردادی نیاز دارید؟">Need Contractual Support for Your Project?</h2>
+<p data-en="Contact RAMON GROUP to discuss your contractual requirements and project needs." data-fa="برای بررسی نیازهای قراردادی و الزامات پروژه خود با گروه رامون در ارتباط باشید.">Contact RAMON GROUP to discuss your contractual requirements and project needs.</p>
+<a class="cta-button" href="https://ble.ir/ramongroup402" target="_blank" rel="noopener noreferrer" data-en="Message Us on Bale" data-fa="ارسال پیام در بله">Message Us on Bale</a>
+<div class="cta-phone">
+<a href="tel:+989129439104">+98 912 943 9104</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-inner">
+<a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+<p class="footer-description" data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training." data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training.</p>
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/ramin-mehdizadeh-634a57381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a>
+<a href="https://wa.me/989129439104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+</div>
+<div class="copyright" data-en="© 2026 RAMON GROUP. All Rights Reserved." data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.">© 2026 RAMON GROUP. All Rights Reserved.</div>
+</div>
+</footer>
+
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+let currentLanguage='en';
+
+function setLanguage(language){
+currentLanguage=language;
+document.documentElement.lang=language;
+document.documentElement.dir=language==='fa'?'rtl':'ltr';
+document.body.classList.toggle('fa',language==='fa');
+
+document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+language);
+});
+
+languageButton.textContent=language==='en'?'فارسی':'English';
+
+document.title=language==='en'
+?'RAMON GROUP | Contractual Support'
+:'گروه رامون | پشتیبانی قراردادی';
+}
+
+languageButton.addEventListener('click',()=>{
+setLanguage(currentLanguage==='en'?'fa':'en');
+});
+
+menuButton.addEventListener('click',()=>{
+mainNav.classList.toggle('open');
+});
+
+mainNav.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>{
+mainNav.classList.remove('open');
+});
+});
+
+setLanguage('en');
+</script>
+
+</body>
+</html>
