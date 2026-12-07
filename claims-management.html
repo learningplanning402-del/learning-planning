@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMON GROUP | Claims Management</title>
+
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--navy:#091725;
+--navy2:#12283b;
+--gold:#c9a45c;
+--gold2:#e2c787;
+--white:#ffffff;
+--ink:#182635;
+--muted:#66727e;
+--light:#f5f6f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,Vazirmatn,sans-serif;
+color:var(--ink);
+line-height:1.8;
+background:#fff;
+}
+body.fa{
+font-family:Vazirmatn,sans-serif;
+direction:rtl;
+text-align:right;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+header{
+position:sticky;
+top:0;
+z-index:1000;
+background:#fff;
+border-bottom:2px solid var(--gold);
+box-shadow:0 5px 24px #0917250b;
+}
+.header-inner{
+min-height:86px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+}
+.brand img{
+display:block;
+width:150px;
+height:72px;
+object-fit:contain;
+}
+nav{display:flex;align-items:center;gap:24px}
+nav a{
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+transition:.2s;
+}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{
+background:#fff;
+color:var(--navy);
+border:1px solid var(--gold);
+padding:8px 13px;
+border-radius:3px;
+font-weight:700;
+}
+.menu-button{display:none}
+
+/* DROPDOWN */
+.nav-dropdown{
+position:relative;
+display:flex;
+align-items:center;
+}
+.dropdown-toggle{
+display:inline-block;
+padding:30px 0;
+}
+.dropdown-menu{
+display:none;
+position:absolute;
+top:100%;
+left:0;
+min-width:230px;
+background:#fff;
+border-top:3px solid var(--gold);
+box-shadow:0 12px 30px rgba(0,0,0,.14);
+padding:8px 0;
+z-index:1000;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{
+display:block;
+padding:11px 18px;
+color:var(--navy);
+font-size:13px;
+font-weight:600;
+white-space:nowrap;
+}
+.dropdown-menu a:hover{
+background:#f7f5ef;
+color:#a47c32;
+}
+body.fa .dropdown-menu{
+left:auto;
+right:0;
+text-align:right;
+}
+
+/* HERO */
+.page-hero{
+background:linear-gradient(115deg,#091725,#18344b);
+color:#fff;
+padding:85px 20px;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+.page-hero:after{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+border:1px solid rgba(201,164,92,.22);
+border-radius:50%;
+right:-100px;
+top:-130px;
+}
+.eyebrow{
+color:var(--gold2);
+font-size:13px;
+font-weight:700;
+letter-spacing:3px;
+margin-bottom:15px;
+}
+.page-hero h1{
+font-size:clamp(30px,5vw,46px);
+line-height:1.4;
+margin-bottom:18px;
+}
+.page-hero p{
+max-width:760px;
+margin:auto;
+color:#e0e6eb;
+font-size:16px;
+}
+
+/* SECTIONS */
+.section{padding:75px 0}
+.section-title{
+color:var(--navy);
+font-size:30px;
+margin-bottom:18px;
+line-height:1.5;
+}
+.section-lead{
+color:var(--muted);
+max-width:850px;
+font-size:15px;
+}
+.gold-line{
+width:65px;
+height:3px;
+background:var(--gold);
+margin:18px 0 25px;
+}
+body.fa .gold-line{margin-right:0}
+
+/* INTRO */
+.intro-grid{
+display:grid;
+grid-template-columns:1.15fr .85fr;
+gap:45px;
+align-items:center;
+}
+.intro-panel{
+background:#f7f6f2;
+border-right:4px solid var(--gold);
+padding:30px;
+}
+body:not(.fa) .intro-panel{
+border-right:0;
+border-left:4px solid var(--gold);
+}
+.intro-panel h3{
+color:var(--navy);
+font-size:21px;
+margin-bottom:14px;
+}
+.intro-panel p{
+color:#586674;
+font-size:14px;
+}
+
+/* SERVICE CARDS */
+.scope-section{background:var(--light)}
+.scope-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+margin-top:35px;
+}
+.scope-card{
+background:#fff;
+padding:27px 24px;
+border:1px solid #e7e8e9;
+border-bottom:3px solid var(--gold);
+transition:.25s;
+}
+.scope-card:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 28px #09172512;
+}
+.scope-number{
+color:var(--gold);
+font-size:13px;
+font-weight:800;
+letter-spacing:2px;
+}
+.scope-card h3{
+color:var(--navy);
+font-size:18px;
+margin:10px 0;
+}
+.scope-card p{
+color:var(--muted);
+font-size:13px;
+}
+
+/* PROCESS */
+.process-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+margin-top:35px;
+}
+.process-item{
+padding:24px 18px;
+background:var(--navy);
+color:#fff;
+min-height:175px;
+}
+.process-item span{
+color:var(--gold2);
+font-size:25px;
+font-weight:800;
+}
+.process-item h3{
+font-size:16px;
+margin:10px 0;
+}
+.process-item p{
+font-size:12px;
+color:#d2dbe2;
+}
+
+/* DELIVERABLES */
+.deliverables{background:#f7f6f2}
+.deliverable-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:30px;
+}
+.deliverable-item{
+background:#fff;
+padding:17px 20px;
+border:1px solid #e8e5dd;
+font-size:14px;
+font-weight:600;
+color:var(--navy);
+}
+.deliverable-item:before{
+content:"✓";
+color:#a47c32;
+font-weight:800;
+margin-right:10px;
+}
+body.fa .deliverable-item:before{
+margin-right:0;
+margin-left:10px;
+}
+
+/* CTA */
+.cta{
+background:var(--navy);
+color:#fff;
+text-align:center;
+padding:65px 20px;
+}
+.cta h2{
+font-size:27px;
+margin-bottom:12px;
+}
+.cta p{
+color:#d5dde4;
+max-width:700px;
+margin:0 auto 25px;
+font-size:14px;
+}
+.cta-button{
+display:inline-block;
+background:var(--gold);
+color:var(--navy);
+padding:11px 28px;
+font-weight:800;
+border-radius:3px;
+transition:.2s;
+}
+.cta-button:hover{background:var(--gold2)}
+.cta-phone{
+margin-top:22px;
+color:var(--gold2);
+font-size:16px;
+font-weight:700;
+direction:ltr;
+}
+
+/* FOOTER */
+footer{
+background:#fff;
+color:var(--ink);
+padding:38px 0 20px;
+border-top:2px solid var(--gold);
+}
+.footer-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:28px;
+padding-bottom:25px;
+}
+.footer-logo img{
+width:145px;
+height:75px;
+object-fit:contain;
+}
+.footer-description{
+max-width:520px;
+color:#526170;
+font-size:13px;
+}
+.footer-social{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+.footer-social a{
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+border-bottom:1px solid var(--gold);
+}
+.copyright{
+border-top:1px solid #e5e5e5;
+padding-top:17px;
+color:#687581;
+text-align:center;
+font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.header-inner{flex-wrap:wrap;padding:9px 0}
+.brand img{width:130px}
+.menu-button{display:block}
+nav{
+display:none;
+width:100%;
+flex-direction:column;
+align-items:stretch;
+gap:0;
+padding:8px 0;
+}
+nav.open{display:flex}
+nav a{padding:10px 5px;border-top:1px solid #09172512}
+.footer-inner{flex-wrap:wrap}
+.intro-grid{grid-template-columns:1fr}
+.scope-grid{grid-template-columns:repeat(2,1fr)}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+nav{flex-direction:column;align-items:stretch}
+.nav-dropdown{display:block;width:100%}
+.dropdown-toggle{display:block;padding:12px 0}
+.dropdown-menu{
+position:static;
+display:none;
+width:100%;
+min-width:0;
+box-shadow:none;
+border-top:0;
+padding:0;
+}
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu{display:block}
+.dropdown-menu a{padding:10px 25px}
+}
+@media(max-width:600px){
+.footer-inner{flex-direction:column;align-items:flex-start}
+.footer-social{gap:15px}
+.scope-grid,.process-grid,.deliverable-grid{grid-template-columns:1fr}
+.page-hero{padding:65px 18px}
+.section{padding:55px 0}
+.section-title{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+
+<nav id="mainNav">
+<a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+
+<div class="nav-dropdown">
+<a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+<div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+</div>
+</div>
+
+<div class="nav-dropdown">
+<a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a>
+<div class="dropdown-menu">
+<a href="oil-gas.html" data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</a>
+<a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a>
+<a href="civil-projects.html" data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</a>
+<a href="roads-water.html" data-en="Roads & Water" data-fa="راه و انتقال آب">Roads & Water</a>
+</div>
+</div>
+
+<a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
+</nav>
+
+<div class="header-actions">
+<button class="language-button" id="languageButton" type="button">فارسی</button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="page-hero">
+<div class="container">
+<div class="eyebrow" data-en="RAMON GROUP | PROJECT SERVICES" data-fa="گروه رامون | خدمات پروژه">RAMON GROUP | PROJECT SERVICES</div>
+<h1 data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</h1>
+<p data-en="Supporting project stakeholders in identifying, documenting, analyzing and managing contractual claims and project changes."
+data-fa="پشتیبانی از ذی‌نفعان پروژه در شناسایی، مستندسازی، تحلیل و مدیریت ادعاهای قراردادی و تغییرات پروژه.">
+Supporting project stakeholders in identifying, documenting, analyzing and managing contractual claims and project changes.
+</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container intro-grid">
+
+<div>
+<h2 class="section-title" data-en="Structured Claims. Defensible Project Records." data-fa="ادعاهای ساختاریافته؛ مستندات قابل دفاع پروژه">Structured Claims. Defensible Project Records.</h2>
+<div class="gold-line"></div>
+<p class="section-lead" data-en="Changes, delays and unexpected events can affect project cost, time and contractual obligations. Effective claims management requires accurate records, clear contractual understanding and systematic analysis. RAMON GROUP supports project teams in organizing claim-related information and evaluating its potential impact."
+data-fa="تغییرات، تأخیرات و رویدادهای پیش‌بینی‌نشده می‌توانند بر هزینه، زمان و تعهدات قراردادی پروژه اثر بگذارند. مدیریت مؤثر ادعا نیازمند مستندات دقیق، شناخت روشن قرارداد و تحلیل نظام‌مند است. گروه رامون به تیم‌های پروژه در سامان‌دهی اطلاعات مرتبط با ادعا و ارزیابی آثار احتمالی آن کمک می‌کند.">
+Changes, delays and unexpected events can affect project cost, time and contractual obligations. Effective claims management requires accurate records, clear contractual understanding and systematic analysis. RAMON GROUP supports project teams in organizing claim-related information and evaluating its potential impact.
+</p>
+</div>
+
+<div class="intro-panel">
+<h3 data-en="Our Approach" data-fa="رویکرد ما">Our Approach</h3>
+<p data-en="We emphasize traceable documentation, transparent analysis and alignment between project records, schedule information and contractual requirements."
+data-fa="تأکید ما بر مستندسازی قابل ردیابی، تحلیل شفاف و ایجاد ارتباط میان سوابق پروژه، اطلاعات زمان‌بندی و الزامات قراردادی است.">
+We emphasize traceable documentation, transparent analysis and alignment between project records, schedule information and contractual requirements.
+</p>
+</div>
+
+</div>
+</section>
+
+<section class="section scope-section">
+<div class="container">
+
+<h2 class="section-title" data-en="Claims Management Services" data-fa="خدمات مدیریت ادعا و کلیم">Claims Management Services</h2>
+<div class="gold-line"></div>
+<p class="section-lead" data-en="Our services support the systematic review and management of project claims and changes."
+data-fa="خدمات ما از بررسی و مدیریت نظام‌مند ادعاها و تغییرات پروژه پشتیبانی می‌کند.">
+Our services support the systematic review and management of project claims and changes.
+</p>
+
+<div class="scope-grid">
+
+<div class="scope-card">
+<div class="scope-number">01</div>
+<h3 data-en="Claim Identification" data-fa="شناسایی ادعا">Claim Identification</h3>
+<p data-en="Reviewing project events, instructions, changes and circumstances that may give rise to contractual claims."
+data-fa="بررسی رویدادها، دستورکارها، تغییرات و شرایطی که ممکن است منجر به ایجاد ادعاهای قراردادی شوند.">Reviewing project events, instructions, changes and circumstances that may give rise to contractual claims.</p>
+</div>
+
+<div class="scope-card">
+<div class="scope-number">02</div>
+<h3 data-en="Claim Documentation" data-fa="مستندسازی ادعا">Claim Documentation</h3>
+<p data-en="Organizing correspondence, site records, instructions, progress data and supporting project documents."
+data-fa="سامان‌دهی مکاتبات، سوابق کارگاهی، دستورکارها، اطلاعات پیشرفت و مستندات پشتیبان پروژه.">Organizing correspondence, site records, instructions, progress data and supporting project documents.</p>
+</div>
+
+<div class="scope-card">
+<div class="scope-number">03</div>
+<h3 data-en="Delay Analysis" data-fa="تحلیل تأخیرات">Delay Analysis</h3>
+<p data-en="Reviewing schedule impacts, critical activities, delay events and their relationship to project completion."
+data-fa="بررسی آثار زمانی، فعالیت‌های بحرانی، رویدادهای تأخیر و ارتباط آن‌ها با زمان تکمیل پروژه.">Reviewing schedule impacts, critical activities, delay events and their relationship to project completion.</p>
+</div>
+
+<div class="scope-card">
+<div class="scope-number">04</div>
+<h3 data-en="Variation Assessment" data-fa="ارزیابی تغییرات">Variation Assessment</h3>
+<p data-en="Reviewing scope changes, additional works and their potential time and cost implications."
+data-fa="بررسی تغییرات محدوده، کارهای اضافی و آثار احتمالی آن‌ها بر زمان و هزینه پروژه.">Reviewing scope changes, additional works and their potential time and cost implications.</p>
+</div>
+
+<div class="scope-card">
+<div class="scope-number">05</div>
+<h3 data-en="Time & Cost Impact Review" data-fa="بررسی آثار زمانی و هزینه‌ای">Time & Cost Impact Review</h3>
+<p data-en="Assessing the available project records to support evaluation of time-related and cost-related impacts."
+data-fa="ارزیابی سوابق موجود پروژه برای پشتیبانی از بررسی آثار مرتبط با زمان و هزینه.">Assessing the available project records to support evaluation of time-related and cost-related impacts.</p>
+</div>
+
+<div class="scope-card">
+<div class="scope-number">06</div>
+<h3 data-en="Claim Report Preparation" data-fa="تهیه گزارش ادعا">Claim Report Preparation</h3>
+<p data-en="Preparing structured claim narratives, supporting chronologies, analysis summaries and evidence references."
+data-fa="تهیه شرح ساختاریافته ادعا، توالی زمانی رویدادها، خلاصه تحلیل‌ها و ارجاعات مستندات پشتیبان.">Preparing structured claim narratives, supporting chronologies, analysis summaries and evidence references.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+<h2 class="section-title" data-en="Our Claims Management Process" data-fa="فرآیند مدیریت ادعا در گروه رامون">Our Claims Management Process</h2>
+<div class="gold-line"></div>
+
+<div class="process-grid">
+
+<div class="process-item">
+<span>01</span>
+<h3 data-en="Identify Events" data-fa="شناسایی رویدادها">Identify Events</h3>
+<p data-en="Reviewing project events, changes and circumstances relevant to potential claims."
+data-fa="بررسی رویدادها، تغییرات و شرایط مرتبط با ادعاهای احتمالی پروژه.">Reviewing project events, changes and circumstances relevant to potential claims.</p>
+</div>
+
+<div class="process-item">
+<span>02</span>
+<h3 data-en="Collect Evidence" data-fa="جمع‌آوری مستندات">Collect Evidence</h3>
+<p data-en="Gathering correspondence, records, schedules and supporting documents."
+data-fa="جمع‌آوری مکاتبات، سوابق، برنامه‌های زمان‌بندی و مستندات پشتیبان.">Gathering correspondence, records, schedules and supporting documents.</p>
+</div>
+
+<div class="process-item">
+<span>03</span>
+<h3 data-en="Analyze Impacts" data-fa="تحلیل آثار">Analyze Impacts</h3>
+<p data-en="Assessing contractual, schedule and cost implications based on available records."
+data-fa="ارزیابی آثار قراردادی، زمانی و هزینه‌ای بر اساس سوابق موجود.">Assessing contractual, schedule and cost implications based on available records.</p>
+</div>
+
+<div class="process-item">
+<span>04</span>
+<h3 data-en="Prepare Reports" data-fa="تهیه گزارش‌ها">Prepare Reports</h3>
+<p data-en="Organizing findings and preparing structured claim documentation."
+data-fa="سامان‌دهی یافته‌ها و تهیه مستندات ساختاریافته ادعا.">Organizing findings and preparing structured claim documentation.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section deliverables">
+<div class="container">
+
+<h2 class="section-title" data-en="Key Claims Deliverables" data-fa="خروجی‌های اصلی مدیریت ادعا">Key Claims Deliverables</h2>
+<div class="gold-line"></div>
+
+<div class="deliverable-grid">
+<div class="deliverable-item" data-en="Claim Event Register" data-fa="دفتر ثبت رویدادهای ادعا">Claim Event Register</div>
+<div class="deliverable-item" data-en="Project Correspondence & Evidence Log" data-fa="فهرست مکاتبات و مستندات پشتیبان">Project Correspondence & Evidence Log</div>
+<div class="deliverable-item" data-en="Delay Analysis Report" data-fa="گزارش تحلیل تأخیرات">Delay Analysis Report</div>
+<div class="deliverable-item" data-en="Variation & Change Register" data-fa="دفتر ثبت تغییرات و کارهای اضافی">Variation & Change Register</div>
+<div class="deliverable-item" data-en="Time and Cost Impact Assessment" data-fa="ارزیابی آثار زمانی و هزینه‌ای">Time and Cost Impact Assessment</div>
+<div class="deliverable-item" data-en="Structured Claim Report" data-fa="گزارش ساختاریافته ادعا">Structured Claim Report</div>
+</div>
+
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2 data-en="Need Support with Project Claims?"
+data-fa="برای مدیریت ادعاهای پروژه به پشتیبانی نیاز دارید؟">
+Need Support with Project Claims?
+</h2>
+
+<p data-en="Contact RAMON GROUP to discuss your contractual claims, project changes and delay analysis requirements."
+data-fa="برای بررسی ادعاهای قراردادی، تغییرات پروژه و نیازهای تحلیل تأخیرات با گروه رامون در ارتباط باشید.">
+Contact RAMON GROUP to discuss your contractual claims, project changes and delay analysis requirements.
+</p>
+
+<a class="cta-button" href="https://ble.ir/ramongroup402" target="_blank" rel="noopener noreferrer"
+data-en="Message Us on Bale" data-fa="ارسال پیام در بله">Message Us on Bale</a>
+
+<div class="cta-phone">
+<a href="tel:+989129439104">+98 912 943 9104</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-inner">
+
+<a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+
+<p class="footer-description"
+data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training."
+data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">
+RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training.
+</p>
+
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/ramin-mehdizadeh-634a57381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a>
+<a href="https://wa.me/989129439104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+
+</div>
+
+<div class="copyright"
+data-en="© 2026 RAMON GROUP. All Rights Reserved."
+data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.">
+© 2026 RAMON GROUP. All Rights Reserved.
+</div>
+</div>
+</footer>
+
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+
+let currentLanguage='en';
+
+function setLanguage(language){
+currentLanguage=language;
+document.documentElement.lang=language;
+document.documentElement.dir=language==='fa'?'rtl':'ltr';
+document.body.classList.toggle('fa',language==='fa');
+
+document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+language);
+});
+
+languageButton.textContent=language==='en'?'فارسی':'English';
+
+document.title=language==='en'
+?'RAMON GROUP | Claims Management'
+:'گروه رامون | مدیریت ادعا و کلیم';
+}
+
+languageButton.addEventListener('click',()=>{
+setLanguage(currentLanguage==='en'?'fa':'en');
+});
+
+menuButton.addEventListener('click',()=>{
+mainNav.classList.toggle('open');
+});
+
+mainNav.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>{
+mainNav.classList.remove('open');
+});
+});
+
+setLanguage('en');
+</script>
+
+</body>
+</html>
