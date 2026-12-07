@@ -2,576 +2,536 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="RAMON GROUP provides international project services, project controls, planning, consulting and contractual support.">
-  <title>Services | RAMON GROUP</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMON GROUP | Services</title>
 
-  <style>
-    :root {
-      --navy: #17243a;
-      --gold: #b08b43;
-      --light: #f7f7f5;
-      --text: #344054;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root{
+--navy:#091725;
+--navy2:#12283b;
+--gold:#c9a45c;
+--gold2:#e2c787;
+--white:#ffffff;
+--ink:#182635;
+--muted:#66727e;
+--light:#f5f6f7;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      color: var(--text);
-      background: #fff;
-      line-height: 1.7;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Inter,Vazirmatn,sans-serif;
+color:var(--ink);
+line-height:1.8;
+background:#fff;
+}
+body.fa{
+font-family:Vazirmatn,sans-serif;
+direction:rtl;
+text-align:right;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
 
-    a {
-      text-decoration: none;
-    }
+/* HEADER */
+header{
+position:sticky;
+top:0;
+z-index:1000;
+background:#fff;
+border-bottom:2px solid var(--gold);
+box-shadow:0 5px 24px #0917250b;
+}
+.header-inner{
+min-height:86px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+}
+.brand img{
+display:block;
+width:150px;
+height:72px;
+object-fit:contain;
+}
+nav{display:flex;align-items:center;gap:24px}
+nav a{
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+transition:.2s;
+}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{
+background:#fff;
+color:var(--navy);
+border:1px solid var(--gold);
+padding:8px 13px;
+border-radius:3px;
+font-weight:700;
+}
+.menu-button{display:none}
 
-    header {
-      background: #fff;
-      border-bottom: 1px solid #e8e8e8;
-      position: relative;
-      z-index: 10;
-    }
+/* DROPDOWN */
+.nav-dropdown{
+position:relative;
+display:flex;
+align-items:center;
+}
+.dropdown-toggle{
+display:inline-block;
+padding:30px 0;
+}
+.dropdown-menu{
+display:none;
+position:absolute;
+top:100%;
+left:0;
+min-width:230px;
+background:#fff;
+border-top:3px solid var(--gold);
+box-shadow:0 12px 30px rgba(0,0,0,.14);
+padding:8px 0;
+z-index:1000;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu{
+display:block;
+}
+.dropdown-menu a{
+display:block;
+padding:11px 18px;
+color:var(--navy);
+font-size:13px;
+font-weight:600;
+white-space:nowrap;
+}
+.dropdown-menu a:hover{
+background:#f7f5ef;
+color:#a47c32;
+}
+body.fa .dropdown-menu{
+left:auto;
+right:0;
+text-align:right;
+}
 
-    .header-inner {
-      max-width: 1250px;
-      min-height: 86px;
-      margin: auto;
-      padding: 10px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
+/* PAGE BANNER */
+.page-banner{
+background:linear-gradient(120deg,#091725,#19334a);
+color:#fff;
+padding:75px 20px;
+text-align:center;
+border-bottom:4px solid var(--gold);
+}
+.page-banner .eyebrow{
+color:var(--gold2);
+font-size:12px;
+font-weight:700;
+letter-spacing:2px;
+}
+.page-banner h1{
+font-size:clamp(32px,5vw,46px);
+margin:12px 0;
+}
+.page-banner p{
+color:#c6d0d9;
+font-size:15px;
+max-width:750px;
+margin:auto;
+}
 
-    .brand img {
-      width: 150px;
-      height: 72px;
-      object-fit: contain;
-      display: block;
-    }
+/* SERVICES CONTENT */
+.services{
+padding:85px 0;
+background:var(--light);
+}
+.section-heading{
+text-align:center;
+max-width:780px;
+margin:0 auto 48px;
+}
+.section-heading .eyebrow{
+display:block;
+margin-bottom:10px;
+color:#a47c32;
+font-weight:700;
+font-size:13px;
+}
+.section-heading h2{
+font-size:clamp(27px,4vw,39px);
+color:var(--navy);
+line-height:1.4;
+margin-bottom:12px;
+}
+.section-heading p{
+color:var(--muted);
+font-size:15px;
+}
+.service-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+.service-card{
+background:#fff;
+padding:30px 23px;
+border-bottom:3px solid transparent;
+box-shadow:0 8px 30px #0a1e300d;
+transition:.25s;
+}
+.service-card:hover{
+transform:translateY(-6px);
+border-bottom-color:var(--gold);
+}
+.service-number{
+font-size:27px;
+font-weight:800;
+color:var(--gold);
+margin-bottom:12px;
+}
+.service-card h3{
+font-size:17px;
+color:var(--navy);
+margin-bottom:10px;
+}
+.service-card p{
+font-size:14px;
+color:#6b7782;
+}
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+/* CONTACT CTA */
+.contact-cta{
+padding:65px 0;
+background:#fff;
+}
+.contact-panel{
+background:var(--navy);
+padding:45px 30px;
+text-align:center;
+color:#fff;
+border-top:4px solid var(--gold);
+}
+.contact-panel h2{
+font-size:clamp(25px,4vw,32px);
+margin-bottom:12px;
+}
+.contact-panel p{
+color:#c6d0d9;
+max-width:700px;
+margin:0 auto 22px;
+}
+.contact-link{
+display:inline-block;
+padding:11px 22px;
+border:1px solid var(--gold);
+color:var(--gold2);
+font-weight:700;
+font-size:14px;
+transition:.2s;
+}
+.contact-link:hover{
+background:var(--gold);
+color:var(--navy);
+}
 
-    nav a {
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-    }
+/* FOOTER */
+footer{
+background:#fff;
+color:var(--ink);
+padding:38px 0 20px;
+border-top:2px solid var(--gold);
+}
+.footer-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:28px;
+padding-bottom:25px;
+}
+.footer-logo img{
+width:145px;
+height:75px;
+object-fit:contain;
+}
+.footer-description{
+max-width:520px;
+color:#526170;
+font-size:13px;
+}
+.footer-social{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+.footer-social a{
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+border-bottom:1px solid var(--gold);
+}
+.copyright{
+border-top:1px solid #e5e5e5;
+padding-top:17px;
+color:#687581;
+text-align:center;
+font-size:12px;
+}
 
-    nav a:hover {
-      color: var(--gold);
-    }
+/* RESPONSIVE */
+body.fa nav{direction:rtl}
 
-    .nav-dropdown {
-      position: relative;
-    }
+@media(max-width:900px){
+.header-inner{flex-wrap:wrap;padding:9px 0}
+.brand img{width:130px}
+.menu-button{display:block}
+nav{
+display:none;
+width:100%;
+flex-direction:column;
+align-items:stretch;
+gap:0;
+padding:8px 0;
+}
+nav.open{display:flex}
+nav a{
+padding:10px 5px;
+border-top:1px solid #09172512;
+}
+.nav-dropdown{
+display:block;
+width:100%;
+}
+.dropdown-toggle{
+display:block;
+padding:12px 5px;
+}
+.dropdown-menu{
+position:static;
+display:none;
+width:100%;
+min-width:0;
+box-shadow:none;
+border-top:0;
+padding:0;
+}
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu{
+display:block;
+}
+.dropdown-menu a{padding:10px 25px}
+.service-grid{grid-template-columns:repeat(2,1fr)}
+.footer-inner{flex-wrap:wrap}
+}
 
-    .dropdown-toggle {
-      display: inline-block;
-      padding: 25px 0;
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      min-width: 230px;
-      background: #fff;
-      border-top: 3px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(0,0,0,.14);
-      padding: 8px 0;
-      z-index: 20;
-    }
-
-    .nav-dropdown:hover .dropdown-menu,
-    .nav-dropdown:focus-within .dropdown-menu {
-      display: block;
-    }
-
-    .dropdown-menu a {
-      display: block;
-      padding: 10px 18px;
-      white-space: nowrap;
-    }
-
-    body.fa .dropdown-menu {
-      left: auto;
-      right: 0;
-      text-align: right;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .language-button,
-    .menu-button {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--gold);
-      padding: 8px 13px;
-      border-radius: 3px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .menu-button {
-      display: none;
-    }
-
-    .page-banner {
-      background: linear-gradient(120deg, #101c2e, #263b58);
-      color: #fff;
-      padding: 75px 20px;
-      text-align: center;
-    }
-
-    .page-banner .eyebrow {
-      color: #d7b66e;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .page-banner h1 {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-
-    .page-banner p {
-      max-width: 760px;
-      margin: auto;
-      color: #e4e9f0;
-      font-size: 16px;
-    }
-
-    .services-section {
-      max-width: 1200px;
-      margin: auto;
-      padding: 75px 22px 90px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading span {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: 30px;
-      margin-top: 8px;
-    }
-
-    .section-heading p {
-      max-width: 720px;
-      margin: 12px auto 0;
-      color: #667085;
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-    }
-
-    .service-card {
-      border: 1px solid #e7e7e7;
-      border-bottom: 3px solid var(--gold);
-      padding: 28px;
-      background: #fff;
-      transition: .25s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 28px rgba(0,0,0,.08);
-    }
-
-    .service-number {
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .service-card h3 {
-      color: var(--navy);
-      font-size: 19px;
-      margin: 12px 0;
-    }
-
-    .service-card p {
-      color: #667085;
-      font-size: 14px;
-      min-height: 75px;
-    }
-
-    .service-card a {
-      display: inline-block;
-      margin-top: 18px;
-      color: #9a742e;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .service-card a:hover {
-      color: var(--navy);
-    }
-
-    .cta {
-      background: var(--light);
-      text-align: center;
-      padding: 55px 20px;
-    }
-
-    .cta h2 {
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .cta p {
-      max-width: 650px;
-      margin: auto;
-      color: #667085;
-    }
-
-    .cta a {
-      display: inline-block;
-      margin-top: 22px;
-      background: var(--navy);
-      color: #fff;
-      padding: 11px 25px;
-      border-radius: 3px;
-    }
-
-    footer {
-      background: #101c2e;
-      color: #dce2eb;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 13px;
-    }
-
-    body.fa {
-      font-family: Tahoma, Arial, sans-serif;
-    }
-
-    body.fa nav,
-    body.fa .header-inner {
-      direction: rtl;
-    }
-
-    body.fa .page-banner,
-    body.fa .services-section,
-    body.fa .cta {
-      direction: rtl;
-    }
-
-    body.fa .page-banner .eyebrow {
-      letter-spacing: 0;
-    }
-
-    @media (max-width: 1050px) {
-      .header-inner {
-        flex-wrap: wrap;
-      }
-
-      nav {
-        gap: 12px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .header-inner {
-        min-height: 75px;
-      }
-
-      .menu-button {
-        display: block;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #fff;
-        padding: 15px 22px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        box-shadow: 0 12px 20px rgba(0,0,0,.1);
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      nav > a,
-      .dropdown-toggle {
-        display: block;
-        padding: 12px 0;
-      }
-
-      .nav-dropdown {
-        width: 100%;
-      }
-
-      .dropdown-menu {
-        position: static;
-        display: none;
-        box-shadow: none;
-        border-top: 0;
-        padding: 0;
-        width: 100%;
-      }
-
-      .nav-dropdown:focus-within .dropdown-menu,
-      .nav-dropdown.open .dropdown-menu {
-        display: block;
-      }
-
-      .dropdown-menu a {
-        padding: 9px 22px;
-      }
-
-      .page-banner {
-        padding: 55px 20px;
-      }
-
-      .page-banner h1 {
-        font-size: 29px;
-      }
-
-      .section-heading h2 {
-        font-size: 25px;
-      }
-    }
-  </style>
+@media(max-width:600px){
+.services{padding:65px 0}
+.page-banner{padding:55px 15px}
+.service-grid{grid-template-columns:1fr}
+.contact-cta{padding:45px 0}
+.contact-panel{padding:38px 20px}
+.footer-inner{
+flex-direction:column;
+align-items:flex-start;
+}
+.footer-social{gap:15px}
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="RAMON GROUP Home">
-        <img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-logo.png"
-             alt="RAMON GROUP">
-      </a>
 
-      <nav id="mainNav">
-        <a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+<!-- HEADER -->
+<header>
+<div class="container header-inner">
 
-        <div class="nav-dropdown">
-          <a href="services.html" class="dropdown-toggle"
-             data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
-          <div class="dropdown-menu">
-            <a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
-            <a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
-            <a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
-            <a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
-            <a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
-            <a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
-          </div>
-        </div>
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
 
-        <div class="nav-dropdown">
-          <a href="industries.html" class="dropdown-toggle"
-             data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a>
-          <div class="dropdown-menu">
-            <a href="oil-gas.html" data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</a>
-            <a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a>
-            <a href="civil-projects.html" data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</a>
-            <a href="roads-water.html" data-en="Roads & Water" data-fa="راه و انتقال آب">Roads & Water</a>
-          </div>
-        </div>
+<nav id="mainNav">
 
-        <a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
-        <a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
-        <a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
-        <a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
-        <a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
-        <a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
-      </nav>
+<a href="index.html" data-en="Home" data-fa="خانه">Home</a>
 
-      <div class="header-actions">
-        <button class="language-button" id="languageButton" type="button">فارسی</button>
-        <button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
-      </div>
-    </div>
-  </header>
+<div class="nav-dropdown">
+<a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+<div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+</div>
+</div>
 
-  <main>
-    <section class="page-banner">
-      <div class="eyebrow" data-en="RAMON GROUP | INTERNATIONAL PROJECT SERVICES"
-           data-fa="گروه رامون | خدمات بین‌المللی پروژه">
-        RAMON GROUP | INTERNATIONAL PROJECT SERVICES
-      </div>
-      <h1 data-en="Our Services" data-fa="خدمات گروه رامون">Our Services</h1>
-      <p data-en="Integrated project services designed to support effective planning, informed decisions and successful project delivery."
-         data-fa="خدمات یکپارچه پروژه با هدف پشتیبانی از برنامه‌ریزی مؤثر، تصمیم‌گیری آگاهانه و اجرای موفق پروژه‌ها.">
-        Integrated project services designed to support effective planning, informed decisions and successful project delivery.
-      </p>
-    </section>
+<div class="nav-dropdown">
+<a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a>
+<div class="dropdown-menu">
+<a href="oil-gas.html" data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</a>
+<a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a>
+<a href="civil-projects.html" data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</a>
+<a href="roads-water.html" data-en="Roads & Water" data-fa="راه و انتقال آب">Roads & Water</a>
+</div>
+</div>
 
-    <section class="services-section">
-      <div class="section-heading">
-        <span data-en="WHAT WE DO" data-fa="حوزه فعالیت ما">WHAT WE DO</span>
-        <h2 data-en="Professional Project Services"
-            data-fa="خدمات تخصصی مدیریت و اجرای پروژه">
-          Professional Project Services
-        </h2>
-        <p data-en="RAMON GROUP provides practical and professional services across the project lifecycle, with a focus on engineering, energy and infrastructure projects."
-           data-fa="گروه رامون در سراسر چرخه عمر پروژه، خدماتی کاربردی و تخصصی با تمرکز بر پروژه‌های مهندسی، انرژی و زیرساخت ارائه می‌دهد.">
-          RAMON GROUP provides practical and professional services across the project lifecycle, with a focus on engineering, energy and infrastructure projects.
-        </p>
-      </div>
+<a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
 
-      <div class="service-grid">
-        <article class="service-card">
-          <div class="service-number">01</div>
-          <h3 data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</h3>
-          <p data-en="Project monitoring, performance measurement, progress reporting and integrated cost and schedule control."
-             data-fa="پایش پروژه، سنجش عملکرد، گزارش‌دهی پیشرفت و کنترل یکپارچه هزینه و زمان‌بندی.">
-            Project monitoring, performance measurement, progress reporting and integrated cost and schedule control.
-          </p>
-          <a href="project-controls.html" data-en="Explore Service →" data-fa="مشاهده خدمات ←">Explore Service →</a>
-        </article>
+</nav>
 
-        <article class="service-card">
-          <div class="service-number">02</div>
-          <h3 data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</h3>
-          <p data-en="Development, review and updating of project schedules, WBS structures, resource plans and baselines."
-             data-fa="تهیه، بازبینی و به‌روزرسانی برنامه‌های زمان‌بندی، ساختار شکست کار، برنامه منابع و خطوط مبنا.">
-            Development, review and updating of project schedules, WBS structures, resource plans and baselines.
-          </p>
-          <a href="planning-scheduling.html" data-en="Explore Service →" data-fa="مشاهده خدمات ←">Explore Service →</a>
-        </article>
+<div class="header-actions">
+<button class="language-button" id="languageButton" type="button">فارسی</button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
 
-        <article class="service-card">
-          <div class="service-number">03</div>
-          <h3 data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</h3>
-          <p data-en="Professional support for project management systems, controls processes, performance improvement and decision-making."
-             data-fa="ارائه مشاوره تخصصی در زمینه سیستم‌های مدیریت پروژه، فرآیندهای کنترل، بهبود عملکرد و تصمیم‌گیری.">
-            Professional support for project management systems, controls processes, performance improvement and decision-making.
-          </p>
-          <a href="project-consulting.html" data-en="Explore Service →" data-fa="مشاهده خدمات ←">Explore Service →</a>
-        </article>
+</div>
+</header>
 
-        <article class="service-card">
-          <div class="service-number">04</div>
-          <h3 data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</h3>
-          <p data-en="Schedule and delay analysis, claim preparation, supporting documentation and contractual entitlement assessment."
-             data-fa="تحلیل زمان‌بندی و تأخیرات، تهیه و تنظیم ادعا، مستندسازی پشتیبان و بررسی استحقاق قراردادی.">
-            Schedule and delay analysis, claim preparation, supporting documentation and contractual entitlement assessment.
-          </p>
-          <a href="claims-management.html" data-en="Explore Service →" data-fa="مشاهده خدمات ←">Explore Service →</a>
-        </article>
+<!-- PAGE BANNER -->
+<section class="page-banner">
+<span class="eyebrow" data-en="RAMON GROUP | INTERNATIONAL PROJECT SERVICES" data-fa="گروه رامون | خدمات بین‌المللی پروژه">RAMON GROUP | INTERNATIONAL PROJECT SERVICES</span>
+<h1 data-en="Our Services" data-fa="خدمات ما">Our Services</h1>
+<p data-en="Professional project services, consulting and technical solutions across major industries." data-fa="ارائه خدمات تخصصی پروژه، مشاوره و راهکارهای فنی در صنایع مختلف.">Professional project services, consulting and technical solutions across major industries.</p>
+</section>
 
-        <article class="service-card">
-          <div class="service-number">05</div>
-          <h3 data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</h3>
-          <p data-en="Contract administration support, correspondence management, change tracking and contractual documentation."
-             data-fa="پشتیبانی مدیریت قرارداد، مدیریت مکاتبات، پیگیری تغییرات و تهیه و کنترل مستندات قراردادی.">
-            Contract administration support, correspondence management, change tracking and contractual documentation.
-          </p>
-          <a href="contractual-support.html" data-en="Explore Service →" data-fa="مشاهده خدمات ←">Explore Service →</a>
-        </article>
+<!-- SERVICES -->
+<section class="services">
+<div class="container">
 
-        <article class="service-card">
-          <div class="service-number">06</div>
-          <h3 data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</h3>
-          <p data-en="Preparation, compilation and review of tender documents, technical and commercial submissions and tender schedules."
-             data-fa="تهیه، جمع‌آوری و بازبینی اسناد مناقصات، مدارک فنی و بازرگانی و برنامه زمان‌بندی مناقصه.">
-            Preparation, compilation and review of tender documents, technical and commercial submissions and tender schedules.
-          </p>
-          <a href="tender-services.html" data-en="Explore Service →" data-fa="مشاهده خدمات ←">Explore Service →</a>
-        </article>
-      </div>
-    </section>
+<div class="section-heading">
+<span class="eyebrow" data-en="WHAT WE DO" data-fa="حوزه فعالیت ما">WHAT WE DO</span>
+<h2 data-en="Professional Services" data-fa="خدمات تخصصی رامون">Professional Services</h2>
+<p data-en="RAMON GROUP provides integrated services to support projects from planning and development through execution and control." data-fa="گروه رامون خدمات یکپارچه‌ای برای پشتیبانی از پروژه‌ها، از مرحله برنامه‌ریزی و توسعه تا اجرا و کنترل ارائه می‌دهد.">RAMON GROUP provides integrated services to support projects from planning and development through execution and control.</p>
+</div>
 
-    <section class="cta">
-      <h2 data-en="Looking for Project Support?"
-          data-fa="به خدمات تخصصی پروژه نیاز دارید؟">
-        Looking for Project Support?
-      </h2>
-      <p data-en="Get in touch with RAMON GROUP to discuss your project requirements and explore how we can support your objectives."
-         data-fa="برای بررسی نیازهای پروژه و آشنایی با راهکارهای همکاری، با گروه رامون در ارتباط باشید.">
-        Get in touch with RAMON GROUP to discuss your project requirements and explore how we can support your objectives.
-      </p>
-      <a href="contact.html" data-en="Contact Us" data-fa="ارتباط با ما">Contact Us</a>
-    </section>
-  </main>
+<div class="service-grid">
 
-  <footer>
-    <span data-en="© RAMON GROUP | International Project Services"
-          data-fa="© گروه رامون | خدمات بین‌المللی پروژه">
-      © RAMON GROUP | International Project Services
-    </span>
-  </footer>
+<div class="service-card">
+<div class="service-number">01</div>
+<h3 data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</h3>
+<p data-en="Project monitoring, performance measurement, progress reporting, cost control and management dashboards to support informed decisions." data-fa="پایش پروژه، سنجش عملکرد، گزارش‌دهی پیشرفت، کنترل هزینه و تهیه داشبوردهای مدیریتی برای پشتیبانی از تصمیم‌گیری.">Project monitoring, performance measurement, progress reporting, cost control and management dashboards to support informed decisions.</p>
+</div>
 
-  <script>
-    const languageButton = document.getElementById('languageButton');
-    const menuButton = document.getElementById('menuButton');
-    const mainNav = document.getElementById('mainNav');
+<div class="service-card">
+<div class="service-number">02</div>
+<h3 data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</h3>
+<p data-en="Development, review and updating of project schedules, WBS structures, resource planning and schedule analysis." data-fa="تهیه، بازنگری و به‌روزرسانی برنامه‌های زمان‌بندی پروژه، ساختار شکست کار، برنامه‌ریزی منابع و تحلیل زمان‌بندی.">Development, review and updating of project schedules, WBS structures, resource planning and schedule analysis.</p>
+</div>
 
-    let currentLanguage = 'en';
+<div class="service-card">
+<div class="service-number">03</div>
+<h3 data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</h3>
+<p data-en="Professional consulting to improve project management processes, organizational performance and project delivery." data-fa="ارائه مشاوره تخصصی برای بهبود فرآیندهای مدیریت پروژه، عملکرد سازمانی و تحقق اهداف پروژه.">Professional consulting to improve project management processes, organizational performance and project delivery.</p>
+</div>
 
-    function setLanguage(language) {
-      currentLanguage = language;
-      document.documentElement.lang = language;
-      document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
-      document.body.classList.toggle('fa', language === 'fa');
+<div class="service-card">
+<div class="service-number">04</div>
+<h3 data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</h3>
+<p data-en="Claims preparation, delay analysis, extension of time assessment and contractual entitlement support." data-fa="تهیه و مدیریت ادعاها، تحلیل تأخیرات، بررسی درخواست تمدید مدت پیمان و پشتیبانی از حقوق قراردادی.">Claims preparation, delay analysis, extension of time assessment and contractual entitlement support.</p>
+</div>
 
-      document.querySelectorAll('[data-en][data-fa]').forEach(el => {
-        el.textContent = el.getAttribute('data-' + language);
-      });
+<div class="service-card">
+<div class="service-number">05</div>
+<h3 data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</h3>
+<p data-en="Contract administration, correspondence review, contractual documentation and support throughout project execution." data-fa="مدیریت امور پیمان، بررسی مکاتبات، مستندسازی قراردادی و پشتیبانی در طول اجرای پروژه.">Contract administration, correspondence review, contractual documentation and support throughout project execution.</p>
+</div>
 
-      languageButton.textContent = language === 'en' ? 'فارسی' : 'English';
-      document.title = language === 'en'
-        ? 'Services | RAMON GROUP'
-        : 'خدمات | گروه رامون';
-    }
+<div class="service-card">
+<div class="service-number">06</div>
+<h3 data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</h3>
+<p data-en="Preparation and compilation of tender documents, technical and commercial documentation and tender schedules." data-fa="تهیه و جمع‌آوری اسناد مناقصات، تدوین مستندات فنی و بازرگانی و تهیه برنامه زمان‌بندی مناقصه.">Preparation and compilation of tender documents, technical and commercial documentation and tender schedules.</p>
+</div>
 
-    languageButton.addEventListener('click', () => {
-      setLanguage(currentLanguage === 'en' ? 'fa' : 'en');
-    });
+</div>
+</div>
+</section>
 
-    menuButton.addEventListener('click', () => {
-      mainNav.classList.toggle('open');
-    });
+<!-- CONTACT -->
+<section class="contact-cta">
+<div class="container">
+<div class="contact-panel">
+<h2 data-en="Let's Discuss Your Project" data-fa="درباره پروژه خود با ما گفت‌وگو کنید">Let's Discuss Your Project</h2>
+<p data-en="Contact RAMON GROUP to learn how our professional services can support your project objectives." data-fa="برای آشنایی با راهکارهای تخصصی رامون و بررسی نیازهای پروژه خود با ما در ارتباط باشید.">Contact RAMON GROUP to learn how our professional services can support your project objectives.</p>
+<a class="contact-link" href="contact.html" data-en="Contact Us" data-fa="تماس با ما">Contact Us</a>
+</div>
+</div>
+</section>
 
-    mainNav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          mainNav.classList.remove('open');
-        }
-      });
-    });
+<!-- FOOTER -->
+<footer>
+<div class="container">
 
-    setLanguage('en');
-  </script>
+<div class="footer-inner">
+
+<a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+
+<p class="footer-description" data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training." data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training.</p>
+
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/ramin-mehdizadeh-634a57381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a>
+<a href="https://wa.me/989129439104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+
+</div>
+
+<div class="copyright" data-en="© 2026 RAMON GROUP. All Rights Reserved." data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.">© 2026 RAMON GROUP. All Rights Reserved.</div>
+
+</div>
+</footer>
+
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+
+let currentLanguage='en';
+
+function setLanguage(language){
+currentLanguage=language;
+document.documentElement.lang=language;
+document.documentElement.dir=language==='fa'?'rtl':'ltr';
+document.body.classList.toggle('fa',language==='fa');
+
+document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+language);
+});
+
+languageButton.textContent=language==='en'?'فارسی':'English';
+
+document.title=language==='en'
+?'RAMON GROUP | Services'
+:'گروه رامون | خدمات';
+}
+
+languageButton.addEventListener('click',()=>{
+setLanguage(currentLanguage==='en'?'fa':'en');
+});
+
+menuButton.addEventListener('click',()=>{
+mainNav.classList.toggle('open');
+});
+
+mainNav.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>{
+mainNav.classList.remove('open');
+});
+});
+
+setLanguage('en');
+</script>
+
 </body>
 </html>
