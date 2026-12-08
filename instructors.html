@@ -1,0 +1,1018 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091725">
+<meta name="description" content="RAMON GROUP Instructors and Professional Experts">
+<title>RAMON GROUP | Instructors</title>
+
+<link rel="icon" type="image/png" href="ramon-profile.png">
+<link rel="shortcut icon" type="image/png" href="ramon-profile.png">
+<link rel="apple-touch-icon" href="ramon-profile.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#091725;
+  --navy2:#12283b;
+  --gold:#c9a45c;
+  --gold2:#e2c787;
+  --white:#fff;
+  --ink:#182635;
+  --muted:#66727e;
+  --light:#f5f6f7;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:Inter,Vazirmatn,sans-serif;
+  color:var(--ink);
+  line-height:1.8;
+  background:#fff;
+}
+
+body.fa{
+  font-family:Vazirmatn,sans-serif;
+  direction:rtl;
+  text-align:right;
+}
+
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#fff;
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 5px 24px #0917250b;
+}
+
+.header-inner{
+  min-height:86px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.brand img{
+  display:block;
+  width:150px;
+  height:72px;
+  object-fit:contain;
+}
+
+nav{display:flex;align-items:center;gap:24px}
+
+nav a{
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+  transition:.2s;
+}
+
+nav a:hover{color:#a47c32}
+
+.header-actions{display:flex;align-items:center;gap:10px}
+
+.language-button,.menu-button{
+  background:#fff;
+  color:var(--navy);
+  border:1px solid var(--gold);
+  padding:8px 13px;
+  border-radius:3px;
+  font-weight:700;
+}
+
+.menu-button{display:none}
+
+/* DROPDOWN */
+.nav-dropdown{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+
+.dropdown-toggle{
+  display:inline-block;
+  padding:30px 0;
+}
+
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  min-width:230px;
+  background:#fff;
+  border-top:3px solid var(--gold);
+  box-shadow:0 12px 30px rgba(0,0,0,.14);
+  padding:8px 0;
+  z-index:1000;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu{
+  display:block;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:11px 18px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+.dropdown-menu a:hover{
+  background:#f7f5ef;
+  color:#a47c32;
+}
+
+body.fa .dropdown-menu{
+  left:auto;
+  right:0;
+  text-align:right;
+}
+
+/* PAGE HERO */
+.page-hero{
+  background:linear-gradient(115deg,#091725,#18344b);
+  color:#fff;
+  padding:85px 20px;
+  text-align:center;
+  border-bottom:4px solid var(--gold);
+}
+
+.page-hero .eyebrow{
+  color:var(--gold2);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+
+.page-hero h1{
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.4;
+  margin-bottom:18px;
+}
+
+.page-hero p{
+  max-width:760px;
+  margin:auto;
+  color:#e0e6eb;
+  font-size:16px;
+}
+
+body.fa .eyebrow{letter-spacing:0}
+
+/* INTRO */
+.intro-section{
+  padding:65px 0;
+  background:#fff;
+}
+
+.intro-box{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+}
+
+.intro-box h2{
+  color:var(--navy);
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+.intro-box p{
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* INSTRUCTORS */
+.instructors-section{
+  padding:75px 0;
+  background:var(--light);
+}
+
+.section-heading{
+  text-align:center;
+  max-width:800px;
+  margin:0 auto 45px;
+}
+
+.section-heading span{
+  color:#a47c32;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.section-heading h2{
+  color:var(--navy);
+  font-size:clamp(26px,4vw,36px);
+  line-height:1.5;
+  margin:8px 0 12px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:15px;
+}
+
+.instructor-list{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+.instructor-card{
+  background:#fff;
+  border:1px solid #e6e8ea;
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 8px 30px #0a1e300d;
+  overflow:hidden;
+}
+
+.instructor-profile{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  padding:30px 35px;
+  background:#fff;
+  border-bottom:1px solid #edf0f2;
+}
+
+.instructor-photo{
+  width:145px;
+  height:145px;
+  flex-shrink:0;
+  border:3px solid var(--gold);
+  border-radius:50%;
+  overflow:hidden;
+  background:#f0f1f2;
+}
+
+.instructor-photo img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+}
+
+.instructor-initial{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#091725,#29445b);
+  color:var(--gold2);
+  font-size:42px;
+  font-weight:800;
+}
+
+.instructor-info{flex:1}
+
+.instructor-role{
+  display:inline-block;
+  color:#a47c32;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:8px;
+}
+
+.instructor-info h3{
+  color:var(--navy);
+  font-size:25px;
+  line-height:1.5;
+  margin-bottom:7px;
+}
+
+.instructor-title{
+  color:var(--muted);
+  font-size:15px;
+  font-weight:600;
+}
+
+.instructor-content{
+  padding:32px 35px;
+}
+
+.instructor-content h4{
+  color:var(--navy);
+  font-size:17px;
+  margin:20px 0 10px;
+  padding-bottom:8px;
+  border-bottom:1px solid #e7e9eb;
+}
+
+.instructor-content h4:first-child{margin-top:0}
+
+.instructor-content p{
+  color:#596774;
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.instructor-content ul{
+  padding-inline-start:22px;
+  color:#596774;
+  font-size:14px;
+}
+
+.instructor-content li{margin:7px 0}
+
+.resume-button{
+  display:inline-block;
+  margin-top:22px;
+  padding:12px 25px;
+  background:#a47d31;
+  color:#fff;
+  border-radius:4px;
+  font-size:14px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.resume-button:hover{
+  background:var(--navy);
+  transform:translateY(-2px);
+}
+
+.profile-divider{
+  height:1px;
+  background:#e9ecef;
+  margin:25px 0;
+}
+
+/* FUTURE INSTRUCTORS */
+.future-section{
+  padding:65px 0;
+  background:#fff;
+  text-align:center;
+}
+
+.future-panel{
+  max-width:850px;
+  margin:auto;
+  padding:35px;
+  background:#f7f6f2;
+  border-top:3px solid var(--gold);
+}
+
+.future-panel h2{
+  color:var(--navy);
+  font-size:25px;
+  margin-bottom:12px;
+}
+
+.future-panel p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* CTA */
+.cta{
+  background:var(--navy);
+  color:#fff;
+  text-align:center;
+  padding:65px 20px;
+}
+
+.cta h2{
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.cta p{
+  color:#d5dde4;
+  max-width:700px;
+  margin:0 auto 25px;
+  font-size:14px;
+}
+
+.cta-button{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  padding:11px 28px;
+  font-weight:800;
+  border-radius:3px;
+  transition:.2s;
+}
+
+.cta-button:hover{background:var(--gold2)}
+
+/* FOOTER */
+footer{
+  background:#fff;
+  color:var(--ink);
+  padding:38px 0 20px;
+  border-top:2px solid var(--gold);
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:28px;
+  padding-bottom:25px;
+}
+
+.footer-logo img{
+  width:145px;
+  height:75px;
+  object-fit:contain;
+}
+
+.footer-description{
+  max-width:520px;
+  color:#526170;
+  font-size:13px;
+}
+
+.footer-social{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.footer-social a{
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+  border-bottom:1px solid var(--gold);
+}
+
+.copyright{
+  border-top:1px solid #e5e5e5;
+  padding-top:17px;
+  color:#687581;
+  text-align:center;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .header-inner{flex-wrap:wrap;padding:9px 0}
+  .brand img{width:130px}
+  .menu-button{display:block}
+
+  nav{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:8px 0;
+  }
+
+  nav.open{display:flex}
+  nav a{padding:10px 5px;border-top:1px solid #09172512}
+
+  .nav-dropdown{display:block;width:100%}
+  .dropdown-toggle{display:block;padding:12px 5px}
+
+  .dropdown-menu{
+    position:static;
+    display:none;
+    width:100%;
+    min-width:0;
+    box-shadow:none;
+    border:0;
+    padding:0;
+  }
+
+  .nav-dropdown:focus-within .dropdown-menu,
+  .nav-dropdown.open .dropdown-menu{display:block}
+
+  .dropdown-menu a{padding:10px 25px}
+  .footer-inner{flex-wrap:wrap}
+}
+
+@media(max-width:600px){
+  .page-hero{padding:60px 18px}
+  .instructors-section{padding:55px 0}
+  .instructor-profile{
+    flex-direction:column;
+    text-align:center;
+    padding:25px 20px;
+  }
+  .instructor-photo{width:125px;height:125px}
+  .instructor-info h3{font-size:22px}
+  .instructor-content{padding:23px 20px}
+  .instructor-content h4{font-size:16px}
+  .footer-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .footer-social{gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="ramon-profile.png" alt="RAMON GROUP">
+</a>
+
+<nav id="mainNav">
+
+<a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+
+<div class="nav-dropdown">
+<a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+<div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+</div>
+</div>
+
+<div class="nav-dropdown">
+<a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a>
+<div class="dropdown-menu">
+<a href="oil-gas.html" data-en="Oil & Gas" data-fa="نفت و گاز">Oil & Gas</a>
+<a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a>
+<a href="civil-projects.html" data-en="Building & Civil" data-fa="ساختمان و ابنیه">Building & Civil</a>
+<a href="roads-water.html" data-en="Roads & Water" data-fa="راه و انتقال آب">Roads & Water</a>
+</div>
+</div>
+
+<a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
+
+</nav>
+
+<div class="header-actions">
+<button class="language-button" id="languageButton" type="button">فارسی</button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
+
+</div>
+</header>
+
+<main>
+
+<section class="page-hero">
+<div class="container">
+<div class="eyebrow" data-en="RAMON GROUP | INTERNATIONAL PROJECT SERVICES" data-fa="گروه رامون | خدمات بین‌المللی پروژه">
+RAMON GROUP | INTERNATIONAL PROJECT SERVICES
+</div>
+
+<h1 data-en="Our Instructors & Experts" data-fa="اساتید و متخصصان گروه رامون">
+Our Instructors & Experts
+</h1>
+
+<p
+data-en="Meet the professionals and experienced specialists contributing to RAMON GROUP's training, consulting and project services."
+data-fa="با متخصصان و مدرسان باتجربه گروه رامون در حوزه‌های آموزش، مشاوره و خدمات پروژه آشنا شوید.">
+Meet the professionals and experienced specialists contributing to RAMON GROUP's training, consulting and project services.
+</p>
+</div>
+</section>
+
+<section class="intro-section">
+<div class="container">
+<div class="intro-box">
+<h2 data-en="Professional Knowledge. Practical Experience."
+data-fa="دانش تخصصی؛ تجربه کاربردی">
+Professional Knowledge. Practical Experience.
+</h2>
+
+<p
+data-en="RAMON GROUP brings together experienced professionals with practical backgrounds in project management, planning, project controls and contractual management. Our instructors combine professional knowledge with real project experience."
+data-fa="گروه رامون مجموعه‌ای از متخصصان باتجربه در حوزه مدیریت پروژه، برنامه‌ریزی، کنترل پروژه و مدیریت قراردادها را گرد هم آورده است. مدرسان ما دانش تخصصی را با تجربه عملی در پروژه‌های واقعی تلفیق می‌کنند.">
+RAMON GROUP brings together experienced professionals with practical backgrounds in project management, planning, project controls and contractual management.
+</p>
+</div>
+</div>
+</section>
+
+<section class="instructors-section">
+<div class="container">
+
+<div class="section-heading">
+<span data-en="RAMON GROUP PROFESSIONAL TEAM" data-fa="تیم تخصصی گروه رامون">
+RAMON GROUP PROFESSIONAL TEAM
+</span>
+<h2 data-en="Meet Our Instructors" data-fa="معرفی اساتید">
+Meet Our Instructors
+</h2>
+<p
+data-en="Professional profiles, areas of expertise and selected experience."
+data-fa="معرفی حرفه‌ای، حوزه‌های تخصصی و بخشی از سوابق اجرایی و آموزشی مدرسان.">
+Professional profiles, areas of expertise and selected experience.
+</p>
+</div>
+
+<div class="instructor-list">
+
+<!-- INSTRUCTOR 1: RAMIN MEHDIZADEH -->
+<article class="instructor-card">
+
+<div class="instructor-profile">
+<div class="instructor-photo">
+<img src="ramin-profile.PNG" alt="Eng. Ramin Mehdizadeh">
+</div>
+
+<div class="instructor-info">
+<span class="instructor-role"
+data-en="INSTRUCTOR | FOUNDER & MANAGING DIRECTOR"
+data-fa="مدرس | بنیان‌گذار و مدیرعامل">
+INSTRUCTOR | FOUNDER & MANAGING DIRECTOR
+</span>
+
+<h3 data-en="Eng. Ramin Mehdizadeh"
+data-fa="استاد مهندس رامین مهدی‌زاده">
+Eng. Ramin Mehdizadeh
+</h3>
+
+<p class="instructor-title"
+data-en="Project Planning & Control Specialist"
+data-fa="متخصص برنامه‌ریزی و کنترل پروژه">
+Project Planning & Control Specialist
+</p>
+</div>
+</div>
+
+<div class="instructor-content">
+
+<h4 data-en="Professional Summary" data-fa="خلاصه حرفه‌ای">
+Professional Summary
+</h4>
+
+<p
+data-en="Project Planning & Control Engineer and Founder & Managing Director of RAMON GROUP, with professional experience in EPC projects across Oil, Gas and Petrochemical industries, as well as building projects. Experienced in both Owner/PMC and Contractor environments, project planning, scheduling, progress control, PMO systems, performance reporting and management dashboards."
+data-fa="مهندس برنامه‌ریزی و کنترل پروژه و بنیان‌گذار و مدیرعامل گروه رامون، با تجربه حرفه‌ای در پروژه‌های EPC صنایع نفت، گاز و پتروشیمی و همچنین پروژه‌های ساختمانی. دارای تجربه فعالیت در هر دو سمت کارفرما و مشاور (Owner/PMC) و پیمانکار، برنامه‌ریزی و زمان‌بندی، کنترل پیشرفت، سیستم‌های PMO، گزارش‌دهی عملکرد و داشبوردهای مدیریتی.">
+Project Planning & Control Engineer and Founder & Managing Director of RAMON GROUP, with professional experience in EPC projects across Oil, Gas and Petrochemical industries.
+</p>
+
+<h4 data-en="Core Expertise" data-fa="حوزه‌های تخصصی">
+Core Expertise
+</h4>
+
+<ul>
+<li data-en="Project Planning, Scheduling & Control"
+data-fa="برنامه‌ریزی، زمان‌بندی و کنترل پروژه">
+Project Planning, Scheduling & Control
+</li>
+<li data-en="Primavera P6, MS Project & Primavera EPPM"
+data-fa="نرم‌افزارهای Primavera P6، MS Project و Primavera EPPM">
+Primavera P6, MS Project & Primavera EPPM
+</li>
+<li data-en="WBS, CBS & Earned Value Management (EVM)"
+data-fa="ساختار شکست کار و هزینه و مدیریت ارزش کسب‌شده">
+WBS, CBS & Earned Value Management (EVM)
+</li>
+<li data-en="PMO, PMIS & Performance Management"
+data-fa="دفتر مدیریت پروژه، سیستم اطلاعات مدیریت پروژه و مدیریت عملکرد">
+PMO, PMIS & Performance Management
+</li>
+<li data-en="Power BI & Management Dashboards"
+data-fa="Power BI و داشبوردهای مدیریتی">
+Power BI & Management Dashboards
+</li>
+<li data-en="Claims Management & Delay Analysis"
+data-fa="مدیریت ادعا و تحلیل تأخیرات پروژه">
+Claims Management & Delay Analysis
+</li>
+<li data-en="Advanced Excel & Project Reporting"
+data-fa="اکسل پیشرفته و گزارش‌دهی پروژه">
+Advanced Excel & Project Reporting
+</li>
+</ul>
+
+<h4 data-en="Selected Project Experience" data-fa="پروژه‌های منتخب">
+Selected Project Experience
+</h4>
+
+<ul>
+<li data-en="Gas transmission pipeline and pressure control station projects"
+data-fa="پروژه‌های خطوط انتقال گاز و ایستگاه‌های کنترل فشار">
+Gas transmission pipeline and pressure control station projects
+</li>
+<li data-en="Floating roof tank projects in the petrochemical industry"
+data-fa="پروژه‌های مخازن سقف شناور در صنعت پتروشیمی">
+Floating roof tank projects in the petrochemical industry
+</li>
+<li data-en="PMO and PMIS implementation and management"
+data-fa="استقرار و مدیریت سیستم‌های PMO و PMIS">
+PMO and PMIS implementation and management
+</li>
+<li data-en="Planning and control of building projects"
+data-fa="برنامه‌ریزی و کنترل پروژه‌های ساختمانی">
+Planning and control of building projects
+</li>
+</ul>
+
+<a class="resume-button"
+href="RAMON_GROUP_FA_CV_Mr.Mehdizadeh.pdf"
+target="_blank"
+rel="noopener noreferrer"
+data-en="View Full Professional Resume (PDF)"
+data-fa="مشاهده رزومه حرفه‌ای کامل (PDF)">
+View Full Professional Resume (PDF)
+</a>
+
+</div>
+</article>
+
+<!-- INSTRUCTOR 2: REZA HAMZEHPOUR -->
+<article class="instructor-card">
+
+<div class="instructor-profile">
+<div class="instructor-photo">
+<div class="instructor-initial">RH</div>
+</div>
+
+<div class="instructor-info">
+<span class="instructor-role"
+data-en="PMO MANAGER | INSTRUCTOR"
+data-fa="مدیر دفتر مدیریت پروژه | مدرس">
+PMO MANAGER | INSTRUCTOR
+</span>
+
+<h3 data-en="Eng. Reza Hamzehpour"
+data-fa="استاد مهندس رضا حمزه‌پور">
+Eng. Reza Hamzehpour
+</h3>
+
+<p class="instructor-title"
+data-en="PMO Manager & Project Management Specialist"
+data-fa="مدیر دفتر مدیریت پروژه و متخصص مدیریت پروژه">
+PMO Manager & Project Management Specialist
+</p>
+</div>
+</div>
+
+<div class="instructor-content">
+
+<h4 data-en="Professional Summary" data-fa="خلاصه حرفه‌ای">
+Professional Summary
+</h4>
+
+<p
+data-en="Project management professional with an academic background in Industrial Engineering and Executive Management. Experienced in PMO management, strategic studies, project planning and control, performance reporting and professional training."
+data-fa="متخصص مدیریت پروژه با تحصیلات دانشگاهی در رشته مهندسی صنایع و مدیریت اجرایی. دارای سوابق حرفه‌ای در مدیریت دفتر مدیریت پروژه (PMO)، مطالعات راهبردی، برنامه‌ریزی و کنترل پروژه، گزارش‌دهی عملکرد و آموزش تخصصی.">
+Project management professional with an academic background in Industrial Engineering and Executive Management.
+</p>
+
+<h4 data-en="Teaching Areas" data-fa="حوزه‌های تدریس">
+Teaching Areas
+</h4>
+
+<ul>
+<li data-en="Claims Management"
+data-fa="مدیریت ادعا و کلیم">
+Claims Management
+</li>
+<li data-en="Project Management Office (PMO)"
+data-fa="دفتر مدیریت پروژه (PMO)">
+Project Management Office (PMO)
+</li>
+<li data-en="Advanced Excel"
+data-fa="اکسل پیشرفته">
+Advanced Excel
+</li>
+</ul>
+
+<h4 data-en="Professional Background" data-fa="سوابق حرفه‌ای">
+Professional Background
+</h4>
+
+<ul>
+<li data-en="PMO and Project Planning & Control Management"
+data-fa="مدیریت دفتر مدیریت پروژه و برنامه‌ریزی و کنترل پروژه">
+PMO and Project Planning & Control Management
+</li>
+<li data-en="Strategic Studies and Management Reporting"
+data-fa="مطالعات راهبردی و گزارش‌دهی مدیریتی">
+Strategic Studies and Management Reporting
+</li>
+<li data-en="Professional Publications in Project Management"
+data-fa="تألیف و انتشار آثار تخصصی در حوزه مدیریت پروژه">
+Professional Publications in Project Management
+</li>
+</ul>
+
+</div>
+</article>
+
+<!-- INSTRUCTOR 3: BEHNAM CHAHARMIR -->
+<article class="instructor-card">
+
+<div class="instructor-profile">
+<div class="instructor-photo">
+<div class="instructor-initial">BC</div>
+</div>
+
+<div class="instructor-info">
+<span class="instructor-role"
+data-en="INSTRUCTOR"
+data-fa="مدرس">
+INSTRUCTOR
+</span>
+
+<h3 data-en="Eng. Behnam Chaharmir"
+data-fa="استاد مهندس بهنام چهارمیر">
+Eng. Behnam Chaharmir
+</h3>
+
+<p class="instructor-title"
+data-en="Claims Management Instructor"
+data-fa="مدرس مدیریت ادعا و کلیم">
+Claims Management Instructor
+</p>
+</div>
+</div>
+
+<div class="instructor-content">
+
+<h4 data-en="Professional Profile" data-fa="معرفی حرفه‌ای">
+Professional Profile
+</h4>
+
+<p
+data-en="Professional instructor at RAMON GROUP in the field of Claims Management, focusing on contractual claims, project changes, delay-related issues and practical aspects of claims management."
+data-fa="مدرس تخصصی گروه رامون در حوزه مدیریت ادعا و کلیم، با تمرکز بر ادعاهای قراردادی، تغییرات پروژه، موضوعات مرتبط با تأخیرات و جنبه‌های کاربردی مدیریت ادعا.">
+Professional instructor at RAMON GROUP in the field of Claims Management.
+</p>
+
+<h4 data-en="Teaching Area" data-fa="حوزه تدریس">
+Teaching Area
+</h4>
+
+<ul>
+<li data-en="Claims Management"
+data-fa="مدیریت ادعا و کلیم">
+Claims Management
+</li>
+</ul>
+
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="future-section">
+<div class="container">
+<div class="future-panel">
+<h2 data-en="More Experts. More Knowledge."
+data-fa="متخصصان بیشتر؛ دانش گسترده‌تر.">
+More Experts. More Knowledge.
+</h2>
+
+<p
+data-en="Additional instructors and professional profiles will be introduced as RAMON GROUP expands its training and professional services."
+data-fa="با توسعه خدمات آموزشی و حرفه‌ای گروه رامون، مدرسان و متخصصان جدید نیز در این بخش معرفی خواهند شد.">
+Additional instructors and professional profiles will be introduced as RAMON GROUP expands its training and professional services.
+</p>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+
+<h2 data-en="Connect with RAMON GROUP"
+data-fa="با گروه رامون در ارتباط باشید">
+Connect with RAMON GROUP
+</h2>
+
+<p
+data-en="For professional training, consulting and project services, contact our team."
+data-fa="برای دریافت خدمات آموزشی تخصصی، مشاوره و خدمات پروژه با تیم گروه رامون در ارتباط باشید.">
+For professional training, consulting and project services, contact our team.
+</p>
+
+<a class="cta-button"
+href="https://ble.ir/ramongroup402"
+target="_blank"
+rel="noopener noreferrer"
+data-en="Contact RAMON GROUP"
+data-fa="ارتباط با گروه رامون">
+Contact RAMON GROUP
+</a>
+
+<div style="margin-top:22px;color:#e2c787;font-size:16px;font-weight:700;direction:ltr">
+<a href="tel:+989129439104">+98 912 943 9104</a>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+
+<div class="footer-inner">
+
+<a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
+<img src="ramon-profile.png" alt="RAMON GROUP">
+</a>
+
+<p class="footer-description"
+data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training."
+data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">
+RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training.
+</p>
+
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/ramin-mehdizadeh-634a57381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a>
+<a href="https://wa.me/989129439104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+
+</div>
+
+<div class="copyright"
+data-en="© 2026 RAMON GROUP. All Rights Reserved."
+data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.">
+© 2026 RAMON GROUP. All Rights Reserved.
+</div>
+
+</div>
+</footer>
+
+<script>
+(function(){
+
+  const languageButton = document.getElementById('languageButton');
+  const menuButton = document.getElementById('menuButton');
+  const mainNav = document.getElementById('mainNav');
+
+  let currentLanguage = 'en';
+
+  function setLanguage(language){
+
+    currentLanguage = language;
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
+
+    document.body.classList.toggle('fa', language === 'fa');
+
+    document.querySelectorAll('[data-en][data-fa]').forEach(function(element){
+      element.textContent = element.getAttribute('data-' + language);
+    });
+
+    languageButton.textContent = language === 'en' ? 'فارسی' : 'English';
+
+    document.title = language === 'en'
+      ? 'RAMON GROUP | Instructors'
+      : 'گروه رامون | اساتید';
+  }
+
+  languageButton.addEventListener('click',function(){
+    setLanguage(currentLanguage === 'en' ? 'fa' : 'en');
+  });
+
+  menuButton.addEventListener('click',function(){
+    mainNav.classList.toggle('open');
+  });
+
+  mainNav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',function(){
+      mainNav.classList.remove('open');
+    });
+  });
+
+  setLanguage('en');
+
+})();
+</script>
+
+</body>
+</html>
