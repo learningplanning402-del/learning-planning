@@ -680,10 +680,13 @@ const languageButton=document.getElementById('languageButton');
 const menuButton=document.getElementById('menuButton');
 const mainNav=document.getElementById('mainNav');
 
-let currentLanguage='en';
+let currentLanguage=localStorage.getItem('ramonLanguage') || 'en';
 
 function setLanguage(language){
 currentLanguage=language;
+
+localStorage.setItem('ramonLanguage',language);
+
 document.documentElement.lang=language;
 document.documentElement.dir=language==='fa'?'rtl':'ltr';
 document.body.classList.toggle('fa',language==='fa');
@@ -692,28 +695,36 @@ document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
 el.textContent=el.getAttribute('data-'+language);
 });
 
+if(languageButton){
 languageButton.textContent=language==='en'?'فارسی':'English';
+}
 
 document.title=language==='en'
 ?'RAMON GROUP | Claims Management'
 :'گروه رامون | مدیریت ادعا و کلیم';
 }
 
+if(languageButton){
 languageButton.addEventListener('click',()=>{
 setLanguage(currentLanguage==='en'?'fa':'en');
 });
+}
 
+if(menuButton && mainNav){
 menuButton.addEventListener('click',()=>{
 mainNav.classList.toggle('open');
 });
+}
 
+if(mainNav){
 mainNav.querySelectorAll('a').forEach(a=>{
 a.addEventListener('click',()=>{
 mainNav.classList.remove('open');
 });
 });
+}
 
-setLanguage('en');
+setLanguage(currentLanguage);
 </script>
 
 </body>
