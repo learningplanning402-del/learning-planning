@@ -925,6 +925,7 @@ data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.
 </div>
 </footer>
 
+
 <script>
 (function(){
 
@@ -932,11 +933,14 @@ data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.
   const menuButton = document.getElementById('menuButton');
   const mainNav = document.getElementById('mainNav');
 
-  let currentLanguage = 'en';
+  let currentLanguage = localStorage.getItem('ramonLanguage') || 'en';
 
   function setLanguage(language){
 
     currentLanguage = language;
+
+    // Save selected language for all website pages
+    localStorage.setItem('ramonLanguage', language);
 
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
@@ -947,28 +951,37 @@ data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.
       element.textContent = element.getAttribute('data-' + language);
     });
 
-    languageButton.textContent = language === 'en' ? 'فارسی' : 'English';
+    if(languageButton){
+      languageButton.textContent = language === 'en' ? 'فارسی' : 'English';
+    }
 
     document.title = language === 'en'
       ? 'RAMON GROUP | Instructors'
       : 'گروه رامون | اساتید';
   }
 
-  languageButton.addEventListener('click',function(){
-    setLanguage(currentLanguage === 'en' ? 'fa' : 'en');
-  });
-
-  menuButton.addEventListener('click',function(){
-    mainNav.classList.toggle('open');
-  });
-
-  mainNav.querySelectorAll('a').forEach(function(link){
-    link.addEventListener('click',function(){
-      mainNav.classList.remove('open');
+  if(languageButton){
+    languageButton.addEventListener('click',function(){
+      setLanguage(currentLanguage === 'en' ? 'fa' : 'en');
     });
-  });
+  }
 
-  setLanguage('en');
+  if(menuButton && mainNav){
+    menuButton.addEventListener('click',function(){
+      mainNav.classList.toggle('open');
+    });
+  }
+
+  if(mainNav){
+    mainNav.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click',function(){
+        mainNav.classList.remove('open');
+      });
+    });
+  }
+
+  // Apply previously selected language on page load
+  setLanguage(currentLanguage);
 
 })();
 </script>
