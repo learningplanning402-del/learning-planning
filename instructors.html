@@ -65,12 +65,13 @@ header{
   justify-content:space-between;
   gap:24px;
 }
-
-.brand img{
+  .brand img{
   display:block;
-  width:150px;
-  height:72px;
+  width:210px;
+  height:75px;
+  max-width:100%;
   object-fit:contain;
+  object-position:center;
 }
 
 nav{display:flex;align-items:center;gap:24px}
@@ -411,11 +412,13 @@ footer{
 }
 
 .footer-logo img{
-  width:145px;
+  display:block;
+  width:210px;
   height:75px;
+  max-width:100%;
   object-fit:contain;
+  object-position:center;
 }
-
 .footer-description{
   max-width:520px;
   color:#526170;
@@ -446,7 +449,13 @@ footer{
 /* RESPONSIVE */
 @media(max-width:900px){
   .header-inner{flex-wrap:wrap;padding:9px 0}
-  .brand img{width:130px}
+
+  .brand img{
+    width:170px;
+    height:65px;
+    object-fit:contain;
+  }
+
   .menu-button{display:block}
 
   nav{
@@ -507,16 +516,14 @@ footer{
 </head>
 
 <body>
-
 <header>
 <div class="container header-inner">
 
 <a class="brand" href="index.html" aria-label="RAMON GROUP">
-<img src="ramon-profile.png" alt="RAMON GROUP">
+<img src="ramon-logo.png?v=2" alt="RAMON GROUP">
 </a>
 
 <nav id="mainNav">
-
 <a href="index.html" data-en="Home" data-fa="خانه">Home</a>
 
 <div class="nav-dropdown">
@@ -892,7 +899,7 @@ Contact RAMON GROUP
 <div class="footer-inner">
 
 <a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
-<img src="ramon-profile.png" alt="RAMON GROUP">
+<img src="ramon-logo.png?v=2" alt="RAMON GROUP">
 </a>
 
 <p class="footer-description"
