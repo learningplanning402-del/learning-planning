@@ -879,45 +879,61 @@ section{padding:65px 0}
 
 </div>
 </footer>
+
 <script>
-const languageButton=document.getElementById('languageButton');
-const menuButton=document.getElementById('menuButton');
-const mainNav=document.getElementById('mainNav');
+const languageButton = document.getElementById('languageButton');
+const menuButton = document.getElementById('menuButton');
+const mainNav = document.getElementById('mainNav');
 
-let currentLanguage='en';
+let currentLanguage = localStorage.getItem('ramonLanguage') || 'en';
 
-function setLanguage(language){
-currentLanguage=language;
-document.documentElement.lang=language;
-document.documentElement.dir=language==='fa'?'rtl':'ltr';
-document.body.classList.toggle('fa',language==='fa');
+function setLanguage(language) {
 
-document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
-el.textContent=el.getAttribute('data-'+language);
-});
+  currentLanguage = language;
 
-languageButton.textContent=language==='en'?'فارسی':'English';
+  // Save language selection across all pages
+  localStorage.setItem('ramonLanguage', language);
 
-document.title=language==='en'
-?'RAMON GROUP | International Project Services'
-:'گروه رامون | خدمات بین‌المللی پروژه';
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('fa', language === 'fa');
+
+  document.querySelectorAll('[data-en][data-fa]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + language);
+  });
+
+  if (languageButton) {
+    languageButton.textContent = language === 'en' ? 'فارسی' : 'English';
+  }
+
+  document.title = language === 'en'
+    ? 'RAMON GROUP | International Project Services'
+    : 'گروه رامون | خدمات بین‌المللی پروژه';
 }
 
-languageButton.addEventListener('click',()=>{
-setLanguage(currentLanguage==='en'?'fa':'en');
-});
+if (languageButton) {
+  languageButton.addEventListener('click', () => {
+    setLanguage(currentLanguage === 'en' ? 'fa' : 'en');
+  });
+}
 
-menuButton.addEventListener('click',()=>{
-mainNav.classList.toggle('open');
-});
+if (menuButton && mainNav) {
+  menuButton.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
+  });
+}
 
-mainNav.querySelectorAll('a').forEach(a=>{
-a.addEventListener('click',()=>{
-mainNav.classList.remove('open');
-});
-});
+if (mainNav) {
+  mainNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+    });
+  });
+}
 
-setLanguage('en');
+// Load saved language when opening the homepage
+setLanguage(currentLanguage);
 </script>
+
 </body>
 </html>
