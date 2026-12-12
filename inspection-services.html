@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMON GROUP | Tender Services</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--navy:#091725;
+--navy2:#12283b;
+--gold:#c9a45c;
+--gold2:#e2c787;
+--ink:#182635;
+--muted:#66727e;
+--light:#f5f6f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Vazirmatn,sans-serif;color:var(--ink);line-height:1.8;background:#fff}
+body.fa{font-family:Vazirmatn,sans-serif;direction:rtl;text-align:right}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:2px solid var(--gold);box-shadow:0 5px 24px #0917250b}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{display:block;width:150px;height:72px;object-fit:contain}
+nav{display:flex;align-items:center;gap:24px}
+nav a{font-size:13px;font-weight:700;color:var(--navy);transition:.2s}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{background:#fff;color:var(--navy);border:1px solid var(--gold);padding:8px 13px;border-radius:3px;font-weight:700}
+.menu-button{display:none}
+
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.dropdown-toggle{display:inline-block;padding:30px 0}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border-top:3px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.14);padding:8px 0;z-index:1000}
+.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:11px 18px;color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap}
+.dropdown-menu a:hover{background:#f7f5ef;color:#a47c32}
+body.fa .dropdown-menu{left:auto;right:0;text-align:right}
+
+.hero{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:95px 20px;text-align:center}
+.eyebrow{color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:2px;margin-bottom:15px}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.3;margin-bottom:18px}
+.hero p{max-width:780px;margin:auto;color:#d5dde4;font-size:16px}
+
+.section{padding:75px 0}
+.section.light{background:var(--light)}
+.section-title{text-align:center;margin-bottom:42px}
+.section-title h2{color:var(--navy);font-size:30px;margin-bottom:12px}
+.section-title p{color:var(--muted);max-width:720px;margin:auto;font-size:14px}
+.intro{max-width:900px;margin:auto;text-align:center;color:#526170;font-size:15px}
+
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.service-card{background:#fff;padding:28px;border:1px solid #e6e8eb;border-top:3px solid var(--gold);box-shadow:0 8px 25px rgba(9,23,37,.04)}
+.service-card h3{color:var(--navy);font-size:17px;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:13px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.step{padding:25px;border:1px solid #e4e7ea;background:#fff}
+.step-number{color:var(--gold);font-size:30px;font-weight:800;margin-bottom:8px}
+.step h3{color:var(--navy);font-size:16px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:13px}
+
+.deliverables{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.deliverable{background:#fff;border:1px solid #e5e8eb;padding:14px 18px;color:#43515e;font-size:14px}
+.deliverable::before{content:"✓";color:var(--gold);font-weight:800;margin-right:10px}
+body.fa .deliverable::before{margin-right:0;margin-left:10px}
+
+.cta{background:var(--navy);color:#fff;text-align:center;padding:65px 20px}
+.cta h2{font-size:27px;margin-bottom:12px}
+.cta p{color:#d5dde4;max-width:700px;margin:0 auto 25px;font-size:14px}
+.cta-button{display:inline-block;background:var(--gold);color:var(--navy);padding:11px 28px;font-weight:800;border-radius:3px;transition:.2s}
+.cta-button:hover{background:var(--gold2)}
+.cta-phone{margin-top:22px;color:var(--gold2);font-size:16px;font-weight:700;direction:ltr}
+.cta-phone a{color:inherit}
+
+footer{background:#fff;color:var(--ink);padding:38px 0 20px;border-top:2px solid var(--gold)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-bottom:25px}
+.footer-logo img{width:145px;height:75px;object-fit:contain}
+.footer-description{max-width:520px;color:#526170;font-size:13px}
+.footer-social{display:flex;gap:12px;flex-wrap:wrap}
+.footer-social a{font-size:13px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold)}
+.copyright{border-top:1px solid #e5e5e5;padding-top:17px;color:#687581;text-align:center;font-size:12px}
+
+@media(max-width:900px){
+.header-inner{flex-wrap:wrap;padding:9px 0}
+.brand img{width:130px}
+.menu-button{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+nav.open{display:flex}
+nav a{padding:10px 5px;border-top:1px solid #09172512}
+.nav-dropdown{display:block;width:100%}
+.dropdown-toggle{display:block;padding:12px 0}
+.dropdown-menu{position:static;display:none;width:100%;min-width:0;box-shadow:none;border-top:0;padding:0}
+.nav-dropdown:focus-within .dropdown-menu,.nav-dropdown.open .dropdown-menu{display:block}
+.dropdown-menu a{padding:10px 25px}
+.footer-inner{flex-wrap:wrap}
+}
+@media(max-width:600px){
+.hero{padding:70px 20px}
+.section{padding:55px 0}
+.section-title h2{font-size:25px}
+.footer-inner{flex-direction:column;align-items:flex-start}
+.footer-social{gap:15px}
+}
+body.fa nav{direction:rtl}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+<nav id="mainNav">
+<a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+<div class="nav-dropdown">
+<a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+<div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning & Scheduling</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+<a href="inspection-services.html" data-en="Inspection Services" data-fa="خدمات بازرسی شخص ثالث">Inspection Services</a>
+</div>
+</div>
+<div class="nav-dropdown"><a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a><div class="dropdown-menu"><a href="oil-refining.html" data-en="Oil & Refining" data-fa="نفت و پالایش">Oil & Refining</a><a href="gas-transmission.html" data-en="Gas Transmission" data-fa="انتقال گاز">Gas Transmission</a><a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a><a href="civil-projects.html" data-en="Buildings & Civil Works" data-fa="ساختمان و ابنیه">Buildings & Civil Works</a><a href="roads-transportation.html" data-en="Roads & Transportation" data-fa="راه‌سازی و حمل‌ونقل">Roads & Transportation</a><a href="industrial-projects.html" data-en="Industrial Projects" data-fa="پروژه‌های صنعتی">Industrial Projects</a></div></div>
+<a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
+</nav>
+<div class="header-actions">
+<button class="language-button" id="languageButton" type="button">فارسی</button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="eyebrow" data-en="RAMON GROUP | INTERNATIONAL PROJECT SERVICES" data-fa="گروه رامون | خدمات بین‌المللی پروژه">RAMON GROUP | INTERNATIONAL PROJECT SERVICES</div>
+<h1 data-en="Third-Party Inspection Services" data-fa="خدمات بازرسی شخص ثالث">Third-Party Inspection Services</h1>
+<p data-en="Inspection coordination and follow-up for oil, gas, petrochemical and industrial projects, including coordination with eligible inspection bodies and inspectors listed in applicable Approved Vendor Lists (AVL)." data-fa="هماهنگی و پیگیری بازرسی‌های شخص ثالث در پروژه‌های نفت، گاز، پتروشیمی و صنایع، از جمله هماهنگی با شرکت‌ها و بازرس‌های واجد شرایط و درج‌شده در فهرست‌های تأمین‌کنندگان و بازرسان مورد تأیید (AVL).">Inspection coordination and follow-up for oil, gas, petrochemical and industrial projects, including coordination with eligible inspection bodies and inspectors listed in applicable Approved Vendor Lists (AVL).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Inspection Coordination & TPI Management" data-fa="کوردینیشن بازرسی و مدیریت فرآیند TPI">Inspection Coordination & TPI Management</h2>
+<p data-en="A coordinated interface between the client, contractor, vendor, inspection body and project quality team." data-fa="ایجاد ارتباط و هماهنگی منسجم میان کارفرما، پیمانکار، سازنده یا فروشنده، شرکت بازرسی و تیم کنترل کیفیت پروژه.">A coordinated interface between the client, contractor, vendor, inspection body and project quality team.</p>
+</div>
+<p class="intro" data-en="RAMON GROUP supports the planning, coordination and follow-up of third-party inspection activities. The service focuses on arranging the required inspection resources, tracking inspection notifications and schedules, coordinating access and documentation, and following up inspection results through the relevant project stakeholders. Inspection execution, technical acceptance and certification remain the responsibility of the appointed and authorized inspection body." data-fa="گروه رامون در برنامه‌ریزی، هماهنگی و پیگیری فعالیت‌های بازرسی شخص ثالث پشتیبانی ارائه می‌کند. این خدمات بر هماهنگی منابع بازرسی موردنیاز، پیگیری درخواست‌ها و برنامه‌های بازرسی، هماهنگی دسترسی و مدارک و پیگیری نتایج بازرسی میان ذی‌نفعان پروژه متمرکز است. انجام بازرسی تخصصی، تأیید فنی و صدور گواهی بر عهده شرکت بازرسی منصوب‌شده و دارای صلاحیت مربوطه خواهد بود.">RAMON GROUP supports the planning, coordination and follow-up of third-party inspection activities. The service focuses on arranging the required inspection resources, tracking inspection notifications and schedules, coordinating access and documentation, and following up inspection results through the relevant project stakeholders. Inspection execution, technical acceptance and certification remain the responsibility of the appointed and authorized inspection body.</p>
+</div>
+</section>
+
+<section class="section light">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Our TPI Coordination Services" data-fa="دامنه خدمات کوردینیشن بازرسی شخص ثالث">Our TPI Coordination Services</h2>
+<p data-en="Practical coordination from inspection planning to report close-out." data-fa="هماهنگی اجرایی از برنامه‌ریزی بازرسی تا دریافت و پیگیری گزارش نهایی.">Practical coordination from inspection planning to report close-out.</p>
+</div>
+<div class="service-grid">
+<div class="service-card">
+<h3 data-en="Inspection Requirements Review" data-fa="بررسی الزامات بازرسی">Inspection Requirements Review</h3>
+<p data-en="Reviewing purchase orders, technical specifications, Inspection and Test Plans (ITPs), quality requirements, inspection stages and hold or witness points." data-fa="بررسی سفارش خرید، مشخصات فنی، برنامه بازرسی و آزمون (ITP)، الزامات کیفیت، مراحل بازرسی و نقاط توقف (Hold) یا شاهد (Witness).">Reviewing purchase orders, technical specifications, Inspection and Test Plans (ITPs), quality requirements, inspection stages and hold or witness points.</p>
+</div>
+<div class="service-card">
+<h3 data-en="AVL & Inspector Eligibility Coordination" data-fa="هماهنگی AVL و احراز صلاحیت شرکت و بازرس">AVL & Inspector Eligibility Coordination</h3>
+<p data-en="Checking the applicable client or authority-approved vendor list, inspection category, technical scope, validity period and any project-specific approval conditions before nomination." data-fa="کنترل فهرست AVL کارفرما یا مرجع ذی‌صلاح، رسته بازرسی، دامنه تخصص، مدت اعتبار و شروط تأیید اختصاصی پروژه پیش از معرفی شرکت یا بازرس.">Checking the applicable client or authority-approved vendor list, inspection category, technical scope, validity period and any project-specific approval conditions before nomination.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Inspector Nomination & Scheduling" data-fa="معرفی بازرس و برنامه‌ریزی مأموریت">Inspector Nomination & Scheduling</h3>
+<p data-en="Coordinating suitable inspection resources, proposed dates, locations, vendor readiness and confirmation among the involved parties." data-fa="هماهنگی منابع بازرسی متناسب با موضوع، تاریخ و محل پیشنهادی، آمادگی سازنده یا فروشنده و اخذ تأیید طرف‌های درگیر.">Coordinating suitable inspection resources, proposed dates, locations, vendor readiness and confirmation among the involved parties.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Inspection Notification Follow-up" data-fa="پیگیری درخواست‌ها و اعلامیه‌های بازرسی">Inspection Notification Follow-up</h3>
+<p data-en="Tracking Requests for Inspection (RFI), inspection notifications, document readiness, schedule changes and pending actions." data-fa="پیگیری درخواست بازرسی (RFI)، اعلامیه‌های بازرسی، آماده‌بودن مدارک، تغییرات برنامه و اقدامات بازمانده.">Tracking Requests for Inspection (RFI), inspection notifications, document readiness, schedule changes and pending actions.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Vendor & Project Interface" data-fa="هماهنگی میان سازنده و عوامل پروژه">Vendor & Project Interface</h3>
+<p data-en="Following up with manufacturers, contractors, client representatives, quality control teams and appointed inspection companies to maintain inspection continuity." data-fa="پیگیری امور با سازندگان، پیمانکاران، نمایندگان کارفرما، تیم‌های کنترل کیفیت و شرکت‌های بازرسی منصوب‌شده برای حفظ پیوستگی فرآیند بازرسی.">Following up with manufacturers, contractors, client representatives, quality control teams and appointed inspection companies to maintain inspection continuity.</p>
+</div>
+<div class="service-card">
+<h3 data-en="Reports & Close-out Tracking" data-fa="پیگیری گزارش‌ها و بستن موارد بازرسی">Reports & Close-out Tracking</h3>
+<p data-en="Following up inspection reports, non-conformities, corrective actions, release notes and outstanding documentation through close-out." data-fa="پیگیری گزارش‌های بازرسی، عدم انطباق‌ها، اقدامات اصلاحی، مجوزهای آزادسازی و مدارک باز تا زمان تعیین تکلیف و بسته‌شدن موارد.">Following up inspection reports, non-conformities, corrective actions, release notes and outstanding documentation through close-out.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2 data-en="AVL & Approved Inspection Resources" data-fa="فهرست AVL و منابع بازرسی مورد تأیید">AVL & Approved Inspection Resources</h2>
+<p data-en="Eligibility must be checked against the list and scope applicable to each client, project and inspection assignment." data-fa="صلاحیت شرکت یا بازرس باید بر اساس فهرست و دامنه قابل اعمال برای هر کارفرما، پروژه و مأموریت بازرسی کنترل شود.">Eligibility must be checked against the list and scope applicable to each client, project and inspection assignment.</p>
+</div>
+<p class="intro" data-en="Depending on the project requirements, the relevant reference may include the Ministry of Petroleum, the National Iranian Gas Company and its related entities, or the specific AVL and approved inspection resources of the project owner. Inclusion in one list does not automatically establish approval for every client, inspection discipline or technical scope. RAMON GROUP coordinates the review of the latest available approval evidence and its applicability before inspection assignment." data-fa="با توجه به الزامات پروژه، مرجع بررسی می‌تواند شامل وزارت نفت، شرکت ملی گاز ایران و شرکت‌های تابعه یا فهرست AVL و منابع بازرسی مورد تأیید کارفرمای مشخص پروژه باشد. درج نام یک شرکت در یک فهرست، به‌تنهایی به معنای تأیید آن برای تمام کارفرمایان، رشته‌های بازرسی یا دامنه‌های فنی نیست. گروه رامون پیش از واگذاری مأموریت، هماهنگی لازم برای بررسی آخرین مستندات تأییدیه قابل استعلام و انطباق آن با نیاز پروژه را انجام می‌دهد.">Depending on the project requirements, the relevant reference may include the Ministry of Petroleum, the National Iranian Gas Company and its related entities, or the specific AVL and approved inspection resources of the project owner. Inclusion in one list does not automatically establish approval for every client, inspection discipline or technical scope. RAMON GROUP coordinates the review of the latest available approval evidence and its applicability before inspection assignment.</p>
+<div class="steps" style="margin-top:34px">
+<div class="step"><div class="step-number">01</div><h3 data-en="Identify the Governing AVL" data-fa="تعیین فهرست مرجع">Identify the Governing AVL</h3><p data-en="Confirm which authority, operating company or project owner list governs the assignment." data-fa="مشخص‌کردن فهرست مرجع متعلق به کدام وزارتخانه، شرکت اصلی یا کارفرمای پروژه است.">Confirm which authority, operating company or project owner list governs the assignment.</p></div>
+<div class="step"><div class="step-number">02</div><h3 data-en="Verify Scope & Validity" data-fa="کنترل دامنه و اعتبار">Verify Scope & Validity</h3><p data-en="Check the inspection discipline, technical scope, validity and any limitations or conditions." data-fa="کنترل رشته بازرسی، دامنه فنی، مدت اعتبار و محدودیت‌ها یا شروط احتمالی تأییدیه.">Check the inspection discipline, technical scope, validity and any limitations or conditions.</p></div>
+<div class="step"><div class="step-number">03</div><h3 data-en="Coordinate Nomination" data-fa="هماهنگی معرفی">Coordinate Nomination</h3><p data-en="Coordinate the proposed company or inspector with the client and project stakeholders for confirmation." data-fa="هماهنگی شرکت یا بازرس پیشنهادی با کارفرما و عوامل پروژه برای اخذ تأیید نهایی.">Coordinate the proposed company or inspector with the client and project stakeholders for confirmation.</p></div>
+<div class="step"><div class="step-number">04</div><h3 data-en="Track Assignment Status" data-fa="پیگیری وضعیت مأموریت">Track Assignment Status</h3><p data-en="Maintain follow-up on assignment, inspection dates, reporting and closure status." data-fa="پیگیری وضعیت ارجاع مأموریت، تاریخ بازرسی، گزارش‌دهی و بسته‌شدن موارد.">Maintain follow-up on assignment, inspection dates, reporting and closure status.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section light">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Typical Inspection Coverage" data-fa="حوزه‌های متداول قابل هماهنگی">Typical Inspection Coverage</h2>
+<p data-en="Subject to project specifications, approved scope and the appointed inspection body's competence." data-fa="متناسب با مشخصات پروژه، دامنه تأییدشده و صلاحیت شرکت بازرسی منصوب‌شده.">Subject to project specifications, approved scope and the appointed inspection body's competence.</p>
+</div>
+<div class="deliverables">
+<div class="deliverable" data-en="Static Equipment & Pressure Vessels" data-fa="تجهیزات ثابت و مخازن تحت فشار">Static Equipment & Pressure Vessels</div>
+<div class="deliverable" data-en="Piping, Valves & Fittings" data-fa="لوله، شیرآلات و اتصالات">Piping, Valves & Fittings</div>
+<div class="deliverable" data-en="Rotating Equipment & Packages" data-fa="تجهیزات دوار و پکیج‌ها">Rotating Equipment & Packages</div>
+<div class="deliverable" data-en="Welding & NDT Activities" data-fa="جوشکاری و آزمون‌های غیرمخرب">Welding & NDT Activities</div>
+<div class="deliverable" data-en="Electrical & Instrumentation Items" data-fa="تجهیزات برق و ابزار دقیق">Electrical & Instrumentation Items</div>
+<div class="deliverable" data-en="Manufacturing, FAT & Final Release" data-fa="ساخت، آزمون پذیرش کارخانه‌ای (FAT) و آزادسازی نهایی">Manufacturing, FAT & Final Release</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2 data-en="Typical Coordination Deliverables" data-fa="خروجی‌های متداول خدمات هماهنگی">Typical Coordination Deliverables</h2>
+</div>
+<div class="deliverables">
+<div class="deliverable" data-en="Inspection Requirements & ITP Review Log" data-fa="فهرست بررسی الزامات بازرسی و ITP">Inspection Requirements & ITP Review Log</div>
+<div class="deliverable" data-en="AVL / Approval Verification Record" data-fa="سوابق کنترل AVL و تأییدیه‌ها">AVL / Approval Verification Record</div>
+<div class="deliverable" data-en="Inspection Notification & Schedule Tracker" data-fa="فهرست پیگیری اعلامیه‌ها و برنامه بازرسی">Inspection Notification & Schedule Tracker</div>
+<div class="deliverable" data-en="Inspector Assignment & Coordination Log" data-fa="سوابق معرفی بازرس و هماهنگی مأموریت">Inspector Assignment & Coordination Log</div>
+<div class="deliverable" data-en="Inspection Report Follow-up Register" data-fa="فهرست پیگیری گزارش‌های بازرسی">Inspection Report Follow-up Register</div>
+<div class="deliverable" data-en="Open Items & Close-out Tracker" data-fa="فهرست موارد باز و پیگیری تا بسته‌شدن">Open Items & Close-out Tracker</div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2 data-en="Need TPI Coordination for Your Project?" data-fa="برای پروژه خود به هماهنگی بازرسی شخص ثالث نیاز دارید؟">Need TPI Coordination for Your Project?</h2>
+<p data-en="Contact RAMON GROUP for third-party inspection coordination, AVL eligibility follow-up and inspection scheduling."
+data-fa="برای هماهنگی بازرسی شخص ثالث، پیگیری صلاحیت AVL و برنامه‌ریزی مأموریت‌های بازرسی با گروه رامون در ارتباط باشید.">
+Contact RAMON GROUP for professional support in tender documentation, proposal preparation and scheduling.
+</p>
+<a class="cta-button" href="https://ble.ir/ramongroup402" target="_blank" rel="noopener noreferrer" data-en="Message Us on Bale" data-fa="ارسال پیام در بله">Message Us on Bale</a>
+<div class="cta-phone">
+<a href="tel:+989129439104">+98 912 943 9104</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-inner">
+<a class="footer-logo" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+<p class="footer-description" data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training." data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training.</p>
+<div class="footer-social">
+<a href="https://www.linkedin.com/in/ramin-mehdizadeh-634a57381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a>
+<a href="https://wa.me/989129439104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+</div>
+<div class="copyright" data-en="© 2026 RAMON GROUP. All Rights Reserved." data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.">© 2026 RAMON GROUP. All Rights Reserved.</div>
+</div>
+</footer>
+
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+let currentLanguage='en';
+
+function setLanguage(language){
+currentLanguage=language;
+document.documentElement.lang=language;
+document.documentElement.dir=language==='fa'?'rtl':'ltr';
+document.body.classList.toggle('fa',language==='fa');
+
+document.querySelectorAll('[data-en][data-fa]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+language);
+});
+
+languageButton.textContent=language==='en'?'فارسی':'English';
+document.title=language==='en'
+?'RAMON GROUP | Third-Party Inspection Services'
+:'گروه رامون | خدمات بازرسی شخص ثالث';
+}
+
+languageButton.addEventListener('click',()=>{
+setLanguage(currentLanguage==='en'?'fa':'en');
+localStorage.setItem('ramonLanguage',currentLanguage);
+});
+
+menuButton.addEventListener('click',()=>{
+mainNav.classList.toggle('open');
+});
+
+mainNav.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>{
+mainNav.classList.remove('open');
+});
+});
+
+setLanguage(localStorage.getItem('ramonLanguage')||'en');
+languageButton.addEventListener('click',()=>localStorage.setItem('ramonLanguage',currentLanguage));
+</script>
+
+</body>
+</html>
