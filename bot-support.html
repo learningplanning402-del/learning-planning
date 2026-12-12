@@ -51,7 +51,10 @@
       font-size: 22px;
       font-weight: bold;
     }
-    .english { direction: ltr; text-align: left; }
+    .english { direction: ltr; text-align: left; display:none; }
+    body.en .english { display:block; }
+    body.en .persian-content { display:none; }
+    .language-button { position:absolute; top:22px; left:22px; background:#111b2a; color:#e2c98f; border:1px solid #b99a60; border-radius:5px; padding:7px 13px; font-weight:bold; cursor:pointer; }
     footer {
       text-align: center;
       color: #aaa;
@@ -62,14 +65,15 @@
   </style>
 </head>
 <body>
-  <header>
+  <header style="position:relative">
+    <button class="language-button" id="languageButton" type="button">English</button>
     <img src="ramon-logo.png" alt="RAMON GROUP Logo">
     <div class="brand">RAMON GROUP</div>
     <div class="subtitle">INTERNATIONAL PROJECT SERVICES</div>
   </header>
 
   <main>
-    <section class="panel">
+    <section class="panel persian-content">
       <h2>معرفی مجموعه</h2>
       <p>
         RAMON GROUP در زمینه خدمات مدیریت پروژه، برنامه‌ریزی و کنترل پروژه
@@ -102,21 +106,34 @@
     </section>
 
     <section class="panel">
-      <h2>پشتیبانی کاربران | Customer Support</h2>
-      <p>برای دریافت اطلاعات بیشتر و پشتیبانی با ما تماس بگیرید.</p>
-      <p class="english">For inquiries and assistance, please contact our support team.</p>
+      <h2 data-en="Customer Support" data-fa="پشتیبانی کاربران">پشتیبانی کاربران</h2>
+      <p data-en="For more information and assistance, please contact us." data-fa="برای دریافت اطلاعات بیشتر و پشتیبانی با ما تماس بگیرید.">برای دریافت اطلاعات بیشتر و پشتیبانی با ما تماس بگیرید.</p>
       <div class="contact">
         <a href="tel:+989220323031">+98 922 032 3031</a>
       </div>
-      <p style="text-align:center">
-        وب‌سایت رسمی:
-        <a href="https://learning-planning.ir/">learning-planning.ir</a>
-      </p>
+      <p style="text-align:center" data-en="Official website:" data-fa="وب‌سایت رسمی:">وب‌سایت رسمی: <a href="https://learning-planning.ir/">learning-planning.ir</a></p>
+      <p style="text-align:center"><a href="periodic-reports.html" data-en="Periodic Project Reporting" data-fa="تهیه گزارشات دوره‌ای پروژه">تهیه گزارشات دوره‌ای پروژه</a></p>
     </section>
   </main>
 
   <footer>
     © RAMON GROUP – International Project Services
   </footer>
+
+<script>
+const languageButton=document.getElementById('languageButton');
+let currentLanguage=localStorage.getItem('ramonLanguage')||'fa';
+function setLanguage(language){
+ currentLanguage=language;
+ localStorage.setItem('ramonLanguage',language);
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='fa'?'rtl':'ltr';
+ document.body.classList.toggle('en',language==='en');
+ document.querySelectorAll('[data-en][data-fa]').forEach(el=>{el.textContent=el.getAttribute('data-'+language)});
+ languageButton.textContent=language==='en'?'فارسی':'English';
+}
+languageButton.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'fa':'en'));
+setLanguage(currentLanguage);
+</script>
 </body>
 </html>
