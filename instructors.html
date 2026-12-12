@@ -925,14 +925,14 @@ data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.
   const menuButton = document.getElementById('menuButton');
   const mainNav = document.getElementById('mainNav');
 
-  let currentLanguage=localStorage.getItem('ramonLanguage')||'fa';
+  let currentLanguage=localStorage.getItem('ramonLanguageChoice')||'fa';
 
   function setLanguage(language){
 
-    currentLanguage=language;localStorage.setItem('ramonLanguage',language);
+    currentLanguage=language;localStorage.setItem('ramonLanguageChoice',language);
 
     // Save selected language for all website pages
-    localStorage.setItem('ramonLanguage', language);
+    localStorage.setItem('ramonLanguageChoice', language);
 
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
