@@ -118,6 +118,12 @@ h1{font-size:clamp(30px,4vw,38px);line-height:1.35}h2{font-size:clamp(25px,3vw,2
 nav a,.dropdown-menu a,.language-button,.menu-button,button{font-size:14px}
 @media(max-width:600px){body,body.fa,body.en{font-size:15px}p,li,body.fa p,body.fa li{font-size:14px}h1{font-size:28px}h2{font-size:24px}h3{font-size:19px}}
 </style>
+
+<style id="phone-number-direction-fix">
+/* Keep phone numbers readable in the same left-to-right order in both languages. */
+a[href^="tel:"], .phone, .phone a, .cta-phone, .cta-phone a, footer .contact-phone, footer .contact-phone a { direction:ltr !important; unicode-bidi:isolate !important; text-align:left !important; }
+a[href^="tel:"], .phone a, .cta-phone a { display:inline-block; white-space:nowrap; }
+</style>
 </head>
 
 <body>
