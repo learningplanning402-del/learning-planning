@@ -62,7 +62,14 @@
       border-top: 1px solid #655437;
       font-size: 13px;
     }
-  </style>
+  
+/* RAMON GROUP — unified bilingual typography */
+body{font-family:Vazirmatn,sans-serif;font-size:16px;line-height:1.9}body.en{font-family:Inter,sans-serif;font-size:16px;line-height:1.75}
+p,li{font-size:15px;line-height:2}body.en p,body.en li{font-size:15px;line-height:1.9}
+h1{font-size:clamp(30px,4vw,38px);line-height:1.4}h2{font-size:clamp(25px,3vw,29px);line-height:1.5}h3{font-size:20px;line-height:1.5}h4{font-size:17px;line-height:1.5}
+button,.language-button{font-size:14px}
+@media(max-width:600px){body,body.en{font-size:15px}p,li,body.en p,body.en li{font-size:14px}h1{font-size:28px}h2{font-size:24px}h3{font-size:19px}}
+</style>
 </head>
 <body>
   <header style="position:relative">
