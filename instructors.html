@@ -534,7 +534,7 @@ footer{
 <a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
 <a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
 <a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
-<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a><a href="periodic-reports.html" data-en="Periodic Reporting" data-fa="تهیه گزارشات دوره‌ای">Periodic Reporting</a>
 </div>
 </div>
 
@@ -925,11 +925,11 @@ data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است.
   const menuButton = document.getElementById('menuButton');
   const mainNav = document.getElementById('mainNav');
 
-  let currentLanguage = localStorage.getItem('ramonLanguage') || 'en';
+  let currentLanguage=localStorage.getItem('ramonLanguage')||'fa';
 
   function setLanguage(language){
 
-    currentLanguage = language;
+    currentLanguage=language;localStorage.setItem('ramonLanguage',language);
 
     // Save selected language for all website pages
     localStorage.setItem('ramonLanguage', language);
