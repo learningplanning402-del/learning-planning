@@ -129,6 +129,17 @@ font-weight:700;
   color: #a47c32;
 }
 
+.dropdown-menu a.coming-soon {
+  color: #8a9299;
+  cursor: default;
+  pointer-events: none;
+  opacity: .8;
+}
+.dropdown-menu a.coming-soon::after {
+  content: " •";
+  color: var(--gold);
+}
+
 body.fa .dropdown-menu {
   left: auto;
   right: 0;
@@ -695,7 +706,22 @@ section{padding:65px 0}
     </div>
   </div>
 
-  <a href="courses.html" data-en="Training" data-fa="آموزش">Training</a>
+  <div class="nav-dropdown">
+    <a href="courses.html" class="dropdown-toggle"
+       data-en="Training ▾" data-fa="آموزش ▾">Training ▾</a>
+    <div class="dropdown-menu">
+      <a href="msp-training.html"
+         data-en="Microsoft Project (MSP)" data-fa="آموزش Microsoft Project (MSP)">Microsoft Project (MSP)</a>
+      <a href="primavera-p6-training.html"
+         data-en="Primavera P6" data-fa="آموزش Primavera P6">Primavera P6</a>
+      <a href="claims-training.html"
+         data-en="Claims Management" data-fa="آموزش مدیریت ادعا (Claims)">Claims Management</a>
+      <a href="power-bi-training.html" class="coming-soon"
+         data-en="Power BI — Coming Soon" data-fa="Power BI — به‌زودی">Power BI — Coming Soon</a>
+      <a href="excel-training.html" class="coming-soon"
+         data-en="Advanced Excel — Coming Soon" data-fa="Excel پیشرفته — به‌زودی">Advanced Excel — Coming Soon</a>
+    </div>
+  </div>
   <a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
   <a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
   <a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
@@ -924,10 +950,30 @@ if (menuButton && mainNav) {
 }
 
 if (mainNav) {
-  mainNav.querySelectorAll('a').forEach(a => {
+  mainNav.querySelectorAll('.nav-dropdown > .dropdown-toggle').forEach(toggle => {
+    toggle.addEventListener('click', event => {
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        const parent = toggle.closest('.nav-dropdown');
+        if (parent && !parent.classList.contains('open')) {
+          event.preventDefault();
+          mainNav.querySelectorAll('.nav-dropdown.open').forEach(item => {
+            if (item !== parent) item.classList.remove('open');
+          });
+          parent.classList.add('open');
+        }
+      }
+    });
+  });
+
+  mainNav.querySelectorAll('.dropdown-menu a').forEach(a => {
     a.addEventListener('click', () => {
       mainNav.classList.remove('open');
+      mainNav.querySelectorAll('.nav-dropdown.open').forEach(item => item.classList.remove('open'));
     });
+  });
+
+  mainNav.querySelectorAll(':scope > a').forEach(a => {
+    a.addEventListener('click', () => mainNav.classList.remove('open'));
   });
 }
 
