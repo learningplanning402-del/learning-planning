@@ -693,7 +693,7 @@ section{padding:65px 0}
       <a href="tender-services.html"
          data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
       <a href="inspection-services.html"
-         data-en="Inspection Services" data-fa="خدمات بازرسی شخص ثالث">Inspection Services</a>
+         data-en="Inspection Services" data-fa="خدمات بازرسی شخص ثالث">Inspection Services</a><a href="periodic-reports.html" data-en="Periodic Reporting" data-fa="تهیه گزارشات دوره‌ای">Periodic Reporting</a>
     </div>
   </div>
 
@@ -904,11 +904,11 @@ const languageButton = document.getElementById('languageButton');
 const menuButton = document.getElementById('menuButton');
 const mainNav = document.getElementById('mainNav');
 
-let currentLanguage = localStorage.getItem('ramonLanguage') || 'en';
+let currentLanguage=localStorage.getItem('ramonLanguage')||'fa';
 
 function setLanguage(language) {
 
-  currentLanguage = language;
+  currentLanguage=language;localStorage.setItem('ramonLanguage',language);
 
   // Save language selection across all pages
   localStorage.setItem('ramonLanguage', language);
