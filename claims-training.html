@@ -20,9 +20,9 @@ button,.language-button{font-size:14px}
 @media(max-width:600px){body,body.en{font-size:15px}p,li,body.en p,body.en li{font-size:14px}h1{font-size:28px}h2{font-size:24px}h3{font-size:19px}}
 </style>
 <style id="phone-number-direction-fix">
-/* Keep phone numbers readable in the same left-to-right order in both languages. */
-a[href^="tel:"], .phone, .phone a, .cta-phone, .cta-phone a, footer .contact-phone, footer .contact-phone a { direction:ltr !important; unicode-bidi:isolate !important; text-align:left !important; }
-a[href^="tel:"], .phone a, .cta-phone a { display:inline-block; white-space:nowrap; }
+/* Center the phone block while keeping the number itself left-to-right. */
+.phone, .cta-phone, footer .contact-phone { display:block; width:max-content; max-width:100%; margin-left:auto; margin-right:auto; text-align:center !important; direction:ltr !important; unicode-bidi:isolate !important; }
+a[href^="tel:"], .phone a, .cta-phone a, footer .contact-phone a { display:inline-block; direction:ltr !important; unicode-bidi:isolate !important; text-align:center !important; white-space:nowrap; }
 </style>
 </head><body>
 <header><div class="container header-inner">
