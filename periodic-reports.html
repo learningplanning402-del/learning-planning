@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="تهیه و ارائه گزارشات روزانه، هفتگی، ماهانه و مدیریتی پروژه توسط گروه رامون.">
+<title>گروه رامون | تهیه گزارشات دوره‌ای</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#091725;--navy2:#12283b;--gold:#c9a45c;--gold2:#e2c787;--ink:#182635;--muted:#66727e;--light:#f5f6f7}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,Vazirmatn,sans-serif;color:var(--ink);line-height:1.9;background:#fff}
+body.fa{font-family:Vazirmatn,sans-serif;direction:rtl;text-align:right}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.container{width:min(1160px,90%);margin:auto}
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:2px solid var(--gold);box-shadow:0 5px 24px #0917250b}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{display:block;width:150px;height:72px;object-fit:contain}
+nav{display:flex;align-items:center;gap:19px}nav a{font-size:12px;font-weight:700;color:var(--navy)}nav a:hover{color:#a47c32}
+.nav-dropdown{position:relative;display:flex;align-items:center}.dropdown-toggle{display:inline-block;padding:30px 0}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:245px;background:#fff;border-top:3px solid var(--gold);box-shadow:0 12px 30px #0002;padding:8px 0;z-index:1000}
+.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:9px 16px;white-space:nowrap}.dropdown-menu a:hover{background:#f7f5ef}
+body.fa .dropdown-menu{left:auto;right:0;text-align:right}
+.header-actions{display:flex;gap:9px}.language-button,.menu-button{background:#fff;color:var(--navy);border:1px solid var(--gold);padding:8px 12px;border-radius:3px;font-weight:700}.menu-button{display:none}
+.hero{background:linear-gradient(115deg,#091725,#18344b);color:#fff;padding:82px 20px;text-align:center;border-bottom:4px solid var(--gold)}
+.eyebrow{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.5;margin-bottom:14px}.hero p{max-width:820px;margin:auto;color:#e0e6eb;font-size:15px}
+.section{padding:68px 0}.intro{max-width:900px;margin:0 auto 38px;text-align:center}.intro h2{color:var(--navy);font-size:28px;margin-bottom:12px}.intro p{color:var(--muted);font-size:15px}
+.gold-line{width:65px;height:3px;background:var(--gold);margin:18px auto 22px}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.report-card{background:#fff;border:1px solid #e5e8eb;border-bottom:4px solid var(--gold);padding:30px 28px;box-shadow:0 10px 28px #0917250c;min-height:270px}
+.report-card .num{font-size:13px;font-weight:800;letter-spacing:2px;color:#a47c32}
+.report-card h3{color:var(--navy);font-size:21px;margin:9px 0 12px}
+.report-card p{color:#586674;font-size:14px;line-height:2;margin-bottom:10px}
+.report-card ul{padding-right:20px;color:var(--muted);font-size:13px}
+body:not(.fa) .report-card ul{padding-right:0;padding-left:20px}
+.deliverables{background:var(--light)}.deliverable-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.deliverable{background:#fff;border:1px solid #e6e8e9;padding:18px 16px;text-align:center;color:var(--navy);font-size:13px;font-weight:700}
+.cta{background:var(--navy);color:#fff;text-align:center;padding:58px 20px;border-top:4px solid var(--gold)}
+.cta h2{font-size:26px;margin-bottom:10px}.cta p{color:#d5dde4;max-width:720px;margin:0 auto 22px;font-size:14px}
+.cta-button{display:inline-block;background:var(--gold);color:var(--navy);padding:11px 26px;font-weight:800;border-radius:3px}
+.phone{margin-top:16px;color:var(--gold2);font-weight:700;direction:ltr}
+footer{background:#fff;padding:32px 0 18px;border-top:2px solid var(--gold)}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:20px}
+.footer-logo img{width:140px;height:70px;object-fit:contain}.footer-description{max-width:520px;color:#526170;font-size:13px}
+.footer-social{display:flex;gap:14px}.footer-social a{font-size:13px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold)}
+.copyright{border-top:1px solid #e5e5e5;padding-top:15px;color:#687581;text-align:center;font-size:12px}
+@media(max-width:1050px){.header-inner{flex-wrap:wrap;padding:8px 0}.menu-button{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}nav.open{display:flex}nav a{padding:10px 5px;border-top:1px solid #09172512}.nav-dropdown{display:block;width:100%}.dropdown-toggle{display:block;padding:12px 5px}.dropdown-menu{position:static;display:none;width:100%;min-width:0;box-shadow:none;border:0;padding:0}.nav-dropdown:focus-within .dropdown-menu,.nav-dropdown.open .dropdown-menu{display:block}.dropdown-menu a{padding:10px 25px}}
+@media(max-width:700px){.report-grid{grid-template-columns:1fr}.deliverable-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{flex-direction:column;align-items:flex-start}.hero{padding:60px 18px}.section{padding:52px 0}}
+@media(max-width:420px){.deliverable-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="fa">
+<header><div class="container header-inner">
+<a class="brand" href="index.html" aria-label="RAMON GROUP"><img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP"></a>
+<nav id="mainNav">
+<a href="index.html" data-en="Home" data-fa="خانه">خانه</a>
+<div class="nav-dropdown"><a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">خدمات ▾</a><div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">کنترل پروژه</a>
+<a href="planning-scheduling.html" data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">برنامه‌ریزی و زمان‌بندی</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">مشاوره مدیریت پروژه</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">مدیریت ادعا و کلیم</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">پشتیبانی قراردادی</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">خدمات مناقصات</a>
+<a href="inspection-services.html" data-en="Inspection Services" data-fa="خدمات بازرسی شخص ثالث">خدمات بازرسی شخص ثالث</a>
+<a href="periodic-reports.html" data-en="Periodic Reporting" data-fa="تهیه گزارشات دوره‌ای">تهیه گزارشات دوره‌ای</a>
+</div></div>
+<div class="nav-dropdown"><a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">صنایع ▾</a><div class="dropdown-menu">
+<a href="oil-refining.html" data-en="Oil & Refining" data-fa="نفت و پالایش">نفت و پالایش</a><a href="gas-transmission.html" data-en="Gas Transmission" data-fa="انتقال گاز">انتقال گاز</a><a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">پتروشیمی</a><a href="civil-projects.html" data-en="Buildings & Civil Works" data-fa="ساختمان و ابنیه">ساختمان و ابنیه</a><a href="roads-transportation.html" data-en="Roads & Transportation" data-fa="راه‌سازی و حمل‌ونقل">راه‌سازی و حمل‌ونقل</a><a href="industrial-projects.html" data-en="Industrial Projects" data-fa="پروژه‌های صنعتی">پروژه‌های صنعتی</a>
+</div></div>
+<a href="courses.html" data-en="Training" data-fa="آموزش">آموزش</a><a href="instructors.html" data-en="Instructors" data-fa="اساتید">اساتید</a><a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">پشتیبانی دوره‌ها</a><a href="contact.html" data-en="Contact" data-fa="تماس با ما">تماس با ما</a>
+</nav>
+<div class="header-actions"><button class="language-button" id="languageButton" type="button">English</button><button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="container"><div class="eyebrow" data-en="RAMON GROUP | PROJECT CONTROLS & REPORTING" data-fa="گروه رامون | کنترل پروژه و گزارش‌دهی">گروه رامون | کنترل پروژه و گزارش‌دهی</div>
+<h1 data-en="Periodic Project Reporting" data-fa="تهیه و ارائه گزارشات دوره‌ای پروژه">تهیه و ارائه گزارشات دوره‌ای پروژه</h1>
+<p data-en="Structured, timely and decision-oriented reporting to keep project teams and management informed about progress, constraints, performance and required actions." data-fa="تهیه گزارش‌های ساختاریافته، به‌موقع و تصمیم‌محور برای آگاه‌سازی تیم پروژه و مدیریت از وضعیت پیشرفت، محدودیت‌ها، عملکرد و اقدامات موردنیاز.">تهیه گزارش‌های ساختاریافته، به‌موقع و تصمیم‌محور برای آگاه‌سازی تیم پروژه و مدیریت از وضعیت پیشرفت، محدودیت‌ها، عملکرد و اقدامات موردنیاز.</p>
+</div></section>
+<section class="section"><div class="container">
+<div class="intro"><h2 data-en="Reporting Tailored to Each Management Level" data-fa="گزارش‌دهی متناسب با هر سطح مدیریتی">گزارش‌دهی متناسب با هر سطح مدیریتی</h2><div class="gold-line"></div>
+<p data-en="RAMON GROUP supports the preparation and presentation of project reports based on approved reporting requirements, project data, work progress and stakeholder information needs. Each report is designed with a clear reporting period, consistent status date, traceable information and actionable conclusions." data-fa="گروه رامون تهیه و ارائه گزارشات پروژه را بر اساس الزامات مصوب گزارش‌دهی، داده‌های پروژه، وضعیت فعالیت‌ها و نیاز اطلاعاتی ذی‌نفعان پشتیبانی می‌کند. هر گزارش با دوره زمانی مشخص، تاریخ مبنای یکسان، اطلاعات قابل ردیابی و جمع‌بندی کاربردی تنظیم می‌شود.">گروه رامون تهیه و ارائه گزارشات پروژه را بر اساس الزامات مصوب گزارش‌دهی، داده‌های پروژه، وضعیت فعالیت‌ها و نیاز اطلاعاتی ذی‌نفعان پشتیبانی می‌کند. هر گزارش با دوره زمانی مشخص، تاریخ مبنای یکسان، اطلاعات قابل ردیابی و جمع‌بندی کاربردی تنظیم می‌شود.</p></div>
+<div class="report-grid">
+<article class="report-card"><div class="num">01 / DAILY</div><h3 data-en="Daily Reports" data-fa="تهیه و ارائه گزارشات روزانه">تهیه و ارائه گزارشات روزانه</h3>
+<p data-en="Daily reports provide a concise record of site and project activities during each working day. They capture actual progress, completed quantities, active work fronts, manpower and equipment deployment, and key events affecting execution. Constraints, delays, safety or quality observations, instructions and required follow-up actions are recorded to support immediate coordination and reliable daily records." data-fa="گزارش روزانه تصویری فشرده و مستند از فعالیت‌های کارگاه و پروژه در هر روز کاری ارائه می‌کند. در این گزارش، پیشرفت واقعی، مقادیر انجام‌شده، جبهه‌های کاری فعال، وضعیت نیروی انسانی و ماشین‌آلات و رویدادهای اثرگذار بر اجرا ثبت می‌شود. همچنین محدودیت‌ها، تأخیرات، نکات ایمنی و کیفی، دستورکارها و اقدامات پیگیری موردنیاز درج می‌شوند تا هماهنگی روزانه و سوابق اجرایی قابل اتکا فراهم شود.">گزارش روزانه تصویری فشرده و مستند از فعالیت‌های کارگاه و پروژه در هر روز کاری ارائه می‌کند. در این گزارش، پیشرفت واقعی، مقادیر انجام‌شده، جبهه‌های کاری فعال، وضعیت نیروی انسانی و ماشین‌آلات و رویدادهای اثرگذار بر اجرا ثبت می‌شود. همچنین محدودیت‌ها، تأخیرات، نکات ایمنی و کیفی، دستورکارها و اقدامات پیگیری موردنیاز درج می‌شوند تا هماهنگی روزانه و سوابق اجرایی قابل اتکا فراهم شود.</p>
+<ul><li data-en="Daily progress and executed quantities" data-fa="پیشرفت روزانه و مقادیر اجراشده">پیشرفت روزانه و مقادیر اجراشده</li><li data-en="Manpower, equipment and work fronts" data-fa="نیروی انسانی، ماشین‌آلات و جبهه‌های کاری">نیروی انسانی، ماشین‌آلات و جبهه‌های کاری</li><li data-en="Events, constraints and follow-up actions" data-fa="رویدادها، محدودیت‌ها و اقدامات پیگیری">رویدادها، محدودیت‌ها و اقدامات پیگیری</li></ul></article>
+<article class="report-card"><div class="num">02 / WEEKLY</div><h3 data-en="Weekly Reports" data-fa="تهیه و ارائه گزارشات هفتگی">تهیه و ارائه گزارشات هفتگی</h3>
+<p data-en="Weekly reports consolidate daily information into a coordinated view of the week's performance. They compare planned and actual progress, review schedule updates and milestone status, identify slippages and emerging risks, and summarize engineering, procurement and construction interfaces. The report highlights critical priorities for the coming week, recovery measures, responsible parties and decisions needed to maintain project momentum." data-fa="گزارش هفتگی اطلاعات روزانه را در قالب تصویری یکپارچه از عملکرد هفته تجمیع می‌کند. در آن، پیشرفت برنامه‌ای و واقعی مقایسه شده و وضعیت به‌روزرسانی زمان‌بندی، نقاط عطف، عقب‌ماندگی‌ها و ریسک‌های نوظهور بررسی می‌شود. همچنین رابط‌های مهندسی، تدارکات و اجرا جمع‌بندی شده و اولویت‌های هفته آینده، اقدامات جبرانی، مسئول هر اقدام و تصمیم‌های لازم برای حفظ روند پروژه مشخص می‌شوند.">گزارش هفتگی اطلاعات روزانه را در قالب تصویری یکپارچه از عملکرد هفته تجمیع می‌کند. در آن، پیشرفت برنامه‌ای و واقعی مقایسه شده و وضعیت به‌روزرسانی زمان‌بندی، نقاط عطف، عقب‌ماندگی‌ها و ریسک‌های نوظهور بررسی می‌شود. همچنین رابط‌های مهندسی، تدارکات و اجرا جمع‌بندی شده و اولویت‌های هفته آینده، اقدامات جبرانی، مسئول هر اقدام و تصمیم‌های لازم برای حفظ روند پروژه مشخص می‌شوند.</p>
+<ul><li data-en="Planned versus actual progress" data-fa="مقایسه پیشرفت برنامه‌ای و واقعی">مقایسه پیشرفت برنامه‌ای و واقعی</li><li data-en="Milestones, delays and interface status" data-fa="نقاط عطف، تأخیرات و وضعیت رابط‌ها">نقاط عطف، تأخیرات و وضعیت رابط‌ها</li><li data-en="Next-week priorities and recovery actions" data-fa="اولویت‌های هفته آتی و اقدامات جبرانی">اولویت‌های هفته آتی و اقدامات جبرانی</li></ul></article>
+<article class="report-card"><div class="num">03 / MONTHLY</div><h3 data-en="Monthly Reports" data-fa="تهیه و ارائه گزارشات ماهانه">تهیه و ارائه گزارشات ماهانه</h3>
+<p data-en="Monthly reports present a broader assessment of project status against the approved baseline and reporting targets. They cover overall and discipline-level progress, schedule performance, key milestones, engineering and procurement status, construction achievements, cost information where available, risks, change events and forecast completion. Trends and variances are analyzed to explain the reasons behind performance and establish priorities for the next reporting period." data-fa="گزارش ماهانه ارزیابی جامع‌تری از وضعیت پروژه در مقایسه با خط مبنا و اهداف مصوب ارائه می‌دهد. پیشرفت کل و رشته‌های کاری، عملکرد زمان‌بندی، نقاط عطف، وضعیت مهندسی و تدارکات، دستاوردهای اجرا، اطلاعات هزینه در صورت دسترسی، ریسک‌ها، تغییرات و پیش‌بینی تکمیل بررسی می‌شوند. روندها و انحرافات تحلیل می‌شوند تا دلایل عملکرد روشن شده و اولویت‌های دوره گزارش‌دهی بعدی تعیین شود.">گزارش ماهانه ارزیابی جامع‌تری از وضعیت پروژه در مقایسه با خط مبنا و اهداف مصوب ارائه می‌دهد. پیشرفت کل و رشته‌های کاری، عملکرد زمان‌بندی، نقاط عطف، وضعیت مهندسی و تدارکات، دستاوردهای اجرا، اطلاعات هزینه در صورت دسترسی، ریسک‌ها، تغییرات و پیش‌بینی تکمیل بررسی می‌شوند. روندها و انحرافات تحلیل می‌شوند تا دلایل عملکرد روشن شده و اولویت‌های دوره گزارش‌دهی بعدی تعیین شود.</p>
+<ul><li data-en="Overall and discipline progress status" data-fa="وضعیت پیشرفت کل و رشته‌های کاری">وضعیت پیشرفت کل و رشته‌های کاری</li><li data-en="Baseline comparison and trend analysis" data-fa="مقایسه با خط مبنا و تحلیل روند">مقایسه با خط مبنا و تحلیل روند</li><li data-en="Forecasts, risks and key variances" data-fa="پیش‌بینی‌ها، ریسک‌ها و انحرافات کلیدی">پیش‌بینی‌ها، ریسک‌ها و انحرافات کلیدی</li></ul></article>
+<article class="report-card"><div class="num">04 / MANAGEMENT</div><h3 data-en="Management Reports" data-fa="تهیه و ارائه گزارشات مدیریتی">تهیه و ارائه گزارشات مدیریتی</h3>
+<p data-en="Management reports translate detailed project information into concise insights for senior decision-makers. They emphasize key performance indicators, critical-path and milestone outlook, major risks and opportunities, contractual or resource constraints, significant changes and decisions requiring management attention. Dashboards, executive summaries, exception reporting and action trackers can be tailored to the governance structure and information needs of the organization." data-fa="گزارش مدیریتی اطلاعات تفصیلی پروژه را به بینش‌های خلاصه و قابل استفاده برای مدیران ارشد تبدیل می‌کند. شاخص‌های کلیدی عملکرد، وضعیت مسیر بحرانی و پیش‌بینی نقاط عطف، ریسک‌ها و فرصت‌های اصلی، محدودیت‌های قراردادی یا منابع، تغییرات مهم و تصمیم‌های نیازمند توجه مدیریت در آن برجسته می‌شوند. داشبوردها، خلاصه‌های مدیریتی، گزارش موارد استثنا و فهرست اقدامات بر اساس ساختار راهبری و نیاز اطلاعاتی سازمان قابل تنظیم هستند.">گزارش مدیریتی اطلاعات تفصیلی پروژه را به بینش‌های خلاصه و قابل استفاده برای مدیران ارشد تبدیل می‌کند. شاخص‌های کلیدی عملکرد، وضعیت مسیر بحرانی و پیش‌بینی نقاط عطف، ریسک‌ها و فرصت‌های اصلی، محدودیت‌های قراردادی یا منابع، تغییرات مهم و تصمیم‌های نیازمند توجه مدیریت در آن برجسته می‌شوند. داشبوردها، خلاصه‌های مدیریتی، گزارش موارد استثنا و فهرست اقدامات بر اساس ساختار راهبری و نیاز اطلاعاتی سازمان قابل تنظیم هستند.</p>
+<ul><li data-en="Executive summary and KPI dashboard" data-fa="خلاصه مدیریتی و داشبورد شاخص‌های کلیدی">خلاصه مدیریتی و داشبورد شاخص‌های کلیدی</li><li data-en="Critical issues, risks and decisions" data-fa="مسائل بحرانی، ریسک‌ها و تصمیم‌ها">مسائل بحرانی، ریسک‌ها و تصمیم‌ها</li><li data-en="Action tracker and management priorities" data-fa="فهرست اقدامات و اولویت‌های مدیریتی">فهرست اقدامات و اولویت‌های مدیریتی</li></ul></article>
+</div></div></section>
+<section class="section deliverables"><div class="container"><div class="intro"><h2 data-en="Reporting Outputs" data-fa="خروجی‌های گزارش‌دهی">خروجی‌های گزارش‌دهی</h2><div class="gold-line"></div><p data-en="Reports can be prepared in formats aligned with the project's approved procedures and the client's reporting templates." data-fa="گزارش‌ها می‌توانند در قالب‌های هماهنگ با رویه‌های مصوب پروژه و الگوهای گزارش‌دهی کارفرما تهیه شوند.">گزارش‌ها می‌توانند در قالب‌های هماهنگ با رویه‌های مصوب پروژه و الگوهای گزارش‌دهی کارفرما تهیه شوند.</p></div>
+<div class="deliverable-grid"><div class="deliverable" data-en="Narrative Progress Reports" data-fa="گزارش‌های تشریحی پیشرفت">گزارش‌های تشریحی پیشرفت</div><div class="deliverable" data-en="Schedule & Milestone Updates" data-fa="به‌روزرسانی زمان‌بندی و نقاط عطف">به‌روزرسانی زمان‌بندی و نقاط عطف</div><div class="deliverable" data-en="Progress Tables & S-Curves" data-fa="جداول پیشرفت و منحنی‌های S">جداول پیشرفت و منحنی‌های S</div><div class="deliverable" data-en="Dashboards & Action Trackers" data-fa="داشبوردها و فهرست اقدامات">داشبوردها و فهرست اقدامات</div></div></div></section>
+<section class="cta"><div class="container"><h2 data-en="Need Reliable Project Reporting?" data-fa="به گزارش‌دهی دقیق و قابل اتکای پروژه نیاز دارید؟">به گزارش‌دهی دقیق و قابل اتکای پروژه نیاز دارید؟</h2><p data-en="Contact RAMON GROUP to discuss reporting cycles, project information requirements and tailored reporting deliverables." data-fa="برای بررسی دوره‌های گزارش‌دهی، نیازهای اطلاعاتی پروژه و خروجی‌های متناسب با سازمان خود با گروه رامون در ارتباط باشید.">برای بررسی دوره‌های گزارش‌دهی، نیازهای اطلاعاتی پروژه و خروجی‌های متناسب با سازمان خود با گروه رامون در ارتباط باشید.</p><a class="cta-button" href="https://ble.ir/ramongroup402" target="_blank" rel="noopener noreferrer" data-en="Contact RAMON GROUP on Bale" data-fa="ارتباط با گروه رامون در بله">ارتباط با گروه رامون در بله</a><div class="phone"><a href="tel:+989129439104">+98 912 943 9104</a></div></div></section>
+</main>
+<footer><div class="container"><div class="footer-inner"><a class="footer-logo" href="index.html"><img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP"></a><p class="footer-description" data-en="RAMON GROUP | International Project Services — Project planning, controls and reporting." data-fa="گروه رامون | خدمات بین‌المللی پروژه — برنامه‌ریزی، کنترل و گزارش‌دهی پروژه.">گروه رامون | خدمات بین‌المللی پروژه — برنامه‌ریزی، کنترل و گزارش‌دهی پروژه.</p><div class="footer-social"><a href="https://www.linkedin.com/company/ramon-group-official" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a></div></div><div class="copyright">© RAMON GROUP | International Project Services</div></div></footer>
+<script>
+const languageButton=document.getElementById('languageButton'),menuButton=document.getElementById('menuButton'),mainNav=document.getElementById('mainNav');
+let currentLanguage=localStorage.getItem('ramonLanguage')||'fa';
+function setLanguage(language){currentLanguage=language;localStorage.setItem('ramonLanguage',language);document.documentElement.lang=language;document.documentElement.dir=language==='fa'?'rtl':'ltr';document.body.classList.toggle('fa',language==='fa');document.querySelectorAll('[data-en][data-fa]').forEach(el=>{el.textContent=el.getAttribute('data-'+language)});languageButton.textContent=language==='en'?'فارسی':'English';}
+languageButton.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'fa':'en'));
+menuButton.addEventListener('click',()=>mainNav.classList.toggle('open'));
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mainNav.classList.remove('open')));
+setLanguage(currentLanguage);
+</script>
+</body></html>
