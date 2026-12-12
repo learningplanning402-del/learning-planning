@@ -904,14 +904,14 @@ const languageButton = document.getElementById('languageButton');
 const menuButton = document.getElementById('menuButton');
 const mainNav = document.getElementById('mainNav');
 
-let currentLanguage=localStorage.getItem('ramonLanguage')||'fa';
+let currentLanguage=localStorage.getItem('ramonLanguageChoice')||'fa';
 
 function setLanguage(language) {
 
-  currentLanguage=language;localStorage.setItem('ramonLanguage',language);
+  currentLanguage=language;localStorage.setItem('ramonLanguageChoice',language);
 
   // Save language selection across all pages
-  localStorage.setItem('ramonLanguage', language);
+  localStorage.setItem('ramonLanguageChoice', language);
 
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
