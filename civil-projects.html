@@ -24,6 +24,14 @@ nav a,.dropdown-menu a,.language-button,.menu-button,button{font-size:14px}
 .language-button[data-current-language="en"] .lang-en,.language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26;outline:1px solid #c9a45c}
 .language-button:focus-visible{outline:2px solid #c9a45c;outline-offset:3px}
 
+
+/* Unified language selector — match the About page on every page */
+header .header-actions .language-button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:82px!important;min-height:48px!important;padding:4px 7px!important;background:#071d42!important;color:#fff!important;border:1px solid #c9a45c!important;border-radius:11px!important;box-shadow:0 2px 8px #071d4226!important;}
+header .header-actions .language-button .lang-option{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:27px!important;padding:2px 3px!important;border-radius:5px!important;line-height:1!important;}
+header .header-actions .language-button .lang-flag{display:block!important;width:22px!important;height:15px!important;object-fit:cover!important;border-radius:2px!important;box-shadow:0 0 2px #fff8!important;}
+header .header-actions .language-button .lang-code{display:block!important;font-family:Arial,sans-serif!important;font-size:10px!important;font-weight:800!important;letter-spacing:.7px!important;color:#fff!important;line-height:1.1!important;}
+header .header-actions .language-button .lang-divider{display:block!important;width:1px!important;height:29px!important;background:#c9a45c!important;opacity:.9!important;}
+header .header-actions .language-button[data-current-language="en"] .lang-en,header .header-actions .language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26!important;outline:1px solid #c9a45c!important;}
 </style>
 <style id="phone-number-direction-fix">
 /* Center the phone block while keeping the number itself left-to-right. */
