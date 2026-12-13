@@ -692,6 +692,10 @@ header .header-actions .language-button .lang-flag{display:block!important;width
 header .header-actions .language-button .lang-code{display:block!important;font-family:Arial,sans-serif!important;font-size:10px!important;font-weight:800!important;letter-spacing:.7px!important;color:#fff!important;line-height:1.1!important;}
 header .header-actions .language-button .lang-divider{display:block!important;width:1px!important;height:29px!important;background:#c9a45c!important;opacity:.9!important;}
 header .header-actions .language-button[data-current-language="en"] .lang-en,header .header-actions .language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26!important;outline:1px solid #c9a45c!important;}
+
+/* Homepage language switcher: keep flag order left-to-right even on Persian RTL layout */
+header .header-actions .language-button{direction:ltr!important;unicode-bidi:isolate!important;}
+header .header-actions .language-button .lang-option{direction:ltr!important;}
 </style>
 
 <style id="phone-number-direction-fix">
