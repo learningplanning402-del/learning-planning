@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091725">
+<meta name="description" content="داستان شکل‌گیری، فلسفه فعالیت و چشم‌انداز آینده گروه رامون؛ خدمات بین‌المللی پروژه.">
+<title>گروه رامون | درباره ما</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#091725;--navy2:#12283b;--gold:#c9a45c;--gold2:#e2c787;--ink:#182635;--muted:#66727e;--light:#f5f6f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,sans-serif;color:var(--ink);line-height:2;background:#fff;direction:rtl;text-align:right}
+body.en{font-family:Inter,sans-serif;direction:ltr;text-align:left;line-height:1.85}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:2px solid var(--gold);box-shadow:0 5px 24px #0917250b}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{display:block;width:150px;height:72px;object-fit:contain}
+nav{display:flex;align-items:center;gap:20px}
+nav a{font-size:13px;font-weight:700;color:var(--navy);transition:.2s}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{background:#fff;color:var(--navy);border:1px solid var(--gold);padding:8px 13px;border-radius:3px;font-weight:700}
+.menu-button{display:none}
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.dropdown-toggle{display:inline-block;padding:30px 0}
+.dropdown-menu{display:none;position:absolute;top:100%;right:0;min-width:230px;background:#fff;border-top:3px solid var(--gold);box-shadow:0 12px 30px #00000024;padding:8px 0;z-index:1000}
+body.en .dropdown-menu{right:auto;left:0}
+.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:10px 17px;font-size:13px;white-space:nowrap}
+.dropdown-menu a:hover{background:#f7f5ef}
+.hero{background:linear-gradient(115deg,#091725,#19334a);color:#fff;padding:76px 0 70px;border-bottom:4px solid var(--gold)}
+.hero-inner{max-width:900px}
+.eyebrow{display:block;color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,4vw,44px);line-height:1.4;margin-bottom:13px}
+.hero p{max-width:760px;color:#d4dde5;font-size:16px}
+main{padding:62px 0 78px}
+.story{max-width:930px;margin:auto}
+.story-heading{text-align:center;margin-bottom:42px}
+.story-heading .eyebrow{color:#a47c32}
+.story-heading h2{color:var(--navy);font-size:clamp(25px,3vw,34px);line-height:1.5}
+.story-copy{background:#fff;border:1px solid #e8e3d8;border-top:4px solid var(--gold);padding:clamp(24px,4vw,48px);box-shadow:0 12px 36px #0917250b}
+.story-copy p{font-size:16px;line-height:2.25;color:#4f5c68;margin-bottom:22px;text-align:justify}
+body.en .story-copy p{text-align:left;line-height:1.95}
+.story-copy p:last-child{margin-bottom:0}
+.story-copy strong{color:var(--navy);font-weight:800}
+.vision{margin-top:52px}
+.vision-heading{margin-bottom:24px}
+.vision-heading .eyebrow{color:#a47c32}
+.vision-heading h2{font-size:clamp(25px,3vw,34px);color:var(--navy);line-height:1.5}
+.vision-panel{background:var(--navy);color:#fff;padding:clamp(25px,4vw,48px);border-right:4px solid var(--gold);box-shadow:0 14px 36px #09172518}
+body.en .vision-panel{border-right:0;border-left:4px solid var(--gold)}
+.vision-panel p{color:#d7e0e7;font-size:16px;line-height:2.2;margin-bottom:20px;text-align:justify}
+body.en .vision-panel p{text-align:left;line-height:1.95}
+.vision-panel p:last-child{margin-bottom:0}
+.vision-panel strong{color:var(--gold2)}
+.closing{margin-top:34px;padding:27px 30px;text-align:center;border-top:1px solid #e7dcc5;border-bottom:1px solid #e7dcc5;color:var(--navy);font-size:19px;font-weight:800;line-height:2}
+footer{background:#fff;border-top:2px solid var(--gold);padding:34px 0 18px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:22px}
+.footer-logo img{width:140px;height:72px;object-fit:contain}
+.footer-description{max-width:520px;color:#526170;font-size:13px;line-height:1.9}
+.footer-social{display:flex;gap:14px;flex-wrap:wrap}
+.footer-social a{font-size:13px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold)}
+.copyright{border-top:1px solid #e5e5e5;padding-top:15px;color:#687581;text-align:center;font-size:12px}
+.phone{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+@media(max-width:1000px){.header-inner{flex-wrap:wrap;padding:9px 0}.brand img{width:130px}.menu-button{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}nav.open{display:flex}nav>a,.dropdown-toggle{display:block;padding:11px 5px;border-top:1px solid #09172512}.nav-dropdown{display:block;width:100%}.dropdown-menu{position:static;display:none;width:100%;box-shadow:none;border:0;padding:0}.nav-dropdown.open .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}.dropdown-menu a{padding:9px 25px}.footer-inner{flex-wrap:wrap}}
+@media(max-width:600px){.hero{padding:55px 0}.hero p{font-size:14px}main{padding:44px 0 55px}.story-copy p,.vision-panel p{font-size:14px;line-height:2.15}.closing{font-size:16px;padding:22px 15px}.footer-inner{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+<div class="container header-inner">
+<a class="brand" href="index.html" aria-label="گروه رامون"><img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP"></a>
+<nav id="mainNav">
+<a href="index.html" data-en="Home" data-fa="خانه">خانه</a>
+<div class="nav-dropdown"><a href="services.html" class="dropdown-toggle" data-en="Services ▾" data-fa="خدمات ▾">خدمات ▾</a><div class="dropdown-menu">
+<a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">کنترل پروژه</a>
+<a href="planning-scheduling.html" data-en="Project Planning" data-fa="برنامه‌ریزی پروژه">برنامه‌ریزی پروژه</a>
+<a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">مشاوره مدیریت پروژه</a>
+<a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">مدیریت ادعا و کلیم</a>
+<a href="contractual-support.html" data-en="Contractual Support" data-fa="پشتیبانی قراردادی">پشتیبانی قراردادی</a>
+<a href="tender-services.html" data-en="Tender Services" data-fa="خدمات مناقصات">خدمات مناقصات</a>
+<a href="inspection-services.html" data-en="Inspection Services" data-fa="خدمات بازرسی شخص ثالث">خدمات بازرسی شخص ثالث</a>
+</div></div>
+<div class="nav-dropdown"><a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">صنایع ▾</a><div class="dropdown-menu">
+<a href="oil-refining.html" data-en="Oil & Refining" data-fa="نفت و پالایش">نفت و پالایش</a><a href="gas-transmission.html" data-en="Gas Transmission" data-fa="انتقال گاز">انتقال گاز</a><a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">پتروشیمی</a><a href="civil-projects.html" data-en="Buildings & Civil Works" data-fa="ساختمان و ابنیه">ساختمان و ابنیه</a><a href="roads-transportation.html" data-en="Roads & Transportation" data-fa="راه‌سازی و حمل‌ونقل">راه‌سازی و حمل‌ونقل</a><a href="industrial-projects.html" data-en="Industrial Projects" data-fa="پروژه‌های صنعتی">پروژه‌های صنعتی</a>
+</div></div>
+<div class="nav-dropdown"><a href="courses.html" class="dropdown-toggle" data-en="Training ▾" data-fa="آموزش ▾">آموزش ▾</a><div class="dropdown-menu">
+<a href="msp-training.html" data-en="Microsoft Project (MSP)" data-fa="آموزش Microsoft Project (MSP)">آموزش Microsoft Project (MSP)</a><a href="primavera-p6-training.html" data-en="Primavera P6" data-fa="آموزش Primavera P6">آموزش Primavera P6</a><a href="claims-training.html" data-en="Claims Management" data-fa="آموزش مدیریت ادعا (Claims)">آموزش مدیریت ادعا (Claims)</a>
+</div></div>
+<a href="instructors.html" data-en="Instructors" data-fa="اساتید">اساتید</a>
+<a href="about.html" data-en="About Us" data-fa="درباره ما">درباره ما</a>
+<a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">اخبار و اطلاعیه‌ها</a>
+<a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">پشتیبانی دوره‌ها</a>
+<a href="contact.html" data-en="Contact" data-fa="تماس با ما">تماس با ما</a>
+</nav>
+<div class="header-actions"><button class="language-button" id="languageButton" type="button">English</button><button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button></div>
+</div>
+</header>
+<section class="hero">
+<div class="container hero-inner">
+<span class="eyebrow" data-en="OUR STORY & VISION" data-fa="داستان و چشم‌انداز ما">داستان و چشم‌انداز ما</span>
+<h1 data-en="About RAMON GROUP" data-fa="درباره گروه رامون">درباره گروه رامون</h1>
+<p data-en="From project experience to a broader vision for project management." data-fa="از تجربه پروژه تا ترسیم افق‌های بزرگ‌تر در مدیریت پروژه">از تجربه پروژه تا ترسیم افق‌های بزرگ‌تر در مدیریت پروژه</p>
+</div>
+</section>
+<main>
+<div class="container story">
+<div class="story-heading"><span class="eyebrow" data-en="HOW WE BEGAN" data-fa="داستان شکل‌گیری رامون">داستان شکل‌گیری رامون</span><h2 data-en="From Project Experience to a New Path" data-fa="از تجربه پروژه تا ساختن یک مسیر تازه">از تجربه پروژه تا ساختن یک مسیر تازه</h2></div>
+<article class="story-copy">
+<p data-en="The creation of an organization does not always begin with a simple idea. Sometimes, it is the result of years of experience, facing real-world challenges, and understanding the gap between theoretical knowledge and the practical demands of project execution." data-fa="گاهی شکل‌گیری یک مجموعه، از یک ایده ساده آغاز نمی‌شود؛ بلکه حاصل سال‌ها تجربه، مواجهه با چالش‌های واقعی و شناخت عمیق فاصله میان دانش تئوریک و نیازهای اجرایی پروژه‌هاست.">گاهی شکل‌گیری یک مجموعه، از یک ایده ساده آغاز نمی‌شود؛ بلکه حاصل سال‌ها تجربه، مواجهه با چالش‌های واقعی و شناخت عمیق فاصله میان دانش تئوریک و نیازهای اجرایی پروژه‌هاست.</p>
+<p data-en="RAMON GROUP emerged from this very perspective: the belief that project management is far more than a collection of software tools, charts, procedures and reports. It is a practical, multidimensional discipline whose true value is reflected in the ability to turn plans into tangible results, manage challenges and guide projects effectively." data-fa="گروه رامون نیز از همین نگاه شکل گرفت؛ از این باور که مدیریت پروژه صرفاً مجموعه‌ای از نرم‌افزارها، نمودارها، دستورالعمل‌ها و گزارش‌ها نیست، بلکه دانشی کاربردی و چندبعدی است که ارزش واقعی آن در توانایی تبدیل برنامه‌ها به نتایج ملموس، مدیریت چالش‌ها و هدایت صحیح پروژه‌ها نمایان می‌شود.">گروه رامون نیز از همین نگاه شکل گرفت؛ از این باور که مدیریت پروژه صرفاً مجموعه‌ای از نرم‌افزارها، نمودارها، دستورالعمل‌ها و گزارش‌ها نیست، بلکه دانشی کاربردی و چندبعدی است که ارزش واقعی آن در توانایی تبدیل برنامه‌ها به نتایج ملموس، مدیریت چالش‌ها و هدایت صحیح پروژه‌ها نمایان می‌شود.</p>
+<p data-en="In Tir 1405 (July 2026), guided by this perspective, the decision was made to form a specialized team. The team brought together engineers who had each gained professional experience through successful national, infrastructure, industrial and development projects. Their combined expertise and understanding of real project environments shaped a shared purpose: transferring experience-based knowledge, developing professional capabilities and creating meaningful value in project management." data-fa="در تیرماه ۱۴۰۵، با تکیه بر همین نگرش، تصمیم به تشکیل تیمی تخصصی گرفته شد؛ تیمی متشکل از مهندسانی که هر یک در مسیر حرفه‌ای خود، تجربه حضور و فعالیت در پروژه‌های موفق ملی، زیرساختی، صنعتی و توسعه‌ای کشور را به دست آورده بودند. تجربه‌هایی که در کنار دانش تخصصی و شناخت فضای واقعی کار، زمینه شکل‌گیری یک تفکر مشترک را فراهم کرد: انتقال دانش حاصل از تجربه، توسعه مهارت‌های حرفه‌ای و ایجاد ارزش واقعی در صنعت مدیریت پروژه.">در تیرماه ۱۴۰۵، با تکیه بر همین نگرش، تصمیم به تشکیل تیمی تخصصی گرفته شد؛ تیمی متشکل از مهندسانی که هر یک در مسیر حرفه‌ای خود، تجربه حضور و فعالیت در پروژه‌های موفق ملی، زیرساختی، صنعتی و توسعه‌ای کشور را به دست آورده بودند. تجربه‌هایی که در کنار دانش تخصصی و شناخت فضای واقعی کار، زمینه شکل‌گیری یک تفکر مشترک را فراهم کرد: انتقال دانش حاصل از تجربه، توسعه مهارت‌های حرفه‌ای و ایجاد ارزش واقعی در صنعت مدیریت پروژه.</p>
+<p data-en="From the outset, the goal was never limited to establishing a training provider. RAMON's vision extended beyond delivering courses. We sought to create an environment where learning connects with execution experience, professional skills evolve in response to industry's real needs, and project management moves beyond theory to become an effective instrument for better decisions and stronger project delivery." data-fa="از همان ابتدا، هدف صرفاً ایجاد یک مجموعه آموزشی نبود؛ چشم‌انداز رامون فراتر از برگزاری دوره‌های آموزشی تعریف شد. ما به دنبال ایجاد بستری بودیم که در آن آموزش با تجربه اجرایی پیوند بخورد، مهارت‌ها متناسب با نیازهای واقعی صنعت توسعه پیدا کنند و دانش مدیریت پروژه از فضای صرفاً تئوریک فاصله بگیرد و به ابزاری مؤثر برای تصمیم‌گیری و اجرای بهتر پروژه‌ها تبدیل شود.">از همان ابتدا، هدف صرفاً ایجاد یک مجموعه آموزشی نبود؛ چشم‌انداز رامون فراتر از برگزاری دوره‌های آموزشی تعریف شد. ما به دنبال ایجاد بستری بودیم که در آن آموزش با تجربه اجرایی پیوند بخورد، مهارت‌ها متناسب با نیازهای واقعی صنعت توسعه پیدا کنند و دانش مدیریت پروژه از فضای صرفاً تئوریک فاصله بگیرد و به ابزاری مؤثر برای تصمیم‌گیری و اجرای بهتر پروژه‌ها تبدیل شود.</p>
+<p data-en="Following the formation of the core team, work began on preparing the required infrastructure, designing operational structures and establishing communication and delivery platforms. RAMON GROUP commenced its activities in Mehr 1405 (October 2026). In Aban 1405 (November 2026), the launch of its dedicated website marked the establishment of the group's professional presence in the digital space." data-fa="پس از شکل‌گیری هسته اولیه تیم، مسیر آماده‌سازی زیرساخت‌های موردنیاز، طراحی ساختار فعالیت‌ها و ایجاد بسترهای ارتباطی و اجرایی آغاز شد. این مسیر در مهرماه ۱۴۰۵ به نقطه آغاز فعالیت گروه رامون رسید و در آبان‌ماه همان سال، با راه‌اندازی وب‌سایت اختصاصی، حضور حرفه‌ای و رسمی مجموعه در فضای دیجیتال نیز شکل گرفت.">پس از شکل‌گیری هسته اولیه تیم، مسیر آماده‌سازی زیرساخت‌های موردنیاز، طراحی ساختار فعالیت‌ها و ایجاد بسترهای ارتباطی و اجرایی آغاز شد. این مسیر در مهرماه ۱۴۰۵ به نقطه آغاز فعالیت گروه رامون رسید و در آبان‌ماه همان سال، با راه‌اندازی وب‌سایت اختصاصی، حضور حرفه‌ای و رسمی مجموعه در فضای دیجیتال نیز شکل گرفت.</p>
+</article>
+<section class="vision">
+<div class="vision-heading"><span class="eyebrow" data-en="LOOKING AHEAD" data-fa="نگاهی به آینده">نگاهی به آینده</span><h2 data-en="Beyond Training and Specialized Services" data-fa="فراتر از آموزش و خدمات تخصصی">فراتر از آموزش و خدمات تخصصی</h2></div>
+<div class="vision-panel">
+<p data-en="At RAMON GROUP, we do not consider the establishment of this organization the end of a journey; rather, we see it as the starting point of a long-term movement toward a more meaningful role in project management." data-fa="ما در گروه رامون، شکل‌گیری این مجموعه را پایان یک مسیر نمی‌دانیم؛ بلکه آن را نقطه آغاز حرکتی بلندمدت برای حضور مؤثرتر در عرصه مدیریت پروژه می‌بینیم.">ما در گروه رامون، شکل‌گیری این مجموعه را پایان یک مسیر نمی‌دانیم؛ بلکه آن را نقطه آغاز حرکتی بلندمدت برای حضور مؤثرتر در عرصه مدیریت پروژه می‌بینیم.</p>
+<p data-en="Our outlook is not limited to expanding training programs or delivering specialized services separately. We believe that knowledge, execution experience and professional capabilities achieve their greatest value when applied at a broader scale and aligned with the strategic objectives of organizations and projects." data-fa="نگاه ما به آینده، محدود به توسعه دوره‌های آموزشی یا ارائه خدمات تخصصی به‌صورت مجزا نیست. باور داریم دانش، تجربه اجرایی و توانمندی‌های تخصصی زمانی به بالاترین ارزش خود می‌رسند که در مقیاسی بزرگ‌تر و در پیوند با اهداف کلان سازمان‌ها و پروژه‌ها به کار گرفته شوند.">نگاه ما به آینده، محدود به توسعه دوره‌های آموزشی یا ارائه خدمات تخصصی به‌صورت مجزا نیست. باور داریم دانش، تجربه اجرایی و توانمندی‌های تخصصی زمانی به بالاترین ارزش خود می‌رسند که در مقیاسی بزرگ‌تر و در پیوند با اهداف کلان سازمان‌ها و پروژه‌ها به کار گرفته شوند.</p>
+<p data-en="RAMON's vision is to progressively assume a broader role in project management systems: strategic planning, the design and implementation of integrated project management and control systems, performance monitoring at management level, resource management and coordination across disciplines. Together, these capabilities can help guide projects toward their objectives through a comprehensive, coherent and forward-looking approach." data-fa="چشم‌انداز رامون، حرکت تدریجی به سوی ایفای نقشی فراتر در نظام مدیریت پروژه‌هاست؛ نقشی که در آن برنامه‌ریزی راهبردی، طراحی و استقرار نظام‌های یکپارچه مدیریت و کنترل پروژه، پایش عملکرد در سطوح مدیریتی، مدیریت منابع و هماهنگی میان بخش‌های مختلف، در کنار یکدیگر قرار می‌گیرند تا مسیر تحقق اهداف پروژه‌ها با نگاهی جامع، منسجم و آینده‌نگر هدایت شود.">چشم‌انداز رامون، حرکت تدریجی به سوی ایفای نقشی فراتر در نظام مدیریت پروژه‌هاست؛ نقشی که در آن برنامه‌ریزی راهبردی، طراحی و استقرار نظام‌های یکپارچه مدیریت و کنترل پروژه، پایش عملکرد در سطوح مدیریتی، مدیریت منابع و هماهنگی میان بخش‌های مختلف، در کنار یکدیگر قرار می‌گیرند تا مسیر تحقق اهداف پروژه‌ها با نگاهی جامع، منسجم و آینده‌نگر هدایت شود.</p>
+<p data-en="Developing specialized collaborations, drawing on the capabilities of skilled engineers and connecting modern project management knowledge with the realities of industry execution will remain key pillars of RAMON's progress." data-fa="در این مسیر، توسعه همکاری‌های تخصصی، بهره‌گیری از ظرفیت مهندسان توانمند و پیوند دانش روز مدیریت پروژه با واقعیت‌های اجرایی صنعت، از ارکان اصلی حرکت رامون خواهد بود.">در این مسیر، توسعه همکاری‌های تخصصی، بهره‌گیری از ظرفیت مهندسان توانمند و پیوند دانش روز مدیریت پروژه با واقعیت‌های اجرایی صنعت، از ارکان اصلی حرکت رامون خواهد بود.</p>
+<p data-en="We envision a future in which RAMON GROUP becomes a trusted and influential name—not only in knowledge transfer and professional development, but also in shaping management perspectives, advancing planning and control systems, and supporting the integrated direction of major and strategic projects." data-fa="ما به آینده‌ای می‌اندیشیم که در آن گروه رامون، نه‌تنها در انتقال دانش و توسعه مهارت‌ها، بلکه در شکل‌دهی به نگرش مدیریتی، ارتقای نظام‌های برنامه‌ریزی و کنترل و هدایت منسجم پروژه‌های بزرگ و راهبردی، به نامی قابل اتکا و اثرگذار تبدیل شود.">ما به آینده‌ای می‌اندیشیم که در آن گروه رامون، نه‌تنها در انتقال دانش و توسعه مهارت‌ها، بلکه در شکل‌دهی به نگرش مدیریتی، ارتقای نظام‌های برنامه‌ریزی و کنترل و هدایت منسجم پروژه‌های بزرگ و راهبردی، به نامی قابل اتکا و اثرگذار تبدیل شود.</p>
+</div>
+<div class="closing" data-en="RAMON began with a decision, took shape through the experience of its engineers, and continues its journey with a long-term vision for the future." data-fa="رامون از یک تصمیم آغاز شد، با تجربه مهندسان شکل گرفت و با نگاهی بلندمدت به آینده، مسیر خود را ادامه می‌دهد.">رامون از یک تصمیم آغاز شد، با تجربه مهندسان شکل گرفت و با نگاهی بلندمدت به آینده، مسیر خود را ادامه می‌دهد.</div>
+</section>
+</div>
+</main>
+<footer><div class="container">
+<div class="footer-inner">
+<a class="footer-logo" href="index.html" aria-label="گروه رامون"><img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP"></a>
+<p class="footer-description" data-en="RAMON GROUP — INTERNATIONAL PROJECT SERVICES. Project Controls, Planning, Consulting and Professional Training." data-fa="گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.">گروه رامون — خدمات بین‌المللی پروژه. کنترل پروژه، برنامه‌ریزی، مشاوره و آموزش تخصصی.</p>
+<div class="footer-social"><a href="https://www.linkedin.com/company/ramon-group-official" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">Bale</a><a href="https://ble.ir/ramongroup402" target="_blank" rel="noopener noreferrer" data-en="Contact" data-fa="ارتباط با رامون">ارتباط با رامون</a></div>
+</div>
+<div class="copyright" data-en="© 2026 RAMON GROUP. All Rights Reserved. | Mobile: 09129439104" data-fa="© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است. | موبایل: 09129439104">© ۲۰۲۶ گروه رامون. تمامی حقوق محفوظ است. | موبایل: 09129439104</div>
+</div></footer>
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+let currentLanguage=localStorage.getItem('ramonLanguageChoice')||'fa';
+function setLanguage(language){
+ currentLanguage=language;
+ localStorage.setItem('ramonLanguageChoice',language);
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='fa'?'rtl':'ltr';
+ document.body.classList.toggle('en',language==='en');
+ document.querySelectorAll('[data-en][data-fa]').forEach(el=>{el.textContent=el.getAttribute('data-'+language)});
+ languageButton.textContent=language==='en'?'فارسی':'English';
+ document.title=language==='en'?'RAMON GROUP | About Us':'گروه رامون | درباره ما';
+}
+languageButton.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'fa':'en'));
+menuButton.addEventListener('click',()=>mainNav.classList.toggle('open'));
+mainNav.querySelectorAll('.nav-dropdown > .dropdown-toggle').forEach(toggle=>{
+ toggle.addEventListener('click',event=>{
+  if(window.matchMedia('(max-width:1000px)').matches){
+   const parent=toggle.closest('.nav-dropdown');
+   if(parent&&!parent.classList.contains('open')){event.preventDefault();mainNav.querySelectorAll('.nav-dropdown.open').forEach(item=>{if(item!==parent)item.classList.remove('open')});parent.classList.add('open')}
+  }
+ });
+});
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!a.classList.contains('dropdown-toggle'))mainNav.classList.remove('open')}));
+setLanguage(currentLanguage);
+</script>
+</body>
+</html>
