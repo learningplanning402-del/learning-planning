@@ -73,19 +73,14 @@ footer{background:#fff;border-top:2px solid var(--gold);padding:34px 0 18px}
 @media(max-width:1000px){.header-inner{flex-wrap:wrap;padding:9px 0}.brand img{width:130px}.menu-button{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}nav.open{display:flex}nav>a,.dropdown-toggle{display:block;padding:11px 5px;border-top:1px solid #09172512}.nav-dropdown{display:block;width:100%}.dropdown-menu{position:static;display:none;width:100%;box-shadow:none;border:0;padding:0}.nav-dropdown.open .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}.dropdown-menu a{padding:9px 25px}.footer-inner{flex-wrap:wrap}}
 @media(max-width:600px){.hero{padding:55px 0}.hero p{font-size:14px}main{padding:44px 0 55px}.story-copy p,.vision-panel p{font-size:14px;line-height:2.15}.closing{font-size:16px;padding:22px 15px}.footer-inner{flex-direction:column;align-items:flex-start}}
 
-/* RAMON GROUP compact flag language selector */
-.language-button{
-  display:flex!important;align-items:center;justify-content:center;gap:8px;
-  min-width:104px;min-height:54px;padding:5px 9px!important;
-  background:#071d42!important;color:#fff!important;border:1px solid #c9a45c!important;
-  border-radius:8px!important;box-shadow:0 2px 8px #071d4226;
-}
-.language-button .lang-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:31px;padding:2px 4px;border-radius:5px;line-height:1}
-.language-button .lang-flag{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:23px;line-height:1.1}
-.language-button .lang-code{font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.8px;color:#fff}
+
+/* Reliable image flags for the language selector */
+.language-button{display:flex!important;align-items:center;justify-content:center;gap:8px;min-width:104px;min-height:54px;padding:5px 9px!important;background:#071d42!important;color:#fff!important;border:1px solid #c9a45c!important;border-radius:8px!important;box-shadow:0 2px 8px #071d4226}
+.language-button .lang-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:31px;padding:2px 4px;border-radius:5px;line-height:1}
+.language-button .lang-flag{display:block;width:27px;height:19px;object-fit:cover;border-radius:2px;box-shadow:0 0 2px #fff8}
+.language-button .lang-code{display:block;font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.8px;color:#fff;line-height:1.1}
 .language-button .lang-divider{width:1px;height:34px;background:#c9a45c;opacity:.9}
-.language-button[data-current-language="en"] .lang-en,
-.language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26;outline:1px solid #c9a45c}
+.language-button[data-current-language="en"] .lang-en,.language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26;outline:1px solid #c9a45c}
 .language-button:focus-visible{outline:2px solid #c9a45c;outline-offset:3px}
 
 </style>
@@ -127,7 +122,7 @@ footer{background:#fff;border-top:2px solid var(--gold);padding:34px 0 18px}
 <a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">پشتیبانی دوره‌ها</a>
 <a href="contact.html" data-en="Contact" data-fa="تماس با ما">تماس با ما</a>
 </nav>
-<div class="header-actions"><button class="language-button" id="languageButton" type="button" aria-label="Change language" data-current-language="fa"><span class="lang-option lang-en"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span class="lang-code">EN</span></span><span class="lang-divider" aria-hidden="true"></span><span class="lang-option lang-fa"><span class="lang-flag" aria-hidden="true">🇮🇷</span><span class="lang-code">FA</span></span></button><button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button></div>
+<div class="header-actions"><button class="language-button" id="languageButton" type="button" aria-label="Change language" data-current-language="fa"><span class="lang-option lang-en"><img class="lang-flag" src="https://flagcdn.com/w40/gb.png" alt="United Kingdom flag"><span class="lang-code">EN</span></span><span class="lang-divider" aria-hidden="true"></span><span class="lang-option lang-fa"><img class="lang-flag" src="https://flagcdn.com/w40/ir.png" alt="Iran flag"><span class="lang-code">FA</span></span></button><button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button></div>
 </div>
 </header>
 <section class="hero">
