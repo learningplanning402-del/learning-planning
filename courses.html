@@ -25,6 +25,22 @@ nav a,.dropdown-menu a,.language-button,.menu-button,button{font-size:14px}
 body:not(.fa) .live-class-note{border-right:1px solid #e6d8b8;border-left:4px solid var(--gold)}
 body:not(.fa) .live-class-note .note-underline{margin-left:0}
 body.fa .live-class-note .note-underline{margin-right:0}
+
+/* RAMON GROUP compact flag language selector */
+.language-button{
+  display:flex!important;align-items:center;justify-content:center;gap:8px;
+  min-width:104px;min-height:54px;padding:5px 9px!important;
+  background:#071d42!important;color:#fff!important;border:1px solid #c9a45c!important;
+  border-radius:8px!important;box-shadow:0 2px 8px #071d4226;
+}
+.language-button .lang-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:31px;padding:2px 4px;border-radius:5px;line-height:1}
+.language-button .lang-flag{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:23px;line-height:1.1}
+.language-button .lang-code{font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.8px;color:#fff}
+.language-button .lang-divider{width:1px;height:34px;background:#c9a45c;opacity:.9}
+.language-button[data-current-language="en"] .lang-en,
+.language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26;outline:1px solid #c9a45c}
+.language-button:focus-visible{outline:2px solid #c9a45c;outline-offset:3px}
+
 </style>
 <style id="phone-number-direction-fix">
 /* Center the phone block while keeping the number itself left-to-right. */
@@ -53,7 +69,7 @@ a[href^="tel:"], .phone a, .cta-phone a, footer .contact-phone a { display:inlin
 <a href="#" class="coming-soon" data-en="Power BI — Coming Soon" data-fa="Power BI — به‌زودی" aria-disabled="true">Power BI — Coming Soon</a>
 <a href="#" class="coming-soon" data-en="Advanced Excel — Coming Soon" data-fa="Excel پیشرفته — به‌زودی" aria-disabled="true">Advanced Excel — Coming Soon</a></div></div>
 <a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a><a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a><a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a><a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a><a href="contact.html" data-en="Contact" data-fa="تماس با ما">Contact</a>
-</nav><div class="header-actions"><button class="language-button" id="languageButton" type="button">فارسی</button><button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button></div>
+</nav><div class="header-actions"><button class="language-button" id="languageButton" type="button" aria-label="Change language" data-current-language="fa"><span class="lang-option lang-en"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span class="lang-code">EN</span></span><span class="lang-divider" aria-hidden="true"></span><span class="lang-option lang-fa"><span class="lang-flag" aria-hidden="true">🇮🇷</span><span class="lang-code">FA</span></span></button><button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button></div>
 </div></header><main>
 <section class="page-hero"><div class="container"><div class="eyebrow" data-en="RAMON GROUP | PROFESSIONAL DEVELOPMENT" data-fa="گروه رامون | توسعه حرفه‌ای">RAMON GROUP | PROFESSIONAL DEVELOPMENT</div><h1 data-en="Professional Training Programs" data-fa="دوره‌های آموزشی تخصصی">Professional Training Programs</h1><p data-en="Practical, project-oriented learning in planning, scheduling and project claims management." data-fa="آموزش‌های کاربردی و پروژه‌محور در حوزه برنامه‌ریزی، زمان‌بندی و مدیریت ادعاهای پروژه.">Practical, project-oriented learning in planning, scheduling and project claims management.</p></div></section>
 <section class="section soft"><div class="container"><h2 class="section-title" data-en="Available Courses" data-fa="دوره‌های فعال">Available Courses</h2><div class="gold-line"></div><div class="grid">
@@ -93,7 +109,7 @@ function setLanguage(language){
  document.documentElement.lang=language;document.documentElement.dir=language==='fa'?'rtl':'ltr';
  document.body.classList.toggle('fa',language==='fa');
  document.querySelectorAll('[data-en][data-fa]').forEach(el=>{el.textContent=el.getAttribute('data-'+language)});
- languageButton.textContent=language==='en'?'فارسی':'English';
+ languageButton.dataset.currentLanguage=language;languageButton.setAttribute('aria-label',language==='en'?'Switch to Persian':'Switch to English');
 }
 languageButton.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'fa':'en'));
 menuButton.addEventListener('click',()=>mainNav.classList.toggle('open'));
