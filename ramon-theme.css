@@ -184,3 +184,84 @@ body>section [class*="card"] a,body>section [class*="box"] a,body>section [class
 main table,body>section table{border-color:#c9a45c!important;color:#f5f7fa!important}
 main th,body>section th{background:#0b2442!important;color:#f2cf79!important;border-color:#c9a45c!important}
 main td,body>section td{background:#10263b!important;color:#f5f7fa!important;border-color:#c9a45c!important}
+
+
+/* RAMON PHOTO GALLERY — NAVY & GOLD */
+main figure[class*="photo"],
+main figure[class*="image"],
+main [class*="gallery"] figure,
+main [class*="photo-card"],
+main [class*="image-card"]{
+  background:linear-gradient(145deg,#0b2442 0%,#102d4e 100%)!important;
+  color:#f5f7fa!important;
+  border:2px solid #e4b64f!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.24)!important;
+}
+main figure[class*="photo"]>img,
+main figure[class*="image"]>img,
+main [class*="gallery"] figure>img,
+main [class*="photo-card"]>img,
+main [class*="image-card"]>img{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  border:0!important;
+  border-bottom:1px solid #e4b64f!important;
+  background:#0b2442!important;
+}
+main figure[class*="photo"] figcaption,
+main figure[class*="image"] figcaption,
+main [class*="gallery"] figcaption,
+main [class*="photo-card"] .project-photo-copy,
+main [class*="image-card"] .project-photo-copy{
+  display:block!important;
+  background:#0b2442!important;
+  color:#f5f7fa!important;
+  border:0!important;
+  border-top:1px solid #e4b64f!important;
+  padding:22px 24px!important;
+}
+main figure[class*="photo"] figcaption h1,
+main figure[class*="photo"] figcaption h2,
+main figure[class*="photo"] figcaption h3,
+main figure[class*="image"] figcaption h1,
+main figure[class*="image"] figcaption h2,
+main figure[class*="image"] figcaption h3,
+main [class*="gallery"] figcaption h1,
+main [class*="gallery"] figcaption h2,
+main [class*="gallery"] figcaption h3,
+main [class*="photo-card"] .project-photo-copy h1,
+main [class*="photo-card"] .project-photo-copy h2,
+main [class*="photo-card"] .project-photo-copy h3{
+  color:#f2cf79!important;
+  font-weight:800!important;
+}
+main figure[class*="photo"] figcaption p,
+main figure[class*="image"] figcaption p,
+main [class*="gallery"] figcaption p,
+main [class*="photo-card"] .project-photo-copy p,
+main [class*="image-card"] .project-photo-copy p{
+  color:#f5f7fa!important;
+  line-height:2.05!important;
+}
+main figure[class*="photo"] figcaption strong,
+main figure[class*="image"] figcaption strong,
+main [class*="gallery"] figcaption strong,
+main [class*="photo-card"] .project-photo-copy strong{
+  color:#f2cf79!important;
+}
+main .project-experience,
+main .metro-projects-gallery{
+  background:transparent!important;
+}
+@media(max-width:600px){
+  main figure[class*="photo"] figcaption,
+  main figure[class*="image"] figcaption,
+  main [class*="gallery"] figcaption,
+  main [class*="photo-card"] .project-photo-copy,
+  main [class*="image-card"] .project-photo-copy{
+    padding:17px!important;
+  }
+}
