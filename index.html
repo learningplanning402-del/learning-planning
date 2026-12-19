@@ -713,6 +713,41 @@ a[href^="tel:"], .phone a, .cta-phone a, footer .contact-phone a { display:inlin
 #languageButton.language-button .lang-divider{all:unset!important;display:block!important;box-sizing:border-box!important;width:1px!important;height:29px!important;background:#c9a45c!important;opacity:.9!important;}
 #languageButton.language-button[data-current-language="en"] .lang-en,#languageButton.language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26!important;outline:1px solid #c9a45c!important;}
 </style>
+
+<style id="ramon-navy-gold-theme">
+:root{--navy:#071a33;--navy2:#0b2442;--gold:#e4b64f;--gold2:#f2cf79;--white:#fff}
+html,body{background:#071a33!important;color:#fff!important}
+body{background:linear-gradient(180deg,#071a33 0%,#0a203b 100%)!important;color:#fff!important}
+header,footer{background:#06172d!important;color:#fff!important;border-color:#e4b64f!important;box-shadow:0 8px 26px rgba(0,0,0,.24)!important}
+header nav a,footer a,footer .footer-description,footer .copyright{color:#fff!important}
+header nav a:hover,footer a:hover{color:#f2cf79!important}
+.dropdown-menu{background:#0b2442!important;border-color:#e4b64f!important}
+.dropdown-menu a{color:#fff!important}
+.dropdown-menu a:hover{background:#173655!important;color:#f2cf79!important}
+section,main{background-color:#071a33!important;color:#fff!important}
+h1,h2,h3,h4,h5,h6,p,li,label,small,.section-heading p,.service-card p,.industry-item p,.about-copy p,.training-panel p,.footer-description{color:#fff!important}
+.section-heading h2,.service-card h3,.training-panel h3{color:#fff!important}
+.service-card,.industry-item,.about-panel,.training-panel,.contact-panel,.instructor-card,.instructor-content,.course-card,.card,.feature-card,.news-card,.info-card,.price-box,.faq-item,.curriculum-item,.module,.teacher-card,.content-box,.instructor-profile{
+ background:#0b2442!important;color:#fff!important;border:1px solid rgba(228,182,79,.65)!important;box-shadow:0 10px 28px rgba(0,0,0,.2)!important
+}
+.service-card p,.industry-item p,.instructor-content p,.instructor-content li{color:#e8edf4!important}
+.service-number,.eyebrow,.instructor-info h3,.instructor-content h4,.instructor-more summary{color:#f2cf79!important}
+button,.button,.btn,.outline-button,.contact-link,.resume-button,.language-button,.menu-button{
+ background:#e4b64f!important;color:#071a33!important;border:1px solid #e4b64f!important;font-weight:800!important
+}
+button:hover,.button:hover,.btn:hover,.outline-button:hover,.contact-link:hover,.resume-button:hover,.language-button:hover,.menu-button:hover{background:#f2cf79!important;color:#071a33!important}
+input,select,textarea{background:#0b2442!important;color:#fff!important;border:1px solid rgba(228,182,79,.7)!important}
+input::placeholder,textarea::placeholder{color:#c4cedb!important}
+a{color:#fff}
+a:hover{color:#f2cf79}
+footer .copyright{border-color:rgba(228,182,79,.45)!important}
+.hero{height:min(76vh,760px)!important;min-height:440px!important;background:#071a33!important;position:relative!important;overflow:hidden!important}
+.hero-image{width:100%!important;height:100%!important;object-fit:cover!important;opacity:.94!important}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,26,51,0) 58%,#071a33 100%),linear-gradient(90deg,rgba(7,26,51,.24) 0%,rgba(7,26,51,0) 60%)!important}
+.home-nav-link{display:inline-flex!important;align-items:center!important;gap:8px!important;color:#f2cf79!important}
+.home-nav-link:before{content:"";display:inline-block;width:19px;height:19px;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2cf79' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10 9-7 9 7'/%3E%3Cpath d='M5 9v12h14V9M9 21v-7h6v7'/%3E%3C/svg%3E")}
+@media(max-width:600px){.hero{height:58vh!important;min-height:330px!important}}
+</style>
 </head>
 
 <body>
@@ -726,7 +761,7 @@ a[href^="tel:"], .phone a, .cta-phone a, footer .contact-phone a { display:inlin
 
 <nav id="mainNav">
 
-  <a href="index.html" data-en="Home" data-fa="خانه">Home</a>
+  <a href="index.html" class="home-nav-link" data-en="Home" data-fa="صفحه اصلی">Home</a>
 
   <div class="nav-dropdown">
     <a href="services.html" class="dropdown-toggle"
@@ -785,141 +820,9 @@ a[href^="tel:"], .phone a, .cta-phone a, footer .contact-phone a { display:inlin
 </header>
 
 <main id="home">
-<section class="hero" aria-label="RAMON GROUP introduction">
-  <img
-    class="hero-image"
-    src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide2.jpg"
-    alt="RAMON GROUP - International Project Services"
-  >
+<section class="hero" aria-label="RAMON GROUP">
+  <img class="hero-image" src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide2.jpg" alt="RAMON GROUP industrial project image">
 </section>
-<section class="services" id="services">
-<div class="container">
-
-<div class="section-heading">
-<span class="eyebrow" data-en="WHAT WE DO" data-fa="حوزه فعالیت ما">WHAT WE DO</span>
-<h2 data-en="Our Professional Services" data-fa="خدمات تخصصی ما">Our Professional Services</h2>
-<p data-en="Integrated solutions designed to improve project performance, control and delivery." data-fa="راهکارهای یکپارچه برای ارتقای عملکرد، کنترل و تحویل موفق پروژه‌ها.">Integrated solutions designed to improve project performance, control and delivery.</p>
-</div>
-
-<div class="service-grid">
-
-<article class="service-card">
-<div class="service-number">01</div>
-<h3 data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</h3>
-<p data-en="Project control systems, performance monitoring, progress measurement and management reporting." data-fa="طراحی و استقرار سیستم‌های کنترل پروژه، پایش عملکرد، اندازه‌گیری پیشرفت و گزارش‌دهی مدیریتی.">Project control systems, performance monitoring, progress measurement and management reporting.</p>
-</article>
-
-<article class="service-card">
-<div class="service-number">02</div>
-<h3 data-en="Planning & Scheduling" data-fa="برنامه‌ریزی و زمان‌بندی">Planning &amp; Scheduling</h3>
-<p data-en="Project planning, scheduling, tender schedule documentation, progress measurement and delay analysis." data-fa="برنامه‌ریزی پروژه، تهیه و تدوین برنامه‌های زمان‌بندی و اسناد مناقصه، اندازه‌گیری پیشرفت و تحلیل تأخیرات.">Project planning, scheduling, tender schedule documentation, progress measurement and delay analysis.</p>
-</article>
-
-<article class="service-card">
-<div class="service-number">03</div>
-<h3 data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</h3>
-<p data-en="Practical consulting solutions for project management, execution and performance challenges." data-fa="ارائه راهکارهای مشاوره‌ای کاربردی برای چالش‌های مدیریت، اجرا و عملکرد پروژه.">Practical consulting solutions for project management, execution and performance challenges.</p>
-</article>
-
-<article class="service-card">
-<div class="service-number">04</div>
-<h3 data-en="Claims Management" data-fa="مدیریت ادعاهای پیمانکاری">Claims Management</h3>
-<p data-en="Contractual claims management, delay analysis, EOT preparation and assessment of time and cost impacts." data-fa="مدیریت و رسیدگی به ادعاهای پیمانکاری، شناسایی و تحلیل ادعاهای زمانی و مالی، تهیه لایحه تأخیرات و تمدید مدت پیمان (EOT) و بررسی آثار زمانی و هزینه‌ای تغییرات.">Contractual claims management, delay analysis, EOT preparation and assessment of time and cost impacts.</p>
-</article>
-
-<article class="service-card">
-<div class="service-number">05</div>
-<h3 data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</h3>
-<p data-en="Contract administration, contractual reviews, negotiation support and assistance in resolving project disputes." data-fa="پشتیبانی در امور مدیریت و رسیدگی به قراردادها، بررسی مسائل قراردادی، مذاکرات و حل‌وفصل اختلافات پروژه.">Contract administration, contractual reviews, negotiation support and assistance in resolving project disputes.</p>
-</article>
-
-<article class="service-card">
-<div class="service-number">06</div>
-<h3 data-en="Professional Training" data-fa="آموزش تخصصی">Professional Training</h3>
-<p data-en="Practical learning programs in project controls, planning, scheduling and project management." data-fa="برنامه‌های آموزشی کاربردی در حوزه کنترل پروژه، برنامه‌ریزی، زمان‌بندی و مدیریت پروژه.">Practical learning programs in project controls, planning, scheduling and project management.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<section class="about" id="about">
-<div class="container about-layout">
-
-<div class="about-copy">
-<span class="eyebrow" data-en="WHO WE ARE" data-fa="درباره گروه رامون">WHO WE ARE</span>
-<h2 data-en="A Strategic Partner for Project Excellence" data-fa="همراهی راهبردی برای تعالی پروژه‌ها">A Strategic Partner for Project Excellence</h2>
-<p data-en="RAMON GROUP is focused on delivering professional project services through structured methodologies, practical expertise and a commitment to quality." data-fa="گروه رامون با تمرکز بر ارائه خدمات حرفه‌ای پروژه، از طریق روش‌های ساختاریافته، دانش کاربردی و تعهد به کیفیت فعالیت می‌کند.">RAMON GROUP is focused on delivering professional project services through structured methodologies, practical expertise and a commitment to quality.</p>
-<p data-en="Our approach combines project controls, planning, consulting and professional development to support better decisions and more effective project delivery." data-fa="رویکرد ما با تلفیق کنترل پروژه، برنامه‌ریزی، مشاوره و توسعه حرفه‌ای، به تصمیم‌گیری بهتر و اجرای اثربخش‌تر پروژه‌ها کمک می‌کند.">Our approach combines project controls, planning, consulting and professional development to support better decisions and more effective project delivery.</p>
-</div>
-
-<div class="about-panel">
-<h3 data-en="Our Commitment" data-fa="تعهد ما">Our Commitment</h3>
-<p data-en="Excellence in every project." data-fa="تعالی در تمام مراحل پروژه.">Excellence in every project.</p>
-<p data-en="Integrity in every partnership." data-fa="صداقت در هر همکاری.">Integrity in every partnership.</p>
-<p data-en="Knowledge in every solution." data-fa="دانش در هر راهکار.">Knowledge in every solution.</p>
-</div>
-
-</div>
-<section class="industries" id="industries">
-<div class="container">
-
-<div class="section-heading">
-<span class="eyebrow" data-en="OUR EXPERTISE" data-fa="حوزه‌های تخصصی">OUR EXPERTISE</span>
-<h2 data-en="Industries We Serve" data-fa="صنایع و حوزه‌های فعالیت">Industries We Serve</h2>
-<p data-en="Supporting complex projects across key industrial and infrastructure sectors." data-fa="پشتیبانی از پروژه‌های پیچیده در بخش‌های مهم صنعتی و زیرساختی.">Supporting complex projects across key industrial and infrastructure sectors.</p>
-</div>
-
-<div class="industry-grid">
-
-<a class="industry-item" href="oil-refining.html" style="display:block;color:inherit;text-decoration:none">
-<h3 data-en="Oil & Refining" data-fa="نفت و پالایش">Oil &amp; Refining</h3>
-<p data-en="Project services for oil production, refining and related facilities." data-fa="خدمات پروژه برای طرح‌های تولید نفت، پالایش و تأسیسات وابسته.">Project services for oil production, refining and related facilities.</p>
-</a>
-
-<a class="industry-item" href="gas-transmission.html" style="display:block;color:inherit;text-decoration:none">
-<h3 data-en="Gas Transmission" data-fa="انتقال گاز">Gas Transmission</h3>
-<p data-en="Planning and control for gas pipelines, launcher and receiver stations and pressure boosting facilities." data-fa="برنامه‌ریزی و کنترل خطوط انتقال گاز، ایستگاه‌های لانچر و رسیور و تأسیسات تقویت فشار گاز.">Planning and control for gas pipelines, launcher and receiver stations and pressure boosting facilities.</p>
-</a>
-
-<a class="industry-item" href="petrochemical.html" style="display:block;color:inherit;text-decoration:none">
-<h3 data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</h3>
-<p data-en="Planning and project control solutions for petrochemical facilities." data-fa="راهکارهای برنامه‌ریزی و کنترل پروژه برای تأسیسات پتروشیمی.">Planning and project control solutions for petrochemical facilities.</p>
-</a>
-
-<a class="industry-item" href="civil-projects.html" style="display:block;color:inherit;text-decoration:none">
-<h3 data-en="Buildings & Civil Works" data-fa="ساختمان و ابنیه">Buildings &amp; Civil Works</h3>
-<p data-en="Planning and monitoring for residential, commercial, administrative and industrial construction." data-fa="برنامه‌ریزی و پایش پروژه‌های ساختمانی، مسکونی، تجاری، اداری و صنعتی.">Planning and monitoring for residential, commercial, administrative and industrial construction.</p>
-</a>
-
-<a class="industry-item" href="roads-transportation.html" style="display:block;color:inherit;text-decoration:none">
-<h3 data-en="Roads & Transportation" data-fa="راه‌سازی و حمل‌ونقل">Roads &amp; Transportation</h3>
-<p data-en="Project controls for roads, highways, freeways and transportation infrastructure." data-fa="کنترل پروژه طرح‌های احداث، بهسازی و توسعه راه‌ها، بزرگراه‌ها، آزادراه‌ها و زیرساخت‌های حمل‌ونقل.">Project controls for roads, highways, freeways and transportation infrastructure.</p>
-</a>
-
-<a class="industry-item" href="industrial-projects.html" style="display:block;color:inherit;text-decoration:none">
-<h3 data-en="Industrial Projects" data-fa="پروژه‌های صنعتی">Industrial Projects</h3>
-<p data-en="Integrated project support for complex industrial developments." data-fa="پشتیبانی یکپارچه از طرح‌ها و پروژه‌های پیچیده صنعتی.">Integrated project support for complex industrial developments.</p>
-</a>
-
-</div>
-</div>
-</section>
-  <section class="contact" id="contact">
-<div class="container">
-<div class="contact-panel">
-<h2 data-en="Connect with RAMON GROUP" data-fa="ارتباط با گروه رامون">ارتباط با گروه رامون</h2>
-<p data-en="For project services and professional cooperation, contact our management and support team or follow RAMON GROUP through its official channels." data-fa="برای ارتباط با گروه رامون، با مدیریت و پشتیبانی در تماس باشید و از طریق کانال بله و صفحه رسمی لینکدین، همراه ما باشید.">برای ارتباط با گروه رامون، با مدیریت و پشتیبانی در تماس باشید و از طریق کانال بله و صفحه رسمی لینکدین، همراه ما باشید.</p>
-<div class="contact-links">
-<a class="contact-link" href="tel:09129439104" data-en="Management: 09129439104" data-fa="مدیریت: 09129439104">مدیریت: 09129439104</a>
-<a class="contact-link" href="tel:09220323031" data-en="Support: 09220323031" data-fa="پشتیبانی: 09220323031">پشتیبانی: 09220323031</a>
-<a class="contact-link" href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer" data-en="RAMON GROUP Bale Channel" data-fa="کانال بله گروه رامون">کانال بله گروه رامون</a>
-<a class="contact-link" href="https://www.linkedin.com/company/ramon-group-official/" target="_blank" rel="noopener noreferrer" data-en="RAMON GROUP Official LinkedIn Page" data-fa="پیج رسمی گروه رامون در لینکدین">پیج رسمی گروه رامون در لینکدین</a>
-</div>
-</div>
-</div>
-</section>
-
 </main>
 
 <footer>
