@@ -139,3 +139,48 @@ header .dropdown-menu a:hover{background:#173655!important;color:#f2cf79!importa
  .future-panel{padding:25px 20px!important}
  .future-panel p{font-size:14px!important;line-height:2!important}
 }
+
+
+/* Unified navy-and-gold surfaces for all inner pages — visual-only override */
+main [class*="card"],main [class*="box"],main [class*="panel"],main [class*="feature"],main article,
+body>section [class*="card"],body>section [class*="box"],body>section [class*="panel"],body>section [class*="feature"],body>section article{
+  background:linear-gradient(145deg,#0b2442 0%,#102d4e 100%)!important;
+  color:#f5f7fa!important;
+  border:1px solid #e4b64f!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.20)!important;
+}
+main [class*="card"] h1,main [class*="card"] h2,main [class*="card"] h3,main [class*="card"] h4,
+main [class*="box"] h1,main [class*="box"] h2,main [class*="box"] h3,main [class*="box"] h4,
+main [class*="panel"] h1,main [class*="panel"] h2,main [class*="panel"] h3,main [class*="panel"] h4,
+main [class*="feature"] h1,main [class*="feature"] h2,main [class*="feature"] h3,main [class*="feature"] h4,
+body>section [class*="card"] h1,body>section [class*="card"] h2,body>section [class*="card"] h3,body>section [class*="card"] h4,
+body>section [class*="box"] h1,body>section [class*="box"] h2,body>section [class*="box"] h3,body>section [class*="box"] h4,
+body>section [class*="panel"] h1,body>section [class*="panel"] h2,body>section [class*="panel"] h3,body>section [class*="panel"] h4,
+body>section [class*="feature"] h1,body>section [class*="feature"] h2,body>section [class*="feature"] h3,body>section [class*="feature"] h4{
+  color:#f2cf79!important;
+}
+main [class*="card"] p,main [class*="card"] li,main [class*="card"] small,
+main [class*="box"] p,main [class*="box"] li,main [class*="box"] small,
+main [class*="panel"] p,main [class*="panel"] li,main [class*="panel"] small,
+main [class*="feature"] p,main [class*="feature"] li,main [class*="feature"] small,
+body>section [class*="card"] p,body>section [class*="card"] li,body>section [class*="card"] small,
+body>section [class*="box"] p,body>section [class*="box"] li,body>section [class*="box"] small,
+body>section [class*="panel"] p,body>section [class*="panel"] li,body>section [class*="panel"] small,
+body>section [class*="feature"] p,body>section [class*="feature"] li,body>section [class*="feature"] small{
+  color:#f5f7fa!important;
+}
+main [class*="card"] strong,main [class*="card"] b,main [class*="card"] .accent,main [class*="card"] .highlight,
+main [class*="box"] strong,main [class*="box"] b,main [class*="box"] .accent,main [class*="box"] .highlight,
+main [class*="panel"] strong,main [class*="panel"] b,main [class*="panel"] .accent,main [class*="panel"] .highlight,
+main [class*="feature"] strong,main [class*="feature"] b,main [class*="feature"] .accent,main [class*="feature"] .highlight,
+body>section [class*="card"] strong,body>section [class*="card"] b,body>section [class*="box"] strong,body>section [class*="box"] b,
+body>section [class*="panel"] strong,body>section [class*="panel"] b,body>section [class*="feature"] strong,body>section [class*="feature"] b{
+  color:#f2cf79!important;
+}
+main [class*="card"] a,main [class*="box"] a,main [class*="panel"] a,main [class*="feature"] a,
+body>section [class*="card"] a,body>section [class*="box"] a,body>section [class*="panel"] a,body>section [class*="feature"] a{
+  color:#f2cf79!important;
+}
+main table,body>section table{border-color:#c9a45c!important;color:#f5f7fa!important}
+main th,body>section th{background:#0b2442!important;color:#f2cf79!important;border-color:#c9a45c!important}
+main td,body>section td{background:#10263b!important;color:#f5f7fa!important;border-color:#c9a45c!important}
