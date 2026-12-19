@@ -18,6 +18,14 @@ main{min-height:42vh}.content{padding:60px 0}.panel{background:#fff;border:1px s
 footer{background:var(--navy);color:#e9edf1;padding:30px 0;text-align:center;border-top:3px solid var(--gold)}footer p{margin:5px 0;color:#c6d0d9;font-size:13px}
 @media(max-width:980px){.header-inner{flex-wrap:wrap;padding:8px 0}.menu{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:8px 0}nav.open{display:flex}nav a{padding:8px;border-top:1px solid #ddd}.grid{grid-template-columns:1fr}.nav-dropdown{display:block;width:100%}.dropdown-toggle{display:block}.dropdown-menu{display:block;position:static;min-width:0;box-shadow:none;border-top:0;padding:0 10px}.dropdown-menu a{white-space:normal;font-size:11px}}
 </style>
+<style id="ramon-contact-panel-style">
+.contact{background:#fff}.contact-panel{background:#101f36;padding:48px 30px;text-align:center;color:#fff;border-top:4px solid #c9a45c}
+.contact-panel h2{font-size:clamp(25px,4vw,32px);margin-bottom:12px}.contact-panel>p{color:#c6d0d9;max-width:700px;margin:0 auto 25px}
+.contact-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0 8px}
+.contact-link{display:inline-block;padding:11px 18px;border:1px solid #c9a45c;color:#e0bd78;font-weight:700;font-size:14px;transition:.2s;text-decoration:none}
+.contact-link:hover{background:#c9a45c;color:#101f36}
+@media(max-width:700px){.contact-panel{padding:38px 20px}.contact-links{flex-direction:column}.contact-link{width:100%;max-width:330px}}
+</style>
 <style id="ramon-navy-gold-theme">
 :root{--navy:#071a33;--navy2:#0b2442;--gold:#e4b64f;--gold2:#f2cf79;--white:#fff}
 html,body{background:#071a33!important;color:#fff!important}body{background:linear-gradient(180deg,#071a33 0%,#0a203b 100%)!important;color:#fff!important}
