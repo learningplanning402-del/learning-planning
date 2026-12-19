@@ -743,6 +743,35 @@ footer .copyright{border-color:rgba(228,182,79,.45)!important}
 .home-nav-link:before{content:"";display:inline-block;width:19px;height:19px;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2cf79' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10 9-7 9 7'/%3E%3Cpath d='M5 9v12h14V9M9 21v-7h6v7'/%3E%3C/svg%3E")}
 @media(max-width:600px){.hero{min-height:330px!important;height:58vh!important}}
 </style>
+<style id="ramon-home-visibility-fix">
+/* Keep all homepage information readable on the navy theme */
+main .services,main .about,main .industries,main .training,main .contact{
+ background:#071a33!important;color:#fff!important
+}
+main .services .section-heading h2,main .about-copy h2,main .training-panel h3,main .contact-panel h2{
+ color:#fff!important
+}
+main .services .section-heading p,main .about-copy p,main .training-panel p,main .contact-panel>p{
+ color:#e4eaf1!important
+}
+main .services .service-card,main .about-panel,main .training-panel,main .contact-panel{
+ background:#0b2442!important;color:#fff!important;border:1px solid rgba(228,182,79,.65)!important
+}
+main .services .service-card h3,main .about-panel h3{color:#f2cf79!important}
+main .services .service-card p,main .about-panel p{color:#e4eaf1!important}
+main .industries .section-heading h2{color:#fff!important}
+main .industries .section-heading p{color:#d5deea!important}
+main .industries .industry-item{background:#0b2442!important;border:1px solid rgba(228,182,79,.65)!important}
+main .industries .industry-item h3{color:#f2cf79!important}
+main .industries .industry-item p{color:#e4eaf1!important}
+main .contact .contact-link,main .training .outline-button{
+ background:#e4b64f!important;color:#071a33!important;border:1px solid #e4b64f!important;font-weight:800!important
+}
+header .brand img,footer .footer-logo img{
+ background:transparent!important;border:0!important;border-radius:12px!important;
+ object-fit:contain!important;box-shadow:none!important
+}
+</style>
 </head>
 
 <body>
