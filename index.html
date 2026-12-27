@@ -818,6 +818,26 @@ main .contact .contact-links{display:flex!important;flex-direction:column!import
 main .contact .contact-link{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:48px!important;padding:12px 18px!important;box-sizing:border-box!important;border-radius:10px!important;text-align:center!important;white-space:normal!important;line-height:1.9!important;font-size:15px!important;direction:rtl!important;text-decoration:none!important}
 @media(max-width:600px){main .contact .contact-links{max-width:100%!important;padding:0 4px!important}main .contact .contact-link{font-size:14px!important;padding:11px 12px!important}}
 </style>
+
+<style id="ramon-user-portal-entry">
+.portal-login-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border:1px solid #e4b64f;border-radius:9px;background:#071a33;color:#f2cf79!important;font-size:13px;font-weight:800;white-space:nowrap;transition:.2s}
+.portal-login-link:hover{background:#e4b64f;color:#071a33!important}
+.portal-entry-section{padding:76px 0;background:linear-gradient(145deg,#071a33,#0d2948);border-top:1px solid #e4b64f55;border-bottom:1px solid #e4b64f55}
+.portal-entry-heading{text-align:center;max-width:760px;margin:0 auto 34px}
+.portal-entry-heading .eyebrow{display:block;color:#e4b64f;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
+.portal-entry-heading h2{color:#fff!important;font-size:clamp(25px,3vw,34px);margin:8px 0}
+.portal-entry-heading p{color:#c8d4e0!important;font-size:14px}
+.portal-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:auto}
+.portal-entry-card{display:flex;flex-direction:column;align-items:flex-start;min-height:220px;padding:27px 28px;background:#102d4c;border:1px solid #c9a45c77;border-radius:14px;color:#fff!important;box-shadow:0 12px 30px #0002;transition:.22s}
+.portal-entry-card:hover{transform:translateY(-5px);border-color:#f2cf79;background:#143657}
+.portal-entry-icon{display:grid;place-items:center;width:45px;height:45px;border:1px solid #e4b64f;border-radius:12px;color:#f2cf79;font-size:25px;margin-bottom:17px}
+.portal-entry-title{font-size:19px;font-weight:800;color:#f2cf79;margin-bottom:8px}
+.portal-entry-description{font-size:13px;line-height:1.9;color:#d4deea;margin-bottom:16px}
+.portal-entry-action{margin-top:auto;color:#f2cf79;font-size:13px;font-weight:800}
+body.fa .portal-entry-card{align-items:flex-start}
+@media(max-width:650px){.portal-entry-section{padding:58px 0}.portal-entry-grid{grid-template-columns:1fr}.portal-entry-card{min-height:190px;padding:23px}.portal-login-link{font-size:12px;padding:8px 10px}.header-actions{gap:7px}}
+</style>
+
 </head>
 
 <body>
@@ -882,6 +902,7 @@ main .contact .contact-link{display:flex!important;align-items:center!important;
 </nav>
 
 <div class="header-actions">
+<a class="portal-login-link" href="portal-login.html" data-en="User Login" data-fa="ورود کاربران">ورود کاربران</a>
 <button class="language-button" id="languageButton" type="button" aria-label="Change language" data-current-language="fa"><span class="lang-option lang-fa"><img class="lang-flag" src="https://flagcdn.com/w40/ir.png" alt="Iran flag"><span class="lang-code">FA</span></span><span class="lang-divider" aria-hidden="true"></span><span class="lang-option lang-en"><img class="lang-flag" src="https://flagcdn.com/w40/gb.png" alt="United Kingdom flag"><span class="lang-code">EN</span></span></button>
 <button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
 </div>
@@ -896,6 +917,29 @@ main .contact .contact-link{display:flex!important;align-items:center!important;
     src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/slide2.jpg"
     alt="RAMON GROUP - International Project Services"
   >
+</section>
+<section class="portal-entry-section" aria-label="User services">
+<div class="container">
+  <div class="portal-entry-heading">
+    <span class="eyebrow" data-en="RAMON DIGITAL SERVICES" data-fa="خدمات دیجیتال رامون">RAMON DIGITAL SERVICES</span>
+    <h2 data-en="Your Project Workspace" data-fa="فضای کاری اختصاصی شما">فضای کاری اختصاصی شما</h2>
+    <p data-en="Create project dashboards and receive structured periodic reports in your secure user workspace." data-fa="داشبوردهای پروژه خود را بسازید و گزارشات دوره‌ای ساختاریافته را در فضای کاربری اختصاصی دریافت کنید.">داشبوردهای پروژه خود را بسازید و گزارشات دوره‌ای ساختاریافته را در فضای کاربری اختصاصی دریافت کنید.</p>
+  </div>
+  <div class="portal-entry-grid">
+    <a class="portal-entry-card" href="portal-login.html?next=portal-dashboard.html" data-portal-target="portal-dashboard.html">
+      <span class="portal-entry-icon" aria-hidden="true">▦</span>
+      <span class="portal-entry-title" data-en="Build a Dashboard" data-fa="ساخت داشبورد">ساخت داشبورد</span>
+      <span class="portal-entry-description" data-en="Create and manage project dashboards using your project data." data-fa="با استفاده از داده‌های پروژه، داشبوردهای مدیریتی ایجاد و مدیریت کنید.">با استفاده از داده‌های پروژه، داشبوردهای مدیریتی ایجاد و مدیریت کنید.</span>
+      <span class="portal-entry-action" data-en="Enter workspace →" data-fa="ورود به فضای کاربری ←">ورود به فضای کاربری ←</span>
+    </a>
+    <a class="portal-entry-card" href="portal-login.html?next=portal-reports.html" data-portal-target="portal-reports.html">
+      <span class="portal-entry-icon" aria-hidden="true">▤</span>
+      <span class="portal-entry-title" data-en="Periodic Reports" data-fa="تهیه گزارشات دوره‌ای">تهیه گزارشات دوره‌ای</span>
+      <span class="portal-entry-description" data-en="Submit project information and manage your periodic reporting requests." data-fa="اطلاعات پروژه را ثبت و درخواست‌های تهیه گزارشات دوره‌ای را مدیریت کنید.">اطلاعات پروژه را ثبت و درخواست‌های تهیه گزارشات دوره‌ای را مدیریت کنید.</span>
+      <span class="portal-entry-action" data-en="Enter workspace →" data-fa="ورود به فضای کاربری ←">ورود به فضای کاربری ←</span>
+    </a>
+  </div>
+</div>
 </section>
 <section class="services" id="services">
 <div class="container">
