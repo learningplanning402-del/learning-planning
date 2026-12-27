@@ -60,10 +60,10 @@ document.addEventListener("DOMContentLoaded",()=>{
       document.getElementById("portalRegisterStep2").classList.remove("portal-hidden");
       document.querySelectorAll(".portal-step")[0].classList.remove("active");
       document.querySelectorAll(".portal-step")[1].classList.add("active");
-      const join=document.getElementById("portalJoinChannel");
-      if(data.bot_link){join.href=data.bot_link;join.classList.remove("portal-hidden");}
-      else portalMessage(msg,"حساب ایجاد شد؛ برای اتصال بله، درخواست پیوند دریافت نشد. لطفاً دوباره تلاش کنید.",true);
-      portalMessage(msg,"حساب شما ایجاد شد. حالا به کانال رسمی رامون بپیوندید و سپس اتصال بله را انجام دهید.");
+      const connect=document.getElementById("portalConnectBot");
+      if(data.bot_link){connect.href=data.bot_link;connect.classList.remove("portal-hidden");}
+      else portalMessage(msg,"حساب ایجاد شد؛ برای اتصال بله، لینک ربات دریافت نشد. لطفاً دوباره تلاش کنید.",true);
+      portalMessage(msg,"حساب شما ایجاد شد. اگر عضو کانال هستید، نیازی به عضویت مجدد نیست؛ سپس ربات رامون را باز کنید تا حساب بله شما متصل شود.");
     }catch(error){portalMessage(msg,error.message,true);btn.disabled=false;}
   });
   const verify=document.getElementById("portalVerifyMembership");
