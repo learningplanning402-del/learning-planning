@@ -250,31 +250,97 @@ header .header-actions .account-entry:hover{background:#f2cf79!important;color:#
   <section class="account-hero">
     <div class="container account-content">
       <span class="account-eyebrow" data-en="RAMON GROUP USER PORTAL" data-fa="درگاه کاربران گروه رامون">درگاه کاربران گروه رامون</span>
-      <h1 data-en="Login & Registration" data-fa="ورود و ثبت‌نام کاربران">ورود و ثبت‌نام کاربران</h1>
-      <p data-en="Welcome to the RAMON GROUP user portal. This section is being prepared." data-fa="به درگاه کاربران گروه رامون خوش آمدید. ساختار این بخش در حال آماده‌سازی است.">به درگاه کاربران گروه رامون خوش آمدید. ساختار این بخش در حال آماده‌سازی است.</p>
+      <h1 data-en="Welcome to RAMON GROUP" data-fa="به درگاه کاربران رامون خوش آمدید">به درگاه کاربران رامون خوش آمدید</h1>
+      <p data-en="Sign in to your account or create a new user account." data-fa="برای ورود به حساب خود یا ایجاد حساب کاربری جدید، از فرم زیر استفاده کنید.">برای ورود به حساب خود یا ایجاد حساب کاربری جدید، از فرم زیر استفاده کنید.</p>
     </div>
   </section>
-  <section class="account-placeholder">
+
+  <section class="account-area">
     <div class="container">
-      <div class="account-placeholder-card">
-        <h2 data-en="User Services" data-fa="خدمات کاربران">خدمات کاربران</h2>
-        <p data-en="The login, registration and account services will be activated here after the next implementation steps." data-fa="امکانات ورود، ثبت‌نام و خدمات حساب کاربری پس از تکمیل مراحل بعدی، در همین بخش فعال خواهد شد.">امکانات ورود، ثبت‌نام و خدمات حساب کاربری پس از تکمیل مراحل بعدی، در همین بخش فعال خواهد شد.</p>
+      <div class="account-card">
+        <div class="account-tabs" role="tablist" aria-label="Account options">
+          <button type="button" class="account-tab active" id="loginTab" role="tab" aria-selected="true" aria-controls="loginPanel" data-en="Login" data-fa="ورود به حساب">ورود به حساب</button>
+          <button type="button" class="account-tab" id="registerTab" role="tab" aria-selected="false" aria-controls="registerPanel" data-en="Create Account" data-fa="ایجاد حساب کاربری">ایجاد حساب کاربری</button>
+        </div>
+
+        <section class="account-form-panel" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+          <div class="form-heading">
+            <h2 data-en="Login to Your Account" data-fa="ورود به حساب کاربری">ورود به حساب کاربری</h2>
+            <p data-en="Enter your registered mobile number and password." data-fa="شماره تلفن همراه و رمز عبور خود را وارد کنید.">شماره تلفن همراه و رمز عبور خود را وارد کنید.</p>
+          </div>
+          <form id="loginForm" autocomplete="on">
+            <label for="loginPhone" data-en="Mobile Number" data-fa="شماره تلفن همراه">شماره تلفن همراه</label>
+            <input id="loginPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09123456789" data-en-placeholder="e.g. +989123456789" data-fa-placeholder="مثلاً 09123456789" required>
+            <label for="loginPassword" data-en="Password" data-fa="رمز عبور">رمز عبور</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کنید" data-en-placeholder="Enter your password" data-fa-placeholder="رمز عبور خود را وارد کنید" required>
+            <button class="account-submit" type="submit" data-en="Login" data-fa="ورود">ورود</button>
+          </form>
+          <p class="form-switch-note"><span data-en="Don't have an account?" data-fa="هنوز حساب کاربری ندارید؟">هنوز حساب کاربری ندارید؟</span> <button type="button" class="text-switch" id="goRegister" data-en="Create one" data-fa="ایجاد حساب کاربری">ایجاد حساب کاربری</button></p>
+        </section>
+
+        <section class="account-form-panel" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
+          <div class="form-heading">
+            <h2 data-en="Create a New Account" data-fa="ایجاد حساب کاربری جدید">ایجاد حساب کاربری جدید</h2>
+            <p data-en="Complete the fields below to start creating your account." data-fa="برای شروع ساخت حساب کاربری، اطلاعات زیر را تکمیل کنید.">برای شروع ساخت حساب کاربری، اطلاعات زیر را تکمیل کنید.</p>
+          </div>
+          <form id="registerForm" autocomplete="on">
+            <label for="registerName" data-en="Full Name" data-fa="نام و نام خانوادگی">نام و نام خانوادگی</label>
+            <input id="registerName" name="fullName" type="text" autocomplete="name" placeholder="نام و نام خانوادگی خود را وارد کنید" data-en-placeholder="Enter your full name" data-fa-placeholder="نام و نام خانوادگی خود را وارد کنید" required>
+            <label for="registerPhone" data-en="Mobile Number" data-fa="شماره تلفن همراه">شماره تلفن همراه</label>
+            <input id="registerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09123456789" data-en-placeholder="e.g. +989123456789" data-fa-placeholder="مثلاً 09123456789" required>
+            <label for="registerPassword" data-en="Choose a Password" data-fa="انتخاب رمز عبور">انتخاب رمز عبور</label>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="حداقل ۸ کاراکتر" data-en-placeholder="At least 8 characters" data-fa-placeholder="حداقل ۸ کاراکتر" required>
+            <label for="confirmPassword" data-en="Confirm Password" data-fa="تکرار رمز عبور">تکرار رمز عبور</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="رمز عبور را دوباره وارد کنید" data-en-placeholder="Enter your password again" data-fa-placeholder="رمز عبور را دوباره وارد کنید" required>
+            <div class="bale-notice">
+              <strong data-en="Official Bale Channel Membership" data-fa="عضویت در کانال رسمی بله">عضویت در کانال رسمی بله</strong>
+              <p data-en="Membership in the official RAMON GROUP Bale channel will be verified during registration." data-fa="عضویت شما در کانال رسمی گروه رامون در بله، هنگام ثبت‌نام به‌صورت سیستمی بررسی خواهد شد.">عضویت شما در کانال رسمی گروه رامون در بله، هنگام ثبت‌نام به‌صورت سیستمی بررسی خواهد شد.</p>
+              <a href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer" data-en="Open Official Bale Channel" data-fa="ورود به کانال رسمی رامون در بله">ورود به کانال رسمی رامون در بله</a>
+            </div>
+            <button class="account-submit" type="submit" data-en="Create Account" data-fa="ایجاد حساب کاربری">ایجاد حساب کاربری</button>
+          </form>
+          <p class="form-switch-note"><span data-en="Already have an account?" data-fa="قبلاً حساب کاربری ایجاد کرده‌اید؟">قبلاً حساب کاربری ایجاد کرده‌اید؟</span> <button type="button" class="text-switch" id="goLogin" data-en="Login" data-fa="ورود به حساب">ورود به حساب</button></p>
+        </section>
+        <div class="account-feedback" id="accountFeedback" role="status" aria-live="polite" hidden></div>
+        <p class="account-security-note" data-en="Your information will only be submitted after secure server-side authentication is enabled." data-fa="اطلاعات شما تا زمان فعال‌سازی ارتباط امن با سامانه، ارسال یا ذخیره نخواهد شد.">اطلاعات شما تا زمان فعال‌سازی ارتباط امن با سامانه، ارسال یا ذخیره نخواهد شد.</p>
       </div>
     </div>
   </section>
 </main>
 <style id="ramon-account-page-style">
-.account-page{min-height:48vh}
-.account-hero{padding:64px 0 42px;text-align:center;background:linear-gradient(135deg,#071a33,#0b2442);border-bottom:1px solid rgba(228,182,79,.45)}
+.account-page{min-height:58vh}
+.account-hero{padding:52px 0 38px;text-align:center;background:linear-gradient(135deg,#071a33,#0b2442);border-bottom:1px solid rgba(228,182,79,.45)}
 .account-content{max-width:900px}
 .account-eyebrow{display:block;color:#f2cf79;font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
-.account-hero h1{color:#f2cf79!important;font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.account-hero h1{color:#f2cf79!important;font-size:clamp(27px,4vw,38px);margin-bottom:10px}
 .account-hero p{color:#e8edf4!important;font-size:15px}
-.account-placeholder{padding:54px 0 72px}
-.account-placeholder-card{max-width:760px;margin:0 auto;padding:34px 30px;text-align:center;background:#0b2442;border:1px solid rgba(228,182,79,.7);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
-.account-placeholder-card h2{color:#f2cf79!important;font-size:23px;margin-bottom:12px}
-.account-placeholder-card p{color:#e8edf4!important;line-height:2}
-@media(max-width:600px){.account-hero{padding:48px 0 34px}.account-placeholder{padding:36px 0 48px}.account-placeholder-card{padding:26px 20px}}
+.account-area{padding:48px 0 70px}
+.account-card{max-width:570px;margin:0 auto;padding:30px clamp(20px,4vw,38px);background:linear-gradient(145deg,#0d2948,#0a203a);border:1px solid rgba(228,182,79,.72);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;margin-bottom:30px;background:#06172d;border:1px solid rgba(228,182,79,.3);border-radius:12px}
+.account-tab{min-height:46px;padding:9px 10px;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#e8edf4!important;font-size:14px;font-weight:800}
+.account-tab.active{background:#e4b64f!important;color:#071a33!important;border-color:#e4b64f!important}
+.form-heading{text-align:center;margin-bottom:25px}
+.form-heading h2{color:#f2cf79!important;font-size:23px;margin-bottom:5px}
+.form-heading p{color:#d5deea!important;font-size:13px}
+.account-form-panel form{display:flex;flex-direction:column;gap:9px}
+.account-form-panel label{color:#f2cf79!important;font-size:13px;font-weight:700;margin-top:8px}
+.account-form-panel input{width:100%;min-height:48px;padding:11px 14px;border:1px solid rgba(228,182,79,.55)!important;border-radius:9px!important;background:#071a33!important;color:#fff!important;font:inherit;font-size:14px;outline:none}
+.account-form-panel input:focus{border-color:#f2cf79!important;box-shadow:0 0 0 3px rgba(228,182,79,.13)}
+.account-form-panel input::placeholder{color:#9eacbd!important}
+body.en .account-form-panel input{text-align:left;direction:ltr}
+.account-submit{width:100%;min-height:49px;margin-top:15px;padding:10px 16px;border:1px solid #e4b64f!important;border-radius:10px!important;background:#e4b64f!important;color:#071a33!important;font-weight:900;font-size:15px}
+.account-submit:hover{background:#f2cf79!important}
+.form-switch-note{text-align:center;color:#d6dfeb!important;font-size:13px;margin-top:22px}
+.text-switch{padding:0 3px;border:0!important;background:transparent!important;color:#f2cf79!important;font-size:13px;font-weight:800;text-decoration:underline}
+.bale-notice{margin-top:13px;padding:14px 15px;border:1px solid rgba(228,182,79,.45);border-right:3px solid #e4b64f;border-radius:9px;background:#071a33}
+body.en .bale-notice{border-right:1px solid rgba(228,182,79,.45);border-left:3px solid #e4b64f}
+.bale-notice strong{display:block;color:#f2cf79!important;font-size:13px;margin-bottom:4px}
+.bale-notice p{color:#d6dfeb!important;font-size:12px;line-height:1.9;margin-bottom:5px}
+.bale-notice a{color:#f2cf79!important;font-size:12px;font-weight:800;text-decoration:underline}
+.account-feedback{margin-top:18px;padding:12px 14px;border:1px solid rgba(228,182,79,.55);border-radius:9px;background:#071a33;color:#f2cf79!important;font-size:13px;text-align:center}
+.account-security-note{margin-top:22px;padding-top:15px;border-top:1px solid rgba(228,182,79,.22);color:#aebdce!important;text-align:center;font-size:11px;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:600px){.account-hero{padding:40px 0 30px}.account-area{padding:30px 0 48px}.account-card{padding:22px 17px;border-radius:14px}.account-tabs{margin-bottom:24px}.account-tab{font-size:12px;padding:8px 5px}.form-heading h2{font-size:20px}}
 </style>
 
 
@@ -329,6 +395,7 @@ function setLanguage(language){
  document.documentElement.dir=language==='fa'?'rtl':'ltr';
  document.body.classList.toggle('en',language==='en');
  document.querySelectorAll('[data-en][data-fa]').forEach(el=>{el.textContent=el.getAttribute('data-'+language)});
+ document.querySelectorAll('[data-en-placeholder][data-fa-placeholder]').forEach(el=>{el.placeholder=el.getAttribute('data-'+language+'-placeholder')});
  languageButton.dataset.currentLanguage=language;languageButton.setAttribute('aria-label',language==='en'?'Switch to Persian':'Switch to English');
  document.title=language==='en'?'RAMON GROUP | User Login & Registration':'گروه رامون | ورود و ثبت‌نام کاربران';
 }
@@ -343,6 +410,43 @@ mainNav.querySelectorAll('.nav-dropdown > .dropdown-toggle').forEach(toggle=>{
  });
 });
 mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!a.classList.contains('dropdown-toggle'))mainNav.classList.remove('open')}));
+
+function showAccountPanel(panel){
+ const loginActive=panel==='login';
+ document.getElementById('loginPanel').hidden=!loginActive;
+ document.getElementById('registerPanel').hidden=loginActive;
+ document.getElementById('loginTab').classList.toggle('active',loginActive);
+ document.getElementById('registerTab').classList.toggle('active',!loginActive);
+ document.getElementById('loginTab').setAttribute('aria-selected',String(loginActive));
+ document.getElementById('registerTab').setAttribute('aria-selected',String(!loginActive));
+ const feedback=document.getElementById('accountFeedback');
+ feedback.hidden=true;
+}
+document.getElementById('loginTab').addEventListener('click',()=>showAccountPanel('login'));
+document.getElementById('registerTab').addEventListener('click',()=>showAccountPanel('register'));
+document.getElementById('goRegister').addEventListener('click',()=>showAccountPanel('register'));
+document.getElementById('goLogin').addEventListener('click',()=>showAccountPanel('login'));
+document.getElementById('loginForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const feedback=document.getElementById('accountFeedback');
+ feedback.textContent=currentLanguage==='en'?'Login is not connected yet. No information has been sent.':'ورود هنوز به سامانه متصل نشده است؛ هیچ اطلاعاتی ارسال نشد.';
+ feedback.hidden=false;
+});
+document.getElementById('registerForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const password=document.getElementById('registerPassword').value;
+ const confirm=document.getElementById('confirmPassword').value;
+ const feedback=document.getElementById('accountFeedback');
+ if(password!==confirm){
+  feedback.textContent=currentLanguage==='en'?'The passwords do not match.':'رمز عبور و تکرار آن یکسان نیستند.';
+  feedback.hidden=false;
+  document.getElementById('confirmPassword').focus();
+  return;
+ }
+ feedback.textContent=currentLanguage==='en'?'Registration is not connected yet. No information has been sent.':'ثبت‌نام هنوز به سامانه متصل نشده است؛ هیچ اطلاعاتی ارسال نشد.';
+ feedback.hidden=false;
+});
+
 setLanguage(currentLanguage);
 </script>
 </body>
