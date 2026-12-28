@@ -1,92 +1,46 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071a33">
-<title>پروفایل کاربر | گروه رامون</title>
-<link rel="icon" href="ramon-profile.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071a33">
+<title>پروفایل کاربر | گروه رامون</title><link rel="icon" href="ramon-profile.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#071a33;--navy2:#0b2442;--gold:#e4b64f;--gold2:#f2cf79;--muted:#c5d0dc}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#071a33,#0a203b);color:#fff;font-family:Vazirmatn,Inter,sans-serif;line-height:1.9;min-height:100vh}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1160px,92%);margin:auto}
-header{background:#06172d;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:10;box-shadow:0 8px 26px #0004}
-.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:8px 0}
-.brand img{width:62px;height:62px;object-fit:cover;border-radius:50%}
-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-nav a,.profile-link,.logout{padding:9px 13px;border:1px solid #e4b64f88;border-radius:9px;font-size:13px;font-weight:700}
-nav a:hover,.profile-link:hover{background:#e4b64f;color:#071a33}
-.user-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.user-name{color:var(--gold2);font-weight:800;font-size:13px}
-.logout{background:transparent;color:#fff;border-color:#ffffff55}
-main{padding:55px 0 75px}.hero{padding:38px 0 32px;border-bottom:1px solid #e4b64f55}
-.eyebrow{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1px}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.5;color:var(--gold2);margin:8px 0}
-.lead{max-width:850px;color:#d9e2ec;margin:0}
-.panel{margin-top:30px;background:#0b2442;border:1px solid #e4b64f88;border-radius:16px;padding:clamp(22px,4vw,38px);box-shadow:0 14px 36px #0003}
-.panel h2,.tile h2{color:var(--gold2);margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
-.tile{display:block;background:#0b2442;border:1px solid #e4b64f88;border-radius:14px;padding:25px;transition:.2s}
-.tile:hover{transform:translateY(-3px);border-color:var(--gold2);background:#102e50}
-.tile p{color:#d9e2ec;font-size:14px}
-.tile .arrow{color:var(--gold2);font-weight:800}
-.info-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.info-chip{padding:9px 14px;border:1px solid #e4b64f66;border-radius:9px;color:#e7edf4}
-footer{border-top:1px solid #e4b64f55;background:#06172d;color:#c5d0dc;text-align:center;padding:20px;font-size:12px}
-#authError{display:none;margin:30px auto;padding:18px;border:1px solid #d97777;background:#421d2a;border-radius:12px;color:#fff}
-@media(max-width:850px){.header-inner{justify-content:center}.grid{grid-template-columns:1fr}nav{justify-content:center}.user-tools{justify-content:center}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#071a33,#0a203b);color:#fff;font-family:Vazirmatn,Inter,sans-serif;line-height:1.9;min-height:100vh}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1160px,92%);margin:auto}
+header{background:#06172d;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:10;box-shadow:0 8px 26px #0004}.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:8px 0}.brand img{width:62px;height:62px;object-fit:cover;border-radius:50%}nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav a,.profile-link,.logout{padding:9px 13px;border:1px solid #e4b64f88;border-radius:9px;font-size:13px;font-weight:700}nav a:hover,.profile-link:hover{background:#e4b64f;color:#071a33}
+.user-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.user-name{color:var(--gold2);font-weight:800;font-size:13px}.profile-mini{display:flex;align-items:center;gap:8px}.avatar-mini,.avatar-fallback{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}.avatar-fallback{display:grid;place-items:center;background:#173657;color:var(--gold2);font-size:13px;font-weight:800}.logout{background:transparent;color:#fff;border-color:#ffffff55}
+main{padding:48px 0 75px}.hero{padding:35px 0 28px;border-bottom:1px solid #e4b64f55}.eyebrow{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1px}h1{font-size:clamp(28px,4vw,40px);line-height:1.5;color:var(--gold2);margin:8px 0}.lead{max-width:850px;color:#d9e2ec;margin:0}
+.panel{margin-top:24px;background:#0b2442;border:1px solid #e4b64f88;border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 14px 36px #0003}.panel h2{color:var(--gold2);margin:0 0 15px;font-size:21px}.profile-layout{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.avatar-stage{width:132px;height:132px;border-radius:50%;border:3px solid var(--gold);background:#102e50;display:grid;place-items:center;overflow:hidden;flex:none}.avatar-large{font-size:38px;font-weight:800;color:var(--gold2)}.avatar-stage img{width:100%;height:100%;object-fit:cover}.profile-actions{flex:1;min-width:240px}.hint{font-size:12px;color:#c5d0dc;margin:7px 0 14px}.file-input{display:block;max-width:100%;margin:12px 0;color:#e8edf4}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--gold);border-radius:9px;padding:9px 17px;background:var(--gold);color:#071a33;font-weight:800}.btn.secondary{background:transparent;color:#fff;border-color:#ffffff66}.btn.danger{background:transparent;color:#ffc1c1;border-color:#c96c6c}.btn:disabled{opacity:.5;cursor:not-allowed}
+.info-row{display:flex;gap:12px;flex-wrap:wrap}.info-chip{padding:9px 14px;border:1px solid #e4b64f66;border-radius:9px;color:#e7edf4}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--gold2);font-weight:700}.field input{width:100%;background:#06172d;border:1px solid #8a9bad88;border-radius:9px;padding:12px;color:#fff;font:inherit;outline:none}.field input:focus{border-color:var(--gold)}.password-wrap{display:flex;gap:8px}.password-wrap input{flex:1;min-width:0}.toggle-pass{background:transparent;color:var(--gold2);border:1px solid #e4b64f66;border-radius:8px;padding:0 12px}.feedback{display:none;margin-top:14px;padding:10px 13px;border-radius:9px;font-size:13px}.feedback.success{display:block;background:#153b32;border:1px solid #4a9d7d;color:#d8fff0}.feedback.error{display:block;background:#421d2a;border:1px solid #d97777;color:#fff}
+footer{border-top:1px solid #e4b64f55;background:#06172d;color:#c5d0dc;text-align:center;padding:20px;font-size:12px}#authError{display:none;margin:30px auto;padding:18px;border:1px solid #d97777;background:#421d2a;border-radius:12px;color:#fff}
+@media(max-width:850px){.header-inner{justify-content:center}nav,.user-tools{justify-content:center}.field-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
-<header><div class="container header-inner">
-<a class="brand" href="user-dashboard.html" aria-label="RAMON GROUP"><img src="ramon-profile.png" alt="RAMON GROUP"></a>
-<nav>
-<a href="user-dashboard.html" data-fa="صفحه اصلی پنل" data-en="Dashboard">صفحه اصلی پنل</a>
-<a href="project-dashboard.html" data-fa="ساخت داشبورد پروژه" data-en="Build Project Dashboard">ساخت داشبورد پروژه</a>
-<a href="periodic-report-builder.html" data-fa="ساخت و تهیه گزارشات دوره‌ای" data-en="Periodic Reports">ساخت و تهیه گزارشات دوره‌ای</a>
-</nav>
-<div class="user-tools"><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div>
-</div></header>
-<section class="hero"><div class="container"><span class="eyebrow" data-fa="درگاه اختصاصی کاربران رامون" data-en="RAMON GROUP USER PORTAL">درگاه اختصاصی کاربران رامون</span><h1 data-fa="پروفایل کاربری" data-en="User Profile">پروفایل کاربری</h1><p class="lead" data-fa="اطلاعات حساب کاربری شما در این بخش نمایش داده می‌شود." data-en="Your account information is displayed here.">اطلاعات حساب کاربری شما در این بخش نمایش داده می‌شود.</p></div></section>
-<main class="container">
+<header><div class="container header-inner"><a class="brand" href="user-dashboard.html" aria-label="RAMON GROUP"><img src="ramon-profile.png" alt="RAMON GROUP"></a>
+<nav><a href="user-dashboard.html" data-fa="صفحه اصلی پنل" data-en="Dashboard">صفحه اصلی پنل</a><a href="project-dashboard.html" data-fa="ساخت داشبورد پروژه" data-en="Build Project Dashboard">ساخت داشبورد پروژه</a><a href="periodic-report-builder.html" data-fa="تهیه و تدوین گزارشات دوره‌ای پروژه" data-en="Periodic Reports">تهیه و تدوین گزارشات دوره‌ای پروژه</a></nav>
+<div class="user-tools"><div class="profile-mini"><img id="headerAvatar" class="avatar-mini" alt="عکس پروفایل" hidden><span id="headerAvatarFallback" class="avatar-fallback">ر</span></div><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div></div></header>
+<section class="hero"><div class="container"><span class="eyebrow" data-fa="درگاه اختصاصی کاربران رامون" data-en="RAMON GROUP USER PORTAL">درگاه اختصاصی کاربران رامون</span><h1 data-fa="پروفایل کاربری" data-en="User Profile">پروفایل کاربری</h1><p class="lead" data-fa="مدیریت تصویر پروفایل و امنیت حساب کاربری شما." data-en="Manage your profile picture and account security.">مدیریت تصویر پروفایل و امنیت حساب کاربری شما.</p></div></section>
+<main class="container" id="profileMain">
+<section class="panel"><h2 data-fa="تصویر پروفایل" data-en="Profile picture">تصویر پروفایل</h2><div class="profile-layout"><div class="avatar-stage"><img id="avatarPreview" alt="پیش‌نمایش عکس پروفایل" hidden><span id="avatarFallback" class="avatar-large">ر</span></div><div class="profile-actions"><p data-fa="عکس شما در کنار نامتان در سربرگ تمام صفحات پنل نمایش داده می‌شود." data-en="Your photo appears beside your name in the header across the user portal.">عکس شما در کنار نامتان در سربرگ تمام صفحات پنل نمایش داده می‌شود.</p><input class="file-input" id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint" data-fa="فرمت‌های مجاز: JPG، PNG و WebP. تصویر به‌صورت خودکار به JPEG تبدیل و کوچک می‌شود؛ حداکثر حجم ذخیره‌سازی ۵۰ کیلوبایت است." data-en="Accepted: JPG, PNG and WebP. The image is resized and converted to JPEG; maximum stored size is 50 KB.">فرمت‌های مجاز: JPG، PNG و WebP. تصویر به‌صورت خودکار به JPEG تبدیل و کوچک می‌شود؛ حداکثر حجم ذخیره‌سازی ۵۰ کیلوبایت است.</p><div class="btn-row"><button class="btn" id="saveAvatar" disabled data-fa="ذخیره عکس" data-en="Save photo">ذخیره عکس</button><button class="btn danger" id="removeAvatar" hidden data-fa="حذف عکس" data-en="Remove photo">حذف عکس</button></div><div id="avatarFeedback" class="feedback" role="status"></div></div></div></section>
 <section class="panel"><h2 data-fa="اطلاعات حساب" data-en="Account information">اطلاعات حساب</h2><div class="info-row"><span class="info-chip"><strong data-fa="نام و نام خانوادگی: " data-en="Full name: ">نام و نام خانوادگی: </strong><span id="profileName">—</span></span><span class="info-chip"><strong data-fa="شماره همراه: " data-en="Mobile: ">شماره همراه: </strong><span id="profilePhone" dir="ltr">—</span></span><span class="info-chip"><strong data-fa="نوع حساب: " data-en="Account role: ">نوع حساب: </strong><span id="profileRole">—</span></span></div></section>
+<section class="panel"><h2 data-fa="تغییر رمز عبور" data-en="Change password">تغییر رمز عبور</h2><p class="hint" data-fa="این بخش اختیاری است. برای تغییر رمز باید رمز فعلی خود را تأیید کنید." data-en="This is optional. Your current password is required to set a new one.">این بخش اختیاری است. برای تغییر رمز باید رمز فعلی خود را تأیید کنید.</p>
+<form id="passwordForm"><div class="field-grid"><div class="field"><label for="currentPassword" data-fa="رمز عبور فعلی" data-en="Current password">رمز عبور فعلی</label><div class="password-wrap"><input id="currentPassword" type="password" autocomplete="current-password" required maxlength="128"><button type="button" class="toggle-pass" data-target="currentPassword" data-fa="نمایش" data-en="Show">نمایش</button></div></div><div class="field"><label for="newPassword" data-fa="رمز عبور جدید" data-en="New password">رمز عبور جدید</label><div class="password-wrap"><input id="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required><button type="button" class="toggle-pass" data-target="newPassword" data-fa="نمایش" data-en="Show">نمایش</button></div></div><div class="field full"><label for="confirmPassword" data-fa="تکرار رمز عبور جدید" data-en="Confirm new password">تکرار رمز عبور جدید</label><div class="password-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required><button type="button" class="toggle-pass" data-target="confirmPassword" data-fa="نمایش" data-en="Show">نمایش</button></div></div></div><div class="btn-row" style="margin-top:18px"><button class="btn" id="changePasswordButton" type="submit" data-fa="ثبت رمز جدید" data-en="Update password">ثبت رمز جدید</button></div><div id="passwordFeedback" class="feedback" role="status"></div></form></section>
+</main><footer>RAMON GROUP | International Project Services</footer><div id="authError" class="container">برای مشاهده این صفحه ابتدا وارد حساب کاربری خود شوید. در حال انتقال به صفحه ورود...</div>
 <script>
-const profileRefresh=setInterval(()=>{if(activeUser){document.getElementById('profileName').textContent=activeUser.full_name||'—';document.getElementById('profilePhone').textContent=activeUser.phone||'—';document.getElementById('profileRole').textContent=activeUser.role||'user';clearInterval(profileRefresh)}},100);
-</script>
-</main>
-<footer>RAMON GROUP | International Project Services</footer>
-<div id="authError" class="container">برای مشاهده این صفحه ابتدا وارد حساب کاربری خود شوید. در حال انتقال به صفحه ورود...</div>
-<script>
-const API='https://api.ramongroup.ir';
-let activeUser=null;
-async function protectPage(){
- try{
-  const response=await fetch(API+'/api/me',{method:'GET',mode:'cors',credentials:'include',cache:'no-store'});
-  const data=await response.json();
-  if(!response.ok||data.authenticated!==true||!data.user){throw new Error('unauthorized')}
-  activeUser=data.user;
-  document.getElementById('userName').textContent=data.user.full_name||'کاربر';
-  document.body.dataset.userId=data.user.id||'';
- }catch(error){
-  document.querySelector('main').hidden=true;
-  document.getElementById('authError').style.display='block';
-  setTimeout(()=>location.replace('login.html'),900);
- }
-}
-document.getElementById('logoutButton').addEventListener('click',async()=>{
- const b=document.getElementById('logoutButton');b.disabled=true;
- try{await fetch(API+'/api/logout',{method:'POST',mode:'cors',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{}'});}catch(e){}
- location.replace('login.html');
-});
-const langButton=null;
-const savedLang=localStorage.getItem('ramonLanguageChoice')||'fa';
-if(savedLang==='en'){
- document.documentElement.lang='en';document.documentElement.dir='ltr';document.body.style.fontFamily='Inter,Vazirmatn,sans-serif';
- document.querySelectorAll('[data-fa][data-en]').forEach(el=>el.textContent=el.dataset.en);
- document.title='User Profile | RAMON GROUP';
-}
+const API='https://api.ramongroup.ir';let activeUser=null;const $=id=>document.getElementById(id);
+function initials(name){return String(name||'کاربر').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('')||'ر'}
+function setHeaderUser(user){$('userName').textContent=user.full_name||'کاربر';const img=$('headerAvatar'),fallback=$('headerAvatarFallback');if(user.avatar_data_url){img.src=user.avatar_data_url;img.hidden=false;fallback.hidden=true;img.onerror=()=>{img.hidden=true;fallback.hidden=false}}else{img.removeAttribute('src');img.hidden=true;fallback.hidden=false;fallback.textContent=initials(user.full_name)}}
+function showFeedback(id,message,ok){const el=$(id);el.textContent=message;el.className='feedback '+(ok?'success':'error')}
+function renderAvatar(data){if(data){$('avatarPreview').src=data;$('avatarPreview').hidden=false;$('avatarFallback').hidden=true;$('removeAvatar').hidden=false}else{$('avatarPreview').removeAttribute('src');$('avatarPreview').hidden=true;$('avatarFallback').hidden=false;$('removeAvatar').hidden=true;$('avatarFallback').textContent=initials(activeUser?.full_name)}}
+async function protectPage(){try{const r=await fetch(API+'/api/me',{method:'GET',mode:'cors',credentials:'include',cache:'no-store'});const d=await r.json();if(!r.ok||d.authenticated!==true||!d.user)throw Error('unauthorized');activeUser=d.user;setHeaderUser(activeUser);$('profileName').textContent=activeUser.full_name||'—';$('profilePhone').textContent=activeUser.phone||'—';$('profileRole').textContent=activeUser.role||'user';renderAvatar(activeUser.avatar_data_url)}catch(e){$('profileMain').hidden=true;$('authError').style.display='block';setTimeout(()=>location.replace('login.html'),900)}}
+async function postJson(path,payload){const r=await fetch(API+path,{method:'POST',mode:'cors',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json().catch(()=>({}));if(!r.ok||d.success!==true)throw new Error(d.message||'درخواست انجام نشد.');return d}
+async function compressImage(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('فقط تصویر JPG، PNG یا WebP قابل قبول است.');if(file.size>5*1024*1024)throw Error('حجم تصویر اولیه نباید بیشتر از ۵ مگابایت باشد.');const bitmap=await createImageBitmap(file);const scale=Math.min(1,256/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();for(const q of [.86,.78,.70,.62,.54,.46]){const data=canvas.toDataURL('image/jpeg',q);if(data.length<67000)return data}throw Error('حجم عکس پس از فشرده‌سازی هنوز زیاد است؛ تصویر دیگری انتخاب کنید.')}
+let selectedAvatar=null;
+$('avatarFile').addEventListener('change',async e=>{selectedAvatar=null;$('saveAvatar').disabled=true;const f=e.target.files?.[0];if(!f)return;try{selectedAvatar=await compressImage(f);$('avatarPreview').src=selectedAvatar;$('avatarPreview').hidden=false;$('avatarFallback').hidden=true;$('saveAvatar').disabled=false;showFeedback('avatarFeedback','پیش‌نمایش آماده است. برای ثبت نهایی، ذخیره عکس را بزنید.',true)}catch(err){showFeedback('avatarFeedback',err.message,false);e.target.value=''}});
+$('saveAvatar').addEventListener('click',async()=>{if(!selectedAvatar)return;const b=$('saveAvatar');b.disabled=true;b.textContent='در حال ذخیره...';try{const d=await postJson('/api/profile/avatar',{avatar_data_url:selectedAvatar});activeUser.avatar_data_url=d.avatar_data_url;setHeaderUser(activeUser);renderAvatar(d.avatar_data_url);$('avatarFile').value='';selectedAvatar=null;showFeedback('avatarFeedback',d.message,true)}catch(e){showFeedback('avatarFeedback',e.message,false)}finally{b.disabled=!selectedAvatar;b.textContent='ذخیره عکس'}});
+$('removeAvatar').addEventListener('click',async()=>{if(!confirm('عکس پروفایل حذف شود؟'))return;try{const d=await postJson('/api/profile/avatar',{remove:true});activeUser.avatar_data_url=null;setHeaderUser(activeUser);renderAvatar(null);showFeedback('avatarFeedback',d.message,true)}catch(e){showFeedback('avatarFeedback',e.message,false)}});
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();const current=$('currentPassword').value,newPass=$('newPassword').value,confirmPass=$('confirmPassword').value;if(newPass!==confirmPass){showFeedback('passwordFeedback','تکرار رمز جدید با رمز واردشده یکسان نیست.',false);return}const b=$('changePasswordButton');b.disabled=true;try{const d=await postJson('/api/profile/password',{current_password:current,new_password:newPass});$('passwordForm').reset();showFeedback('passwordFeedback',d.message,true)}catch(err){showFeedback('passwordFeedback',err.message,false)}finally{b.disabled=false}});
+document.querySelectorAll('.toggle-pass').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.target);const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'پنهان':'نمایش'}));
+$('logoutButton').addEventListener('click',async()=>{const b=$('logoutButton');b.disabled=true;try{await fetch(API+'/api/logout',{method:'POST',mode:'cors',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{}'})}catch(e){}location.replace('login.html')});
+const savedLang=localStorage.getItem('ramonLanguageChoice')||'fa';if(savedLang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.body.style.fontFamily='Inter,Vazirmatn,sans-serif';document.querySelectorAll('[data-fa][data-en]').forEach(el=>el.textContent=el.dataset.en);document.title='User Profile | RAMON GROUP'}
 protectPage();
-</script>
-</body></html>
+</script></body></html>
