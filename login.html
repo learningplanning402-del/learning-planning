@@ -521,6 +521,33 @@ async function accountApi(path,payload){
  if(!response.ok||data.success===false) throw new Error(data.message||(currentLanguage==='en'?'The request failed.':'درخواست انجام نشد.'));
  return data;
 }
+async function verifyChannelMembership(button){
+ if(!activeRegistrationToken)return;
+ const box=document.getElementById('accountFeedback');
+ button.disabled=true;
+ button.textContent=currentLanguage==='en'?'Checking...':'در حال بررسی...';
+ try{
+  const result=await accountApi('/api/membership/check',{token:activeRegistrationToken});
+  box.replaceChildren();
+  box.textContent=result.message||'';
+  if(result.status==='active'){
+   box.dataset.kind='success';
+   return;
+  }
+  box.dataset.kind='info';
+  if(result.status==='not_member'&&result.channel_url){
+   addFeedbackLink(box,result.channel_url,currentLanguage==='en'?'Open official Bale channel':'ورود به کانال رسمی رامون در بله');
+   addFeedbackButton(box,currentLanguage==='en'?'Check membership again':'بررسی مجدد عضویت',function(){verifyChannelMembership(this)});
+  }else if(result.status==='pending_bale'){
+   addFeedbackButton(box,currentLanguage==='en'?'Check registration status':'بررسی وضعیت ثبت‌نام',function(){checkRegistrationStatus(this)});
+  }
+ }catch(error){
+  showAccountFeedback(error.message,'error');
+ }finally{
+  button.disabled=false;
+  button.textContent=currentLanguage==='en'?'Verify channel membership':'بررسی عضویت کانال';
+ }
+}
 async function checkRegistrationStatus(button){
  if(!activeRegistrationToken)return;
  const box=document.getElementById('accountFeedback');
@@ -534,25 +561,12 @@ async function checkRegistrationStatus(button){
    box.dataset.kind='success';
    return;
   }
+  box.dataset.kind='info';
   if(data.status==='pending_membership'){
-   box.dataset.kind='info';
-   addFeedbackButton(box,currentLanguage==='en'?'Verify channel membership':'بررسی عضویت کانال',async()=>{
-    const membershipButton=box.querySelector('.account-action-button');
-    membershipButton.disabled=true;
-    try{
-     const result=await accountApi('/api/membership/check',{token:activeRegistrationToken});
-     box.replaceChildren();
-     box.textContent=result.message||'';
-     if(result.status==='not_member'&&result.channel_url){
-      addFeedbackLink(box,result.channel_url,currentLanguage==='en'?'Open official Bale channel':'ورود به کانال رسمی رامون در بله');
-      addFeedbackButton(box,currentLanguage==='en'?'Check membership again':'بررسی مجدد عضویت',()=>checkRegistrationStatus(membershipButton));
-     }
-    }catch(error){showAccountFeedback(error.message,'error')}
-   });
+   addFeedbackButton(box,currentLanguage==='en'?'Verify channel membership':'بررسی عضویت کانال',function(){verifyChannelMembership(this)});
    return;
   }
-  box.dataset.kind='info';
-  addFeedbackButton(box,currentLanguage==='en'?'Check registration status again':'بررسی مجدد وضعیت ثبت‌نام',()=>checkRegistrationStatus(button));
+  addFeedbackButton(box,currentLanguage==='en'?'Check registration status again':'بررسی مجدد وضعیت ثبت‌نام',function(){checkRegistrationStatus(this)});
  }catch(error){
   showAccountFeedback(error.message,'error');
  }finally{
