@@ -587,7 +587,9 @@ document.getElementById('loginForm').addEventListener('submit',async event=>{
    phone:document.getElementById('loginPhone').value.trim(),
    password:document.getElementById('loginPassword').value
   });
-  showAccountFeedback(currentLanguage==='en'?'Login successful. Your secure session has been created.':'ورود با موفقیت انجام شد و نشست امن شما ایجاد شد.','success');
+  showAccountFeedback(currentLanguage==='en'?'Login successful. Redirecting to your user dashboard...':'ورود با موفقیت انجام شد. در حال انتقال به پنل کاربری...','success');
+  window.location.assign('user-dashboard.html');
+  return;
  }catch(error){
   showAccountFeedback(error.message,'error');
  }finally{
