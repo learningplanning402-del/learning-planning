@@ -818,6 +818,20 @@ main .contact .contact-links{display:flex!important;flex-direction:column!import
 main .contact .contact-link{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:48px!important;padding:12px 18px!important;box-sizing:border-box!important;border-radius:10px!important;text-align:center!important;white-space:normal!important;line-height:1.9!important;font-size:15px!important;direction:rtl!important;text-decoration:none!important}
 @media(max-width:600px){main .contact .contact-links{max-width:100%!important;padding:0 4px!important}main .contact .contact-link{font-size:14px!important;padding:11px 12px!important}}
 </style>
+
+<style id="ramon-account-entry-style">
+header .header-actions .account-entry{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:46px!important;padding:9px 15px!important;border:1px solid #e4b64f!important;
+ border-radius:11px!important;background:#e4b64f!important;color:#071a33!important;
+ font-family:inherit!important;font-size:13px!important;font-weight:800!important;
+ line-height:1.4!important;white-space:nowrap!important;text-decoration:none!important;
+ transition:background .2s ease,color .2s ease!important;
+}
+header .header-actions .account-entry:hover{background:#f2cf79!important;color:#071a33!important}
+@media(max-width:600px){header .header-actions{gap:7px!important}header .header-actions .account-entry{min-height:42px!important;padding:7px 10px!important;font-size:12px!important}}
+</style>
+
 </head>
 
 <body>
@@ -882,6 +896,7 @@ main .contact .contact-link{display:flex!important;align-items:center!important;
 </nav>
 
 <div class="header-actions">
+<a class="account-entry" href="login.html" data-en="Login / Sign Up" data-fa="ورود / ثبت‌نام">ورود / ثبت‌نام</a>
 <button class="language-button" id="languageButton" type="button" aria-label="Change language" data-current-language="fa"><span class="lang-option lang-fa"><img class="lang-flag" src="https://flagcdn.com/w40/ir.png" alt="Iran flag"><span class="lang-code">FA</span></span><span class="lang-divider" aria-hidden="true"></span><span class="lang-option lang-en"><img class="lang-flag" src="https://flagcdn.com/w40/gb.png" alt="United Kingdom flag"><span class="lang-code">EN</span></span></button>
 <button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
 </div>
