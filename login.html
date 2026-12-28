@@ -289,9 +289,9 @@ header .header-actions .account-entry:hover{background:#f2cf79!important;color:#
             <label for="registerPhone" data-en="Mobile Number" data-fa="شماره تلفن همراه">شماره تلفن همراه</label>
             <input id="registerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09123456789" data-en-placeholder="e.g. +989123456789" data-fa-placeholder="مثلاً 09123456789" required>
             <label for="registerPassword" data-en="Choose a Password" data-fa="انتخاب رمز عبور">انتخاب رمز عبور</label>
-            <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="حداقل ۸ کاراکتر" data-en-placeholder="At least 8 characters" data-fa-placeholder="حداقل ۸ کاراکتر" required>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="10" placeholder="حداقل ۱۰ کاراکتر" data-en-placeholder="At least 10 characters" data-fa-placeholder="حداقل ۱۰ کاراکتر" required>
             <label for="confirmPassword" data-en="Confirm Password" data-fa="تکرار رمز عبور">تکرار رمز عبور</label>
-            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="رمز عبور را دوباره وارد کنید" data-en-placeholder="Enter your password again" data-fa-placeholder="رمز عبور را دوباره وارد کنید" required>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" placeholder="حداقل ۱۰ کاراکتر؛ رمز را دوباره وارد کنید" data-en-placeholder="At least 10 characters; enter it again" data-fa-placeholder="حداقل ۱۰ کاراکتر؛ رمز را دوباره وارد کنید" required>
             <div class="bale-notice">
               <strong data-en="Official Bale Channel Membership" data-fa="عضویت در کانال رسمی بله">عضویت در کانال رسمی بله</strong>
               <p data-en="Membership in the official RAMON GROUP Bale channel will be verified during registration." data-fa="عضویت شما در کانال رسمی گروه رامون در بله، هنگام ثبت‌نام به‌صورت سیستمی بررسی خواهد شد.">عضویت شما در کانال رسمی گروه رامون در بله، هنگام ثبت‌نام به‌صورت سیستمی بررسی خواهد شد.</p>
@@ -308,6 +308,12 @@ header .header-actions .account-entry:hover{background:#f2cf79!important;color:#
   </section>
 </main>
 <style id="ramon-password-visibility-style">
+.account-action-link{display:inline-block;margin-top:10px;color:#f2cf79!important;font-weight:800;text-decoration:underline}
+.account-action-button{display:inline-block;margin-top:12px;padding:8px 14px;border:1px solid #e4b64f!important;border-radius:8px!important;background:#e4b64f!important;color:#071a33!important;font:inherit;font-size:12px;font-weight:800}
+.account-action-button:disabled{opacity:.6;cursor:wait}
+.account-feedback[data-kind="error"]{border-color:#d97777;color:#ffd2d2!important}
+.account-feedback[data-kind="success"]{border-color:#79b98c;color:#c9f3d4!important}
+
 /* Password visibility control */
 .password-field-wrap{position:relative;width:100%;display:block}
 .password-field-wrap input{width:100%;padding-inline-end:52px!important}
@@ -469,25 +475,152 @@ document.getElementById('loginTab').addEventListener('click',()=>showAccountPane
 document.getElementById('registerTab').addEventListener('click',()=>showAccountPanel('register'));
 document.getElementById('goRegister').addEventListener('click',()=>showAccountPanel('register'));
 document.getElementById('goLogin').addEventListener('click',()=>showAccountPanel('login'));
-document.getElementById('loginForm').addEventListener('submit',event=>{
+
+const ACCOUNT_API_BASE='https://api.ramongroup.ir';
+let activeRegistrationToken='';
+
+function showAccountFeedback(message,kind='info'){
+ const box=document.getElementById('accountFeedback');
+ box.replaceChildren();
+ box.textContent=message;
+ box.dataset.kind=kind;
+ box.hidden=false;
+ return box;
+}
+function addFeedbackLink(box,url,label){
+ const link=document.createElement('a');
+ link.href=url;
+ link.target='_blank';
+ link.rel='noopener noreferrer';
+ link.textContent=label;
+ link.className='account-action-link';
+ box.appendChild(document.createElement('br'));
+ box.appendChild(link);
+}
+function addFeedbackButton(box,label,onClick){
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='account-action-button';
+ button.textContent=label;
+ button.addEventListener('click',onClick);
+ box.appendChild(document.createElement('br'));
+ box.appendChild(button);
+ return button;
+}
+async function accountApi(path,payload){
+ const response=await fetch(ACCOUNT_API_BASE+path,{
+  method:'POST',
+  mode:'cors',
+  credentials:'include',
+  cache:'no-store',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(payload)
+ });
+ let data;
+ try{data=await response.json()}catch{throw new Error(currentLanguage==='en'?'The server returned an invalid response.':'پاسخ دریافتی از سامانه معتبر نیست.')}
+ if(!response.ok||data.success===false) throw new Error(data.message||(currentLanguage==='en'?'The request failed.':'درخواست انجام نشد.'));
+ return data;
+}
+async function checkRegistrationStatus(button){
+ if(!activeRegistrationToken)return;
+ const box=document.getElementById('accountFeedback');
+ button.disabled=true;
+ button.textContent=currentLanguage==='en'?'Checking...':'در حال بررسی...';
+ try{
+  const data=await accountApi('/api/register/status',{token:activeRegistrationToken});
+  box.replaceChildren();
+  box.textContent=data.message||'';
+  if(data.status==='active'){
+   box.dataset.kind='success';
+   return;
+  }
+  if(data.status==='pending_membership'){
+   box.dataset.kind='info';
+   addFeedbackButton(box,currentLanguage==='en'?'Verify channel membership':'بررسی عضویت کانال',async()=>{
+    const membershipButton=box.querySelector('.account-action-button');
+    membershipButton.disabled=true;
+    try{
+     const result=await accountApi('/api/membership/check',{token:activeRegistrationToken});
+     box.replaceChildren();
+     box.textContent=result.message||'';
+     if(result.status==='not_member'&&result.channel_url){
+      addFeedbackLink(box,result.channel_url,currentLanguage==='en'?'Open official Bale channel':'ورود به کانال رسمی رامون در بله');
+      addFeedbackButton(box,currentLanguage==='en'?'Check membership again':'بررسی مجدد عضویت',()=>checkRegistrationStatus(membershipButton));
+     }
+    }catch(error){showAccountFeedback(error.message,'error')}
+   });
+   return;
+  }
+  box.dataset.kind='info';
+  addFeedbackButton(box,currentLanguage==='en'?'Check registration status again':'بررسی مجدد وضعیت ثبت‌نام',()=>checkRegistrationStatus(button));
+ }catch(error){
+  showAccountFeedback(error.message,'error');
+ }finally{
+  button.disabled=false;
+  button.textContent=currentLanguage==='en'?'Check registration status':'بررسی وضعیت ثبت‌نام';
+ }
+}
+
+document.getElementById('loginForm').addEventListener('submit',async event=>{
  event.preventDefault();
- const feedback=document.getElementById('accountFeedback');
- feedback.textContent=currentLanguage==='en'?'Login is not connected yet. No information has been sent.':'ورود هنوز به سامانه متصل نشده است؛ هیچ اطلاعاتی ارسال نشد.';
- feedback.hidden=false;
+ const form=event.currentTarget;
+ const submit=form.querySelector('button[type="submit"]');
+ submit.disabled=true;
+ submit.textContent=currentLanguage==='en'?'Please wait...':'لطفاً صبر کنید...';
+ showAccountFeedback(currentLanguage==='en'?'Connecting securely...':'در حال اتصال امن به سامانه...');
+ try{
+  const data=await accountApi('/api/login',{
+   phone:document.getElementById('loginPhone').value.trim(),
+   password:document.getElementById('loginPassword').value
+  });
+  showAccountFeedback(currentLanguage==='en'?'Login successful. Your secure session has been created.':'ورود با موفقیت انجام شد و نشست امن شما ایجاد شد.','success');
+ }catch(error){
+  showAccountFeedback(error.message,'error');
+ }finally{
+  submit.disabled=false;
+  submit.textContent=currentLanguage==='en'?'Login':'ورود';
+ }
 });
-document.getElementById('registerForm').addEventListener('submit',event=>{
+
+document.getElementById('registerForm').addEventListener('submit',async event=>{
  event.preventDefault();
+ const form=event.currentTarget;
  const password=document.getElementById('registerPassword').value;
  const confirm=document.getElementById('confirmPassword').value;
- const feedback=document.getElementById('accountFeedback');
  if(password!==confirm){
-  feedback.textContent=currentLanguage==='en'?'The passwords do not match.':'رمز عبور و تکرار آن یکسان نیستند.';
-  feedback.hidden=false;
+  showAccountFeedback(currentLanguage==='en'?'The passwords do not match.':'رمز عبور و تکرار آن یکسان نیستند.','error');
   document.getElementById('confirmPassword').focus();
   return;
  }
- feedback.textContent=currentLanguage==='en'?'Registration is not connected yet. No information has been sent.':'ثبت‌نام هنوز به سامانه متصل نشده است؛ هیچ اطلاعاتی ارسال نشد.';
- feedback.hidden=false;
+ if(password.length<10){
+  showAccountFeedback(currentLanguage==='en'?'Password must contain at least 10 characters.':'رمز عبور باید حداقل ۱۰ کاراکتر داشته باشد.','error');
+  document.getElementById('registerPassword').focus();
+  return;
+ }
+ const submit=form.querySelector('button[type="submit"]');
+ submit.disabled=true;
+ submit.textContent=currentLanguage==='en'?'Please wait...':'لطفاً صبر کنید...';
+ showAccountFeedback(currentLanguage==='en'?'Creating your account securely...':'در حال ایجاد امن حساب کاربری...');
+ try{
+  const data=await accountApi('/api/register',{
+   full_name:document.getElementById('registerName').value.trim(),
+   phone:document.getElementById('registerPhone').value.trim(),
+   password
+  });
+  activeRegistrationToken=data.link_token||'';
+  const box=showAccountFeedback(data.message||'','success');
+  if(data.link_url)addFeedbackLink(box,data.link_url,currentLanguage==='en'?'Open official RAMON GROUP Bale bot':'اتصال به ربات رسمی رامون در بله');
+  if(activeRegistrationToken){
+   addFeedbackButton(box,currentLanguage==='en'?'Check registration status':'بررسی وضعیت ثبت‌نام',function(){
+    checkRegistrationStatus(this);
+   });
+  }
+ }catch(error){
+  showAccountFeedback(error.message,'error');
+ }finally{
+  submit.disabled=false;
+  submit.textContent=currentLanguage==='en'?'Create Account':'ایجاد حساب کاربری';
+ }
 });
 
 setLanguage(currentLanguage);
