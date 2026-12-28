@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<link rel="canonical" href="https://ramongroup.ir/login.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091725">
+<meta name="description" content="درگاه ورود و ثبت‌نام کاربران گروه رامون.">
+<title>گروه رامون | ورود و ثبت‌نام کاربران</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#091725;--navy2:#12283b;--gold:#c9a45c;--gold2:#e2c787;--ink:#182635;--muted:#66727e;--light:#f5f6f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,sans-serif;color:var(--ink);line-height:2;background:#fff;direction:rtl;text-align:right}
+body.en{font-family:Inter,sans-serif;direction:ltr;text-align:left;line-height:1.85}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:2px solid var(--gold);box-shadow:0 5px 24px #0917250b}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{display:block;width:150px;height:72px;object-fit:contain}
+nav{display:flex;align-items:center;gap:20px}
+nav a{font-size:13px;font-weight:700;color:var(--navy);transition:.2s}
+nav a:hover{color:#a47c32}
+.header-actions{display:flex;align-items:center;gap:10px}
+.language-button,.menu-button{background:#fff;color:var(--navy);border:1px solid var(--gold);padding:8px 13px;border-radius:3px;font-weight:700}
+.menu-button{display:none}
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.dropdown-toggle{display:inline-block;padding:30px 0}
+.dropdown-menu{display:none;position:absolute;top:100%;right:0;min-width:230px;background:#fff;border-top:3px solid var(--gold);box-shadow:0 12px 30px #00000024;padding:8px 0;z-index:1000}
+body.en .dropdown-menu{right:auto;left:0}
+.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:10px 17px;font-size:13px;white-space:nowrap}
+.dropdown-menu a:hover{background:#f7f5ef}
+.hero{background:linear-gradient(115deg,#091725,#19334a);color:#fff;padding:76px 0 70px;border-bottom:4px solid var(--gold)}
+.hero-inner{max-width:900px}
+.eyebrow{display:block;color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,4vw,44px);line-height:1.4;margin-bottom:13px}
+.hero p{max-width:760px;color:#d4dde5;font-size:16px}
+main{padding:62px 0 78px}
+.story{max-width:930px;margin:auto}
+.story-heading{text-align:center;margin-bottom:42px}
+.story-heading .eyebrow{color:#a47c32}
+.story-heading h2{color:var(--navy);font-size:clamp(25px,3vw,34px);line-height:1.5}
+.story-copy{background:#fff;border:1px solid #e8e3d8;border-top:4px solid var(--gold);padding:clamp(24px,4vw,48px);box-shadow:0 12px 36px #0917250b}
+.story-copy p{font-size:16px;line-height:2.25;color:#4f5c68;margin-bottom:22px;text-align:justify}
+body.en .story-copy p{text-align:left;line-height:1.95}
+.story-copy p:last-child{margin-bottom:0}
+.story-copy strong{color:var(--navy);font-weight:800}
+.vision{margin-top:52px}
+.vision-heading{margin-bottom:24px}
+.vision-heading .eyebrow{color:#a47c32}
+.vision-heading h2{font-size:clamp(25px,3vw,34px);color:var(--navy);line-height:1.5}
+.vision-panel{background:var(--navy);color:#fff;padding:clamp(25px,4vw,48px);border-right:4px solid var(--gold);box-shadow:0 14px 36px #09172518}
+body.en .vision-panel{border-right:0;border-left:4px solid var(--gold)}
+.vision-panel p{color:#d7e0e7;font-size:16px;line-height:2.2;margin-bottom:20px;text-align:justify}
+body.en .vision-panel p{text-align:left;line-height:1.95}
+.vision-panel p:last-child{margin-bottom:0}
+.vision-panel strong{color:var(--gold2)}
+.closing{margin-top:34px;padding:27px 30px;text-align:center;border-top:1px solid #e7dcc5;border-bottom:1px solid #e7dcc5;color:var(--navy);font-size:19px;font-weight:800;line-height:2}
+footer{background:#fff;border-top:2px solid var(--gold);padding:34px 0 18px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:22px}
+.footer-logo img{width:140px;height:72px;object-fit:contain}
+.footer-description{max-width:520px;color:#526170;font-size:13px;line-height:1.9}
+.footer-social{display:flex;gap:14px;flex-wrap:wrap}
+.footer-social a{font-size:13px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold)}
+.copyright{border-top:1px solid #e5e5e5;padding-top:15px;color:#687581;text-align:center;font-size:12px}
+.phone{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+@media(max-width:1000px){.header-inner{flex-wrap:wrap;padding:9px 0}.brand img{width:130px}.menu-button{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}nav.open{display:flex}nav>a,.dropdown-toggle{display:block;padding:11px 5px;border-top:1px solid #09172512}.nav-dropdown{display:block;width:100%}.dropdown-menu{position:static;display:none;width:100%;box-shadow:none;border:0;padding:0}.nav-dropdown.open .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}.dropdown-menu a{padding:9px 25px}.footer-inner{flex-wrap:wrap}}
+@media(max-width:600px){.hero{padding:55px 0}.hero p{font-size:14px}main{padding:44px 0 55px}.story-copy p,.vision-panel p{font-size:14px;line-height:2.15}.closing{font-size:16px;padding:22px 15px}.footer-inner{flex-direction:column;align-items:flex-start}}
+
+
+/* Compact framed language selector */
+.language-button{display:flex!important;align-items:center;justify-content:center;gap:5px;min-width:82px;min-height:48px;padding:4px 7px!important;background:#071d42!important;color:#fff!important;border:1px solid #c9a45c!important;border-radius:11px!important;box-shadow:0 2px 8px #071d4226}
+.language-button .lang-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:27px;padding:2px 3px;border-radius:5px;line-height:1}
+.language-button .lang-flag{display:block;width:22px;height:15px;object-fit:cover;border-radius:2px;box-shadow:0 0 2px #fff8}
+.language-button .lang-code{display:block;font-family:Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.7px;color:#fff;line-height:1.1}
+.language-button .lang-divider{width:1px;height:29px;background:#c9a45c;opacity:.9}
+.language-button[data-current-language="en"] .lang-en,.language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26;outline:1px solid #c9a45c}
+.language-button:focus-visible{outline:2px solid #c9a45c;outline-offset:3px}
+
+
+/* Unified language selector — match the About page on every page */
+header .header-actions .language-button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:82px!important;min-height:48px!important;padding:4px 7px!important;background:#071d42!important;color:#fff!important;border:1px solid #c9a45c!important;border-radius:11px!important;box-shadow:0 2px 8px #071d4226!important;}
+header .header-actions .language-button .lang-option{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:27px!important;padding:2px 3px!important;border-radius:5px!important;line-height:1!important;}
+header .header-actions .language-button .lang-flag{display:block!important;width:22px!important;height:15px!important;object-fit:cover!important;border-radius:2px!important;box-shadow:0 0 2px #fff8!important;}
+header .header-actions .language-button .lang-code{display:block!important;font-family:Arial,sans-serif!important;font-size:10px!important;font-weight:800!important;letter-spacing:.7px!important;color:#fff!important;line-height:1.1!important;}
+header .header-actions .language-button .lang-divider{display:block!important;width:1px!important;height:29px!important;background:#c9a45c!important;opacity:.9!important;}
+header .header-actions .language-button[data-current-language="en"] .lang-en,header .header-actions .language-button[data-current-language="fa"] .lang-fa{background:#c9a45c26!important;outline:1px solid #c9a45c!important;}
+</style>
+<style id="ramon-contact-panel-style">
+.contact{background:#fff}
+.contact-panel{background:#101f36;padding:48px 30px;text-align:center;color:#fff;border-top:4px solid #c9a45c}
+.contact-panel h2{font-size:clamp(25px,4vw,32px);margin-bottom:12px}
+.contact-panel>p{color:#c6d0d9;max-width:700px;margin:0 auto 25px}
+.contact-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:25px 0 8px}
+.contact-link{display:inline-block;padding:11px 18px;border:1px solid #c9a45c;color:#e0bd78;font-weight:700;font-size:14px;transition:.2s;text-decoration:none}
+.contact-link:hover{background:#c9a45c;color:#101f36}
+@media(max-width:700px){.contact-panel{padding:38px 20px}.contact-links{flex-direction:column}.contact-link{width:100%;max-width:330px}}
+</style>
+<style id="ramon-navy-gold-theme">
+:root{--navy:#071a33;--navy2:#0b2442;--gold:#e4b64f;--gold2:#f2cf79;--white:#fff}
+html,body{background:#071a33!important;color:#fff!important}
+body{background:linear-gradient(180deg,#071a33 0%,#0a203b 100%)!important;color:#fff!important}
+header,footer{background:#06172d!important;color:#fff!important;border-color:#e4b64f!important;box-shadow:0 8px 26px rgba(0,0,0,.24)!important}
+header nav a,footer a,footer .footer-description,footer .copyright{color:#fff!important}
+header nav a:hover,footer a:hover{color:#f2cf79!important}
+.dropdown-menu{background:#0b2442!important;border-color:#e4b64f!important}
+.dropdown-menu a{color:#fff!important}
+.dropdown-menu a:hover{background:#173655!important;color:#f2cf79!important}
+section,main{background-color:#071a33!important;color:#fff!important}
+h1,h2,h3,h4,h5,h6,p,li,label,small,.section-heading p,.service-card p,.industry-item p,.about-copy p,.training-panel p{color:#fff!important}
+.section-heading h2,.service-card h3,.training-panel h3{color:#fff!important}
+.service-card,.industry-item,.about-panel,.training-panel,.contact-panel,.instructor-card,.instructor-content,.course-card,.card,.feature-card,.news-card,.info-card,.price-box,.faq-item,.curriculum-item,.module,.teacher-card,.content-box,.instructor-profile{
+ background:#0b2442!important;color:#fff!important;border:1px solid rgba(228,182,79,.65)!important;box-shadow:0 10px 28px rgba(0,0,0,.2)!important
+}
+.service-card p,.industry-item p,.instructor-content p,.instructor-content li{color:#e8edf4!important}
+.service-number,.eyebrow,.instructor-info h3,.instructor-content h4,.instructor-more summary{color:#f2cf79!important}
+button,.button,.btn,.outline-button,.contact-link,.resume-button,.language-button,.menu-button{
+ background:#e4b64f!important;color:#071a33!important;border:1px solid #e4b64f!important;font-weight:800!important
+}
+button:hover,.button:hover,.btn:hover,.outline-button:hover,.contact-link:hover,.resume-button:hover,.language-button:hover,.menu-button:hover{background:#f2cf79!important;color:#071a33!important}
+input,select,textarea{background:#0b2442!important;color:#fff!important;border:1px solid rgba(228,182,79,.7)!important}
+input::placeholder,textarea::placeholder{color:#c4cedb!important}
+a{color:#fff} a:hover{color:#f2cf79}
+footer .copyright{border-color:rgba(228,182,79,.45)!important}
+</style>
+<style id="ramon-home-link-icon">
+.home-nav-link{display:inline-flex!important;align-items:center!important;gap:8px!important;color:#f2cf79!important}
+.home-nav-link:before{content:"";display:inline-block;width:19px;height:19px;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2cf79' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10 9-7 9 7'/%3E%3Cpath d='M5 9v12h14V9M9 21v-7h6v7'/%3E%3C/svg%3E")}
+</style>
+<style id="ramon-transparent-logo">header .brand img,footer .footer-logo img{display:block;object-fit:contain!important;background:transparent!important;border-radius:12px!important;mix-blend-mode:normal!important}</style>
+<style id="ramon-section-visibility-fix">
+html,body{background:#071a33!important;color:#fff!important}
+main,section,.content-section,.page-content{background-color:#071a33!important;color:#fff!important}
+section h1,section h2,section h3,section h4,section p,section li,section label{color:#fff!important}
+.service-card,.industry-item,.course-card,.instructor-card,.card,.content-box,.about-panel,.training-panel,.contact-panel,.price-box,.faq-item,.curriculum-item{background:#0b2442!important;color:#fff!important;border-color:rgba(228,182,79,.65)!important}
+button,.button,.btn,.outline-button,.contact-link,.resume-button{background:#e4b64f!important;color:#071a33!important;border-color:#e4b64f!important}
+header .brand img,footer .footer-logo img{background:transparent!important;border:0!important;border-radius:12px!important;object-fit:contain!important;box-shadow:none!important}
+</style>
+<style id="ramon-round-profile-logo">
+header .brand img, footer .footer-logo img{
+ width:74px!important;height:74px!important;max-width:74px!important;
+ aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;
+ border-radius:50%!important;overflow:hidden!important;
+ background:transparent!important;border:0!important;outline:0!important;
+ box-shadow:none!important;padding:0!important;display:block!important;
+}
+@media(max-width:768px){
+ header .brand img,footer .footer-logo img{width:58px!important;height:58px!important;max-width:58px!important}
+}
+</style>
+  <link rel="stylesheet" href="ramon-theme.css">
+
+<style id="ramon-account-entry-style">
+header .header-actions .account-entry{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:46px!important;padding:9px 15px!important;border:1px solid #e4b64f!important;
+ border-radius:11px!important;background:#e4b64f!important;color:#071a33!important;
+ font-family:inherit!important;font-size:13px!important;font-weight:800!important;
+ line-height:1.4!important;white-space:nowrap!important;text-decoration:none!important;
+ transition:background .2s ease,color .2s ease!important;
+}
+header .header-actions .account-entry:hover{background:#f2cf79!important;color:#071a33!important}
+@media(max-width:600px){header .header-actions{gap:7px!important}header .header-actions .account-entry{min-height:42px!important;padding:7px 10px!important;font-size:12px!important}}
+</style>
+
+</head>
+<body>
+<header>
+<div class="container header-inner">
+
+<a class="brand" href="index.html" aria-label="RAMON GROUP">
+<img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="RAMON GROUP">
+</a>
+
+<nav id="mainNav">
+
+  <a href="index.html" class="home-nav-link" data-en="Home" data-fa="صفحه اصلی">Home</a>
+
+  <div class="nav-dropdown">
+    <a href="services.html" class="dropdown-toggle"
+       data-en="Services ▾" data-fa="خدمات ▾">Services ▾</a>
+    <div class="dropdown-menu">
+      <a href="project-controls.html"
+         data-en="Project Controls" data-fa="کنترل پروژه">Project Controls</a>
+      <a href="planning-scheduling.html"
+         data-en="Project Planning" data-fa="برنامه‌ریزی پروژه">Planning & Scheduling</a>
+<a href="periodic-reports.html" style="padding-left:30px;padding-right:30px;border-right:2px solid #c9a45c" data-en="Periodic Project Reports" data-fa="تهیه گزارشات دوره‌ای پروژه">تهیه گزارشات دوره‌ای پروژه</a>
+      <a href="project-consulting.html"
+         data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">Project Consulting</a>
+      <a href="claims-management.html"
+         data-en="Claims Management" data-fa="مدیریت ادعا و کلیم">Claims Management</a>
+      <a href="contractual-support.html"
+         data-en="Contractual Support" data-fa="پشتیبانی قراردادی">Contractual Support</a>
+      <a href="tender-services.html"
+         data-en="Tender Services" data-fa="خدمات مناقصات">Tender Services</a>
+      <a href="inspection-services.html"
+         data-en="Inspection Services" data-fa="خدمات بازرسی شخص ثالث">Inspection Services</a>
+    </div>
+  </div>
+
+  <div class="nav-dropdown"><a href="industries.html" class="dropdown-toggle" data-en="Industries ▾" data-fa="صنایع ▾">Industries ▾</a><div class="dropdown-menu"><a href="oil-refining.html" data-en="Oil & Refining" data-fa="نفت و پالایش">Oil & Refining</a><a href="gas-transmission.html" data-en="Gas Transmission" data-fa="انتقال گاز">Gas Transmission</a><a href="petrochemical.html" data-en="Petrochemical" data-fa="پتروشیمی">Petrochemical</a><a href="civil-projects.html" data-en="Buildings & Civil Works" data-fa="ساختمان و ابنیه">Buildings & Civil Works</a><a href="roads-transportation.html" data-en="Roads & Transportation" data-fa="راه‌سازی و حمل‌ونقل">Roads & Transportation</a><a href="industrial-projects.html" data-en="Industrial Projects" data-fa="پروژه‌های صنعتی">Industrial Projects</a></div></div>
+
+  <div class="nav-dropdown">
+    <a href="courses.html" class="dropdown-toggle"
+       data-en="Training ▾" data-fa="آموزش ▾">Training ▾</a>
+    <div class="dropdown-menu">
+      <a href="msp-training.html"
+         data-en="Microsoft Project (MSP)" data-fa="آموزش Microsoft Project (MSP)">Microsoft Project (MSP)</a>
+      <a href="primavera-p6-training.html"
+         data-en="Primavera P6" data-fa="آموزش Primavera P6">Primavera P6</a>
+      <a href="claims-training.html"
+         data-en="Claims Management" data-fa="آموزش مدیریت ادعا (Claims)">Claims Management</a>
+      <a href="power-bi-training.html" class="coming-soon"
+         data-en="Power BI — Coming Soon" data-fa="Power BI — به‌زودی">Power BI — Coming Soon</a>
+      <a href="excel-training.html" class="coming-soon"
+         data-en="Advanced Excel — Coming Soon" data-fa="Excel پیشرفته — به‌زودی">Advanced Excel — Coming Soon</a>
+    </div>
+  </div>
+  <a href="instructors.html" data-en="Instructors" data-fa="اساتید">Instructors</a>
+  <a href="about.html" data-en="About Us" data-fa="درباره ما">About Us</a>
+  <a href="news.html" data-en="News & Notices" data-fa="اخبار و اطلاعیه‌ها">News & Notices</a>
+  <a href="bot-support.html" data-en="Course Support" data-fa="پشتیبانی دوره‌ها">Course Support</a>
+
+
+</nav>
+
+<div class="header-actions">
+<a class="account-entry" href="login.html" data-en="Login / Sign Up" data-fa="ورود / ثبت‌نام">ورود / ثبت‌نام</a>
+<button class="language-button" id="languageButton" type="button" aria-label="Change language" data-current-language="fa"><span class="lang-option lang-fa"><img class="lang-flag" src="https://flagcdn.com/w40/ir.png" alt="Iran flag"><span class="lang-code">FA</span></span><span class="lang-divider" aria-hidden="true"></span><span class="lang-option lang-en"><img class="lang-flag" src="https://flagcdn.com/w40/gb.png" alt="United Kingdom flag"><span class="lang-code">EN</span></span></button>
+<button class="menu-button" id="menuButton" type="button" aria-label="Menu">☰</button>
+</div>
+
+</div>
+</header>
+<section class="hero">
+<div class="container hero-inner">
+<span class="eyebrow" data-en="OUR STORY & VISION" data-fa="داستان و چشم‌انداز ما">داستان و چشم‌انداز ما</span>
+<h1 data-en="About RAMON GROUP" data-fa="درباره گروه رامون">درباره گروه رامون</h1>
+<p data-en="From project experience to a broader vision for project management." data-fa="از تجربه پروژه تا ترسیم افق‌های بزرگ‌تر در مدیریت پروژه">از تجربه پروژه تا ترسیم افق‌های بزرگ‌تر در مدیریت پروژه</p>
+</div>
+</section>
+<main class="account-page">
+  <section class="account-hero">
+    <div class="container account-content">
+      <span class="account-eyebrow" data-en="RAMON GROUP USER PORTAL" data-fa="درگاه کاربران گروه رامون">درگاه کاربران گروه رامون</span>
+      <h1 data-en="Login & Registration" data-fa="ورود و ثبت‌نام کاربران">ورود و ثبت‌نام کاربران</h1>
+      <p data-en="Welcome to the RAMON GROUP user portal. This section is being prepared." data-fa="به درگاه کاربران گروه رامون خوش آمدید. ساختار این بخش در حال آماده‌سازی است.">به درگاه کاربران گروه رامون خوش آمدید. ساختار این بخش در حال آماده‌سازی است.</p>
+    </div>
+  </section>
+  <section class="account-placeholder">
+    <div class="container">
+      <div class="account-placeholder-card">
+        <h2 data-en="User Services" data-fa="خدمات کاربران">خدمات کاربران</h2>
+        <p data-en="The login, registration and account services will be activated here after the next implementation steps." data-fa="امکانات ورود، ثبت‌نام و خدمات حساب کاربری پس از تکمیل مراحل بعدی، در همین بخش فعال خواهد شد.">امکانات ورود، ثبت‌نام و خدمات حساب کاربری پس از تکمیل مراحل بعدی، در همین بخش فعال خواهد شد.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<style id="ramon-account-page-style">
+.account-page{min-height:48vh}
+.account-hero{padding:64px 0 42px;text-align:center;background:linear-gradient(135deg,#071a33,#0b2442);border-bottom:1px solid rgba(228,182,79,.45)}
+.account-content{max-width:900px}
+.account-eyebrow{display:block;color:#f2cf79;font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
+.account-hero h1{color:#f2cf79!important;font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.account-hero p{color:#e8edf4!important;font-size:15px}
+.account-placeholder{padding:54px 0 72px}
+.account-placeholder-card{max-width:760px;margin:0 auto;padding:34px 30px;text-align:center;background:#0b2442;border:1px solid rgba(228,182,79,.7);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.account-placeholder-card h2{color:#f2cf79!important;font-size:23px;margin-bottom:12px}
+.account-placeholder-card p{color:#e8edf4!important;line-height:2}
+@media(max-width:600px){.account-hero{padding:48px 0 34px}.account-placeholder{padding:36px 0 48px}.account-placeholder-card{padding:26px 20px}}
+</style>
+
+
+<footer class="ramon-footer">
+<div class="container">
+<div class="footer-grid">
+  <div class="footer-brand">
+    <a class="footer-logo" href="index.html" aria-label="گروه رامون"><img src="https://raw.githubusercontent.com/learningplanning402-del/learning-planning/main/ramon-profile.png" alt="لوگوی گروه رامون"></a>
+    <h3 data-en="RAMON GROUP" data-fa="گروه رامون">گروه رامون</h3>
+    <p class="footer-description" data-en="International Project Services — Project Planning, Controls, Consulting and Professional Training." data-fa="خدمات بین‌المللی پروژه — برنامه‌ریزی، کنترل پروژه، مشاوره و آموزش تخصصی.">خدمات بین‌المللی پروژه — برنامه‌ریزی، کنترل پروژه، مشاوره و آموزش تخصصی.</p>
+  </div>
+  <div class="footer-column">
+    <h4 data-en="Quick Access" data-fa="دسترسی سریع">دسترسی سریع</h4>
+    <a href="index.html" data-en="Home" data-fa="صفحه اصلی">صفحه اصلی</a>
+    <a href="about.html" data-en="About Us" data-fa="درباره ما">درباره ما</a>
+    <a href="services.html" data-en="Services" data-fa="خدمات تخصصی">خدمات تخصصی</a>
+    <a href="industries.html" data-en="Industries" data-fa="صنایع">صنایع</a>
+    <a href="courses.html" data-en="Training Courses" data-fa="دوره‌های آموزشی">دوره‌های آموزشی</a>
+    <a href="contact.html" data-en="Contact Us" data-fa="تماس با ما">تماس با ما</a>
+  </div>
+  <div class="footer-column">
+    <h4 data-en="Our Services" data-fa="خدمات ما">خدمات ما</h4>
+    <a href="project-controls.html" data-en="Project Controls" data-fa="کنترل پروژه">کنترل پروژه</a>
+    <a href="planning-scheduling.html" data-en="Project Planning" data-fa="برنامه‌ریزی پروژه">برنامه‌ریزی پروژه</a>
+    <a href="project-consulting.html" data-en="Project Consulting" data-fa="مشاوره مدیریت پروژه">مشاوره مدیریت پروژه</a>
+    <a href="claims-management.html" data-en="Claims Management" data-fa="مدیریت ادعا">مدیریت ادعا</a>
+    <a href="inspection-services.html" data-en="Third-Party Inspection" data-fa="بازرسی شخص ثالث">بازرسی شخص ثالث</a>
+  </div>
+  <div class="footer-column footer-contact">
+    <h4 data-en="Contact & Official Channels" data-fa="ارتباط با ما و کانال‌های رسمی">ارتباط با ما و کانال‌های رسمی</h4>
+    <a class="footer-phone" href="tel:09129439104" data-en="Management: 09129439104" data-fa="مدیریت: 09129439104">مدیریت: 09129439104</a>
+    <a class="footer-phone" href="tel:09220323031" data-en="Support: 09220323031" data-fa="پشتیبانی: 09220323031">پشتیبانی: 09220323031</a>
+    <a class="footer-channel" href="https://ble.ir/learning_planning" target="_blank" rel="noopener noreferrer">
+      <img class="bale-logo" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Bale_logo.png" alt="لوگوی رسمی بله" loading="lazy">
+      <span data-en="RAMON GROUP Official Bale Channel" data-fa="کانال رسمی رامون در بله">کانال رسمی رامون در بله</span>
+    </a>
+    <a class="footer-channel" href="https://www.linkedin.com/company/ramon-group-official/" target="_blank" rel="noopener noreferrer"><img class="bale-logo linkedin-logo" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="لوگوی رسمی لینکدین" loading="lazy"><span data-en="Official LinkedIn Page" data-fa="صفحه رسمی رامون در لینکدین">صفحه رسمی رامون در لینکدین</span></a>
+  </div>
+</div>
+<div class="copyright" data-en="© 2026 RAMON GROUP. All Rights Reserved." data-fa="© ۱۴۰۵ گروه رامون. تمامی حقوق محفوظ است.">© ۱۴۰۵ گروه رامون. تمامی حقوق محفوظ است.</div>
+</div>
+</footer>
+<script>
+const languageButton=document.getElementById('languageButton');
+const menuButton=document.getElementById('menuButton');
+const mainNav=document.getElementById('mainNav');
+let currentLanguage=localStorage.getItem('ramonLanguageChoice')||'fa';
+function setLanguage(language){
+ currentLanguage=language;
+ localStorage.setItem('ramonLanguageChoice',language);
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='fa'?'rtl':'ltr';
+ document.body.classList.toggle('en',language==='en');
+ document.querySelectorAll('[data-en][data-fa]').forEach(el=>{el.textContent=el.getAttribute('data-'+language)});
+ languageButton.dataset.currentLanguage=language;languageButton.setAttribute('aria-label',language==='en'?'Switch to Persian':'Switch to English');
+ document.title=language==='en'?'RAMON GROUP | User Login & Registration':'گروه رامون | ورود و ثبت‌نام کاربران';
+}
+languageButton.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'fa':'en'));
+menuButton.addEventListener('click',()=>mainNav.classList.toggle('open'));
+mainNav.querySelectorAll('.nav-dropdown > .dropdown-toggle').forEach(toggle=>{
+ toggle.addEventListener('click',event=>{
+  if(window.matchMedia('(max-width:1000px)').matches){
+   const parent=toggle.closest('.nav-dropdown');
+   if(parent&&!parent.classList.contains('open')){event.preventDefault();mainNav.querySelectorAll('.nav-dropdown.open').forEach(item=>{if(item!==parent)item.classList.remove('open')});parent.classList.add('open')}
+  }
+ });
+});
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!a.classList.contains('dropdown-toggle'))mainNav.classList.remove('open')}));
+setLanguage(currentLanguage);
+</script>
+</body>
+</html>
