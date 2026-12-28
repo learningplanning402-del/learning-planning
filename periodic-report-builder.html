@@ -19,7 +19,7 @@ nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 nav a,.profile-link,.logout{padding:9px 13px;border:1px solid #e4b64f88;border-radius:9px;font-size:13px;font-weight:700}
 nav a:hover,.profile-link:hover{background:#e4b64f;color:#071a33}
 .user-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.user-name{color:var(--gold2);font-weight:800;font-size:13px}
+.user-name{color:var(--gold2);font-weight:800;font-size:13px}.profile-mini{display:flex;align-items:center;gap:8px}.avatar-mini,.avatar-fallback{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}.avatar-fallback{display:grid;place-items:center;background:#173657;color:var(--gold2);font-size:13px;font-weight:800}
 .logout{background:transparent;color:#fff;border-color:#ffffff55}
 main{padding:55px 0 75px}.hero{padding:38px 0 32px;border-bottom:1px solid #e4b64f55}
 .eyebrow{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1px}
@@ -47,7 +47,7 @@ footer{border-top:1px solid #e4b64f55;background:#06172d;color:#c5d0dc;text-alig
 <a href="project-dashboard.html" data-fa="ساخت داشبورد پروژه" data-en="Build Project Dashboard">ساخت داشبورد پروژه</a>
 <a href="periodic-report-builder.html" data-fa="تهیه و تدوین گزارشات دوره‌ای پروژه" data-en="Periodic Reports">تهیه و تدوین گزارشات دوره‌ای پروژه</a>
 </nav>
-<div class="user-tools"><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div>
+<div class="user-tools"><div class="profile-mini"><img id="headerAvatar" class="avatar-mini" alt="عکس پروفایل" hidden><span id="headerAvatarFallback" class="avatar-fallback">ر</span></div><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div>
 </div></header>
 <section class="hero"><div class="container"><span class="eyebrow" data-fa="درگاه اختصاصی کاربران رامون" data-en="RAMON GROUP USER PORTAL">درگاه اختصاصی کاربران رامون</span><h1 data-fa="تهیه و تدوین گزارشات دوره‌ای پروژه" data-en="Periodic Report Builder">تهیه و تدوین گزارشات دوره‌ای پروژه</h1><p class="lead" data-fa="در این بخش، محیط اختصاصی تهیه، تنظیم و مدیریت گزارش‌های دوره‌ای پروژه قرار می‌گیرد." data-en="This workspace is intended for preparing, formatting, and managing periodic project reports.">در این بخش، محیط اختصاصی تهیه، تنظیم و مدیریت گزارش‌های دوره‌ای پروژه قرار می‌گیرد.</p></div></section>
 <main class="container">
@@ -58,13 +58,14 @@ footer{border-top:1px solid #e4b64f55;background:#06172d;color:#c5d0dc;text-alig
 <script>
 const API='https://api.ramongroup.ir';
 let activeUser=null;
+function setHeaderUser(user){document.getElementById('userName').textContent=user.full_name||'کاربر';const img=document.getElementById('headerAvatar'),fallback=document.getElementById('headerAvatarFallback');if(user.avatar_data_url){img.src=user.avatar_data_url;img.hidden=false;fallback.hidden=true;img.onerror=()=>{img.hidden=true;fallback.hidden=false}}else{img.removeAttribute('src');img.hidden=true;fallback.hidden=false;fallback.textContent=String(user.full_name||'کاربر').trim().split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('')||'ر'}}
 async function protectPage(){
  try{
   const response=await fetch(API+'/api/me',{method:'GET',mode:'cors',credentials:'include',cache:'no-store'});
   const data=await response.json();
   if(!response.ok||data.authenticated!==true||!data.user){throw new Error('unauthorized')}
   activeUser=data.user;
-  document.getElementById('userName').textContent=data.user.full_name||'کاربر';
+  setHeaderUser(data.user);
   document.body.dataset.userId=data.user.id||'';
  }catch(error){
   document.querySelector('main').hidden=true;
