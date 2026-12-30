@@ -105,6 +105,7 @@ body.en .section-head{text-align:left}
 <nav>
 <a href="user-dashboard.html" data-fa="صفحه اصلی پنل" data-en="Dashboard">صفحه اصلی پنل</a>
 <a class="active" href="project-dashboard.html" data-fa="ساخت داشبورد پروژه" data-en="Build Project Dashboard">ساخت داشبورد پروژه</a>
+<a href="my-project-dashboards.html" data-fa="داشبوردهای من" data-en="My Dashboards">داشبوردهای من</a>
 <a href="periodic-report-builder.html" data-fa="گزارشات دوره‌ای پروژه" data-en="Periodic Reports">گزارشات دوره‌ای پروژه</a>
 </nav>
 <div class="user-tools"><img id="headerAvatar" class="avatar-mini" alt="عکس پروفایل" hidden><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div>
@@ -129,6 +130,13 @@ body.en .section-head{text-align:left}
 <p data-fa="فرمت قابل انتخاب: Excel Workbook (.xlsx)" data-en="Accepted format: Excel Workbook (.xlsx)">فرمت قابل انتخاب: Excel Workbook (.xlsx)</p>
 <button type="button" class="primary-btn" id="chooseFile" data-fa="انتخاب فایل اکسل" data-en="Choose Excel File">انتخاب فایل اکسل</button>
 <input type="file" id="templateFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+</div>
+<div class="panel save-panel" id="dashboardSavePanel" hidden style="margin-top:16px">
+<div class="panel-title"><div class="panel-icon">▣</div><div><h3 data-fa="ذخیره داشبورد در حساب کاربری" data-en="Save Dashboard to Your Account">ذخیره داشبورد در حساب کاربری</h3><p data-fa="فقط خروجی پردازش‌شده ذخیره می‌شود؛ فایل اصلی اکسل نگهداری نخواهد شد." data-en="Only the processed dashboard is saved; the original Excel workbook is not retained.">فقط خروجی پردازش‌شده ذخیره می‌شود؛ فایل اصلی اکسل نگهداری نخواهد شد.</p></div></div>
+<label for="savedDashboardTitle" style="display:block;color:var(--gold2);font-size:12px;margin-bottom:5px" data-fa="عنوان داشبورد" data-en="Dashboard title">عنوان داشبورد</label>
+<input id="savedDashboardTitle" maxlength="120" style="width:100%;padding:11px;border:1px solid #e4b64f88;border-radius:8px;background:#071a33;color:white;font:inherit;margin-bottom:12px">
+<button type="button" class="primary-btn" id="saveDashboardButton" data-fa="ذخیره در داشبوردهای من" data-en="Save to My Dashboards">ذخیره در داشبوردهای من</button>
+<span id="saveDashboardStatus" style="display:block;color:#c5d0dc;font-size:12px;margin-top:8px" aria-live="polite"></span>
 </div>
 <div class="file-result" id="fileResult" aria-live="polite">
 <div class="file-meta"><div class="file-badge">XLSX</div><div><div class="file-name" id="fileName"></div><div class="file-size" id="fileSize"></div></div></div>
@@ -236,6 +244,56 @@ fileInput.addEventListener('change',()=>showFile(fileInput.files&&fileInput.file
 ['dragenter','dragover'].forEach(name=>uploadZone.addEventListener(name,e=>{e.preventDefault();uploadZone.classList.add('dragover')}));
 ['dragleave','drop'].forEach(name=>uploadZone.addEventListener(name,e=>{e.preventDefault();uploadZone.classList.remove('dragover')}));
 uploadZone.addEventListener('drop',e=>{const file=e.dataTransfer.files&&e.dataTransfer.files[0];if(file){showFile(file);try{fileInput.files=e.dataTransfer.files}catch(_){}}});
+let pendingDashboardResult = null;
+const savePanel = document.getElementById('dashboardSavePanel');
+const saveButton = document.getElementById('saveDashboardButton');
+const saveStatus = document.getElementById('saveDashboardStatus');
+window.RamonDashboardVault = {
+  async save(dashboard, metadata = {}) {
+    if (!dashboard || typeof dashboard !== 'object') throw new Error('ساختار داشبورد معتبر نیست.');
+    const response = await fetch(API + '/api/project-dashboards', {
+      method:'POST', mode:'cors', credentials:'include', cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        title:metadata.title || document.getElementById('savedDashboardTitle').value || 'داشبورد پروژه',
+        project_name:metadata.project_name || '',
+        dashboard
+      })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || 'ذخیره داشبورد ناموفق بود.');
+    return data.dashboard;
+  }
+};
+window.addEventListener('ramon-dashboard-ready', event => {
+  const detail = event.detail || {};
+  if (!detail.dashboard || typeof detail.dashboard !== 'object') return;
+  pendingDashboardResult = detail.dashboard;
+  document.getElementById('savedDashboardTitle').value = detail.title || detail.project_name || 'داشبورد پروژه';
+  savePanel.hidden = false;
+});
+saveButton.addEventListener('click', async () => {
+  if (!pendingDashboardResult) return;
+  saveButton.disabled = true;
+  saveStatus.textContent = document.documentElement.lang === 'en' ? 'Saving dashboard…' : 'در حال ذخیره داشبورد…';
+  try {
+    const saved = await window.RamonDashboardVault.save(pendingDashboardResult, {
+      title:document.getElementById('savedDashboardTitle').value,
+      project_name:pendingDashboardResult.project_name || ''
+    });
+    saveStatus.textContent = document.documentElement.lang === 'en' ? 'Dashboard saved successfully.' : 'داشبورد با موفقیت ذخیره شد.';
+    const link = document.createElement('a');
+    link.href = 'project-dashboard-view.html?id=' + encodeURIComponent(saved.id);
+    link.textContent = document.documentElement.lang === 'en' ? 'Open saved dashboard' : 'نمایش داشبورد ذخیره‌شده';
+    link.style.cssText = 'display:inline-block;margin-top:8px;color:#f2cf79;font-weight:800';
+    saveStatus.appendChild(document.createTextNode(' '));
+    saveStatus.appendChild(link);
+  } catch (error) {
+    saveStatus.textContent = error.message;
+  } finally {
+    saveButton.disabled = false;
+  }
+});
 protectPage();
 </script>
 </body></html>
