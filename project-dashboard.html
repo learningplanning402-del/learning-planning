@@ -7,36 +7,96 @@
 <title>ساخت داشبورد پروژه | گروه رامون</title>
 <link rel="icon" href="ramon-profile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#071a33;--navy2:#0b2442;--gold:#e4b64f;--gold2:#f2cf79;--muted:#c5d0dc}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#071a33,#0a203b);color:#fff;font-family:Vazirmatn,Inter,sans-serif;line-height:1.9;min-height:100vh}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1160px,92%);margin:auto}
-header{background:#06172d;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:10;box-shadow:0 8px 26px #0004}
+:root{--navy:#071a33;--navy-deep:#061426;--navy2:#0b2442;--navy3:#102e50;--gold:#e4b64f;--gold2:#f2cf79;--white:#fff;--muted:#c5d0dc;--line:#e4b64f55;--green:#73c7a0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#153453 0%,transparent 34%),linear-gradient(180deg,#071a33 0%,#081d35 100%);color:var(--white);font-family:Vazirmatn,Inter,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
+header{background:rgba(6,23,45,.96);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:20;box-shadow:0 8px 26px #0004;backdrop-filter:blur(12px)}
 .header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:8px 0}
-.brand img{width:62px;height:62px;object-fit:cover;border-radius:50%}
-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-nav a,.profile-link,.logout{padding:9px 13px;border:1px solid #e4b64f88;border-radius:9px;font-size:13px;font-weight:700}
-nav a:hover,.profile-link:hover{background:#e4b64f;color:#071a33}
+.brand img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:1px solid #e4b64f88}
+nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav a,.profile-link,.logout{padding:9px 13px;border:1px solid #e4b64f66;border-radius:9px;font-size:13px;font-weight:700;transition:.2s}
+nav a:hover,nav a.active,.profile-link:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 .user-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.user-name{color:var(--gold2);font-weight:800;font-size:13px}.profile-mini{display:flex;align-items:center;gap:8px}.avatar-mini,.avatar-fallback{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.user-name{color:var(--gold2);font-weight:800;font-size:13px}
+.avatar-mini{width:39px;height:39px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
 .logout{background:transparent;color:#fff;border-color:#ffffff55}
-main{padding:55px 0 75px}.hero{padding:38px 0 32px;border-bottom:1px solid #e4b64f55}
-.eyebrow{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1px}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.5;color:var(--gold2);margin:8px 0}
-.lead{max-width:850px;color:#d9e2ec;margin:0}
-.panel{margin-top:30px;background:#0b2442;border:1px solid #e4b64f88;border-radius:16px;padding:clamp(22px,4vw,38px);box-shadow:0 14px 36px #0003}
-.panel h2,.tile h2{color:var(--gold2);margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
-.tile{display:block;background:#0b2442;border:1px solid #e4b64f88;border-radius:14px;padding:25px;transition:.2s}
-.tile:hover{transform:translateY(-3px);border-color:var(--gold2);background:#102e50}
-.tile p{color:#d9e2ec;font-size:14px}
-.tile .arrow{color:var(--gold2);font-weight:800}
-.info-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.info-chip{padding:9px 14px;border:1px solid #e4b64f66;border-radius:9px;color:#e7edf4}
+.logout:hover{border-color:var(--gold);color:var(--gold2)}
+.hero{padding:54px 0 42px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #e4b64f18;border-radius:50%;left:-140px;top:-210px;box-shadow:0 0 0 35px #e4b64f08,0 0 0 70px #e4b64f05;pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.4px}
+.eyebrow:before{content:"";width:25px;height:2px;background:var(--gold)}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.5;color:var(--gold2);margin:10px 0 9px;font-weight:800}
+.lead{max-width:820px;color:#d9e2ec;margin:0;font-size:15px}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-tag{border:1px solid #e4b64f55;background:#0b244280;color:#e8edf4;border-radius:8px;padding:7px 12px;font-size:12px}
+main{padding:34px 0 76px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 17px}
+.section-head h2{color:var(--gold2);font-size:21px;margin:0;font-weight:800}
+.section-head p{margin:4px 0 0;color:#bdcbd9;font-size:13px}
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:20px;align-items:start}
+.panel{background:linear-gradient(145deg,#0b2442 0%,#0a203b 100%);border:1px solid #e4b64f88;border-radius:17px;padding:clamp(20px,3vw,30px);box-shadow:0 14px 36px #0003}
+.panel-title{display:flex;align-items:center;gap:12px;margin-bottom:19px}
+.panel-icon{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:12px;background:#e4b64f18;border:1px solid #e4b64f88;color:var(--gold2);font-size:21px}
+.panel-title h3{margin:0;color:var(--gold2);font-size:17px}
+.panel-title p{margin:2px 0 0;color:#c5d0dc;font-size:12px}
+.upload-zone{border:1.5px dashed #e4b64f99;border-radius:15px;background:linear-gradient(135deg,#102d4c88,#071a3388);padding:30px 18px;text-align:center;transition:.2s;outline:none}
+.upload-zone.dragover{background:#173a5d;border-color:var(--gold2);transform:scale(1.005)}
+.upload-symbol{width:62px;height:62px;border-radius:17px;margin:0 auto 13px;display:grid;place-items:center;background:#e4b64f18;border:1px solid #e4b64f88;color:var(--gold2);font-size:29px}
+.upload-zone h4{font-size:16px;color:#fff;margin:0 0 4px}
+.upload-zone p{color:#c5d0dc;font-size:12px;margin:0 0 17px}
+.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:9px;background:linear-gradient(135deg,#f2cf79,#e4b64f);color:#071a33;font-weight:900;padding:11px 20px;min-height:44px;box-shadow:0 7px 18px #e4b64f20;transition:.2s}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #e4b64f30}
+.secondary-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #e4b64f88;border-radius:9px;background:transparent;color:var(--gold2);font-weight:800;padding:9px 15px}
+#templateFile{display:none}
+.file-result{display:none;margin-top:15px;padding:13px 15px;border:1px solid #73c7a077;background:#123d3a66;border-radius:10px;text-align:right}
+.file-result.show{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.file-meta{display:flex;align-items:center;gap:10px;min-width:0}
+.file-badge{width:38px;height:42px;border-radius:7px;background:#1b684e;color:#d7ffec;display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 auto}
+.file-name{font-size:13px;font-weight:800;color:#fff;overflow-wrap:anywhere}
+.file-size{font-size:11px;color:#b9d8cd}
+.file-state{font-size:11px;color:#a6e3c4;font-weight:800}
+.notice{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;margin-top:16px;border:1px solid #e4b64f55;border-radius:10px;background:#e4b64f0d;color:#d9e2ec;font-size:12px;line-height:1.9}
+.notice strong{color:var(--gold2)}
+.notice-icon{color:var(--gold2);font-size:17px;line-height:1.4}
+.side-panel{display:flex;flex-direction:column;gap:15px}
+.side-card{background:linear-gradient(145deg,#0b2442,#091d35);border:1px solid #e4b64f66;border-radius:15px;padding:20px}
+.side-card h3{margin:0 0 12px;color:var(--gold2);font-size:15px}
+.template-row{display:flex;align-items:center;gap:12px}
+.xlsx-icon{width:43px;height:48px;display:grid;place-items:center;background:#174b3a;border:1px solid #4f9d79;border-radius:8px;color:#d8ffeb;font-size:12px;font-weight:900}
+.template-name{font-weight:800;color:#fff;font-size:13px}
+.template-desc{font-size:11px;color:#c5d0dc;margin-top:2px}
+.template-foot{border-top:1px solid #ffffff19;margin-top:15px;padding-top:12px;color:#bdcbd9;font-size:11px}
+.steps{display:grid;gap:13px}
+.step{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.step-no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid #e4b64f99;color:var(--gold2);font-size:12px;font-weight:900}
+.step strong{display:block;color:#f1f4f8;font-size:12px}
+.step span{display:block;color:#bdcbd9;font-size:11px;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:24px}
+.feature-card{background:linear-gradient(145deg,#0b2442,#0a203b);border:1px solid #e4b64f66;border-radius:13px;padding:19px;min-height:138px}
+.feature-card .feature-icon{color:var(--gold2);font-size:22px;margin-bottom:7px}
+.feature-card h3{font-size:14px;color:var(--gold2);margin:0 0 4px}
+.feature-card p{font-size:11px;color:#c5d0dc;margin:0;line-height:1.9}
+.feature-card.soon{opacity:.78;position:relative}
+.soon-label{display:inline-block;margin-top:9px;color:var(--gold2);border:1px solid #e4b64f55;border-radius:20px;padding:2px 9px;font-size:10px}
+.workflow-note{margin-top:24px;padding:18px 20px;border-right:3px solid var(--gold);background:#0b244280;border-radius:9px;color:#dce5ee;font-size:12px}
+.workflow-note strong{color:var(--gold2)}
 footer{border-top:1px solid #e4b64f55;background:#06172d;color:#c5d0dc;text-align:center;padding:20px;font-size:12px}
 #authError{display:none;margin:30px auto;padding:18px;border:1px solid #d97777;background:#421d2a;border-radius:12px;color:#fff}
-@media(max-width:850px){.header-inner{justify-content:center}.grid{grid-template-columns:1fr}nav{justify-content:center}.user-tools{justify-content:center}}
+@media(max-width:900px){.header-inner{justify-content:center}.workspace-grid{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{justify-content:center}.user-tools{justify-content:center}}
+@media(max-width:600px){.hero{padding:38px 0 30px}.hero-tags{gap:7px}.hero-tag{font-size:10px}.section-head{display:block}.section-head h2{font-size:19px}.side-panel,.feature-grid{grid-template-columns:1fr}.upload-zone{padding:25px 13px}.panel{padding:19px}.header-inner{gap:12px}nav a{font-size:11px;padding:8px 9px}}
+body.en{font-family:Inter,Vazirmatn,sans-serif}
+body.en .notice{border-right:0;border-left:3px solid var(--gold)}
+body.en .workflow-note{border-right:0;border-left:3px solid var(--gold)}
+body.en .file-result{text-align:left}
+body.en .section-head{text-align:left}
 </style>
 </head>
 <body>
@@ -44,31 +104,90 @@ footer{border-top:1px solid #e4b64f55;background:#06172d;color:#c5d0dc;text-alig
 <a class="brand" href="user-dashboard.html" aria-label="RAMON GROUP"><img src="ramon-profile.png" alt="RAMON GROUP"></a>
 <nav>
 <a href="user-dashboard.html" data-fa="صفحه اصلی پنل" data-en="Dashboard">صفحه اصلی پنل</a>
-<a href="project-dashboard.html" data-fa="ساخت داشبورد پروژه" data-en="Build Project Dashboard">ساخت داشبورد پروژه</a>
-<a href="periodic-report-builder.html" data-fa="تهیه و تدوین گزارشات دوره‌ای پروژه" data-en="Periodic Reports">تهیه و تدوین گزارشات دوره‌ای پروژه</a>
+<a class="active" href="project-dashboard.html" data-fa="ساخت داشبورد پروژه" data-en="Build Project Dashboard">ساخت داشبورد پروژه</a>
+<a href="periodic-report-builder.html" data-fa="گزارشات دوره‌ای پروژه" data-en="Periodic Reports">گزارشات دوره‌ای پروژه</a>
 </nav>
-<div class="user-tools"><div class="profile-mini"><img id="headerAvatar" class="avatar-mini" alt="عکس پروفایل" hidden></div><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div>
+<div class="user-tools"><img id="headerAvatar" class="avatar-mini" alt="عکس پروفایل" hidden><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div>
 </div></header>
-<section class="hero"><div class="container"><span class="eyebrow" data-fa="درگاه اختصاصی کاربران رامون" data-en="RAMON GROUP USER PORTAL">درگاه اختصاصی کاربران رامون</span><h1 data-fa="ساخت داشبورد پروژه" data-en="Build Project Dashboard">ساخت داشبورد پروژه</h1><p class="lead" data-fa="در این بخش، محیط اختصاصی طراحی و تهیه داشبوردهای مدیریتی و کنترلی پروژه در گروه رامون قرار می‌گیرد." data-en="This workspace is intended for designing and preparing project management and control dashboards.">در این بخش، محیط اختصاصی طراحی و تهیه داشبوردهای مدیریتی و کنترلی پروژه در گروه رامون قرار می‌گیرد.</p></div></section>
+
+<section class="hero"><div class="container hero-inner">
+<span class="eyebrow" data-fa="درگاه اختصاصی کاربران رامون" data-en="RAMON GROUP USER WORKSPACE">درگاه اختصاصی کاربران رامون</span>
+<h1 data-fa="ساخت داشبورد پروژه" data-en="Project Dashboard Generator">ساخت داشبورد پروژه</h1>
+<p class="lead" data-fa="اطلاعات پروژه را در قالب استاندارد گروه رامون آماده کنید و در این بخش برای تبدیل داده‌های پروژه به گزارش‌ها و نماهای مدیریتی اقدام کنید." data-en="Prepare your project information in RAMON GROUP’s standard template and use this workspace to turn project data into management reports and visual insights.">اطلاعات پروژه را در قالب استاندارد گروه رامون آماده کنید و در این بخش برای تبدیل داده‌های پروژه به گزارش‌ها و نماهای مدیریتی اقدام کنید.</p>
+<div class="hero-tags"><span class="hero-tag" data-fa="تحلیل داده‌های پروژه" data-en="Project Data Analysis">تحلیل داده‌های پروژه</span><span class="hero-tag" data-fa="شاخص‌های کلیدی عملکرد" data-en="Key Performance Indicators">شاخص‌های کلیدی عملکرد</span><span class="hero-tag" data-fa="گزارش‌دهی مدیریتی" data-en="Management Reporting">گزارش‌دهی مدیریتی</span></div>
+</div></section>
+
 <main class="container">
-<section class="panel"><h2 data-fa="فضای اختصاصی داشبورد پروژه" data-en="Project dashboard workspace">فضای اختصاصی داشبورد پروژه</h2><p data-fa="ساختار اولیه این صفحه ایجاد شده است. جزئیات ورودی‌ها، شاخص‌ها، نمودارها، اتصال فایل‌های پروژه و نحوه خروجی گرفتن را در مرحله بعد بر اساس نیازت طراحی می‌کنیم." data-en="The initial page structure is ready. Inputs, KPIs, charts, project file connections, and export workflows will be designed in the next stage based on your requirements.">ساختار اولیه این صفحه ایجاد شده است. جزئیات ورودی‌ها، شاخص‌ها، نمودارها، اتصال فایل‌های پروژه و نحوه خروجی گرفتن را در مرحله بعد بر اساس نیازت طراحی می‌کنیم.</p><div class="info-row"><span class="info-chip" data-fa="صفحه اختصاصی کاربر" data-en="Private user page">صفحه اختصاصی کاربر</span><span class="info-chip" data-fa="در انتظار تعریف امکانات" data-en="Features to be defined">در انتظار تعریف امکانات</span></div></section>
+<div class="section-head"><div><h2 data-fa="فضای کاری داشبورد پروژه" data-en="Project Dashboard Workspace">فضای کاری داشبورد پروژه</h2><p data-fa="فرآیند آماده‌سازی اطلاعات و ورود به مرحله تولید داشبورد" data-en="Prepare your project data and proceed to dashboard generation.">فرآیند آماده‌سازی اطلاعات و ورود به مرحله تولید داشبورد</p></div></div>
+
+<div class="workspace-grid">
+<section class="panel">
+<div class="panel-title"><div class="panel-icon">⇧</div><div><h3 data-fa="بارگذاری فایل اطلاعات پروژه" data-en="Upload Project Data File">بارگذاری فایل اطلاعات پروژه</h3><p data-fa="فایل تکمیل‌شده قالب استاندارد رامون را انتخاب کنید." data-en="Select your completed RAMON GROUP template workbook.">فایل تکمیل‌شده قالب استاندارد رامون را انتخاب کنید.</p></div></div>
+<div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="انتخاب فایل اکسل">
+<div class="upload-symbol">⇧</div>
+<h4 data-fa="فایل اکسل پروژه را اینجا انتخاب کنید" data-en="Select your project Excel workbook">فایل اکسل پروژه را اینجا انتخاب کنید</h4>
+<p data-fa="فرمت قابل انتخاب: Excel Workbook (.xlsx)" data-en="Accepted format: Excel Workbook (.xlsx)">فرمت قابل انتخاب: Excel Workbook (.xlsx)</p>
+<button type="button" class="primary-btn" id="chooseFile" data-fa="انتخاب فایل اکسل" data-en="Choose Excel File">انتخاب فایل اکسل</button>
+<input type="file" id="templateFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+</div>
+<div class="file-result" id="fileResult" aria-live="polite">
+<div class="file-meta"><div class="file-badge">XLSX</div><div><div class="file-name" id="fileName"></div><div class="file-size" id="fileSize"></div></div></div>
+<span class="file-state" id="fileState" data-fa="فایل انتخاب شد" data-en="File selected">فایل انتخاب شد</span>
+</div>
+<div class="notice"><span class="notice-icon">ⓘ</span><div><strong data-fa="توجه:" data-en="Note:">توجه:</strong> <span data-fa="در این نسخه، انتخاب فایل در مرورگر و نمایش مشخصات آن فعال است. اتصال امن فایل به سامانه، اعتبارسنجی محتوای شیت‌ها و تولید خودکار داشبورد در مرحله بعدی توسعه متصل خواهد شد." data-en="In this first interface version, local file selection and file details are enabled. Secure upload, workbook-sheet validation, and automated dashboard generation will be connected in the next development stage.">در این نسخه، انتخاب فایل در مرورگر و نمایش مشخصات آن فعال است. اتصال امن فایل به سامانه، اعتبارسنجی محتوای شیت‌ها و تولید خودکار داشبورد در مرحله بعدی توسعه متصل خواهد شد.</span></div></div>
+</section>
+
+<aside class="side-panel">
+<section class="side-card">
+<h3 data-fa="قالب ورودی استاندارد" data-en="Standard Input Template">قالب ورودی استاندارد</h3>
+<div class="template-row"><div class="xlsx-icon">XLSX</div><div><div class="template-name">RAMON_TEMPLATES.xlsx</div><div class="template-desc" data-fa="قالب اصلی اطلاعات پروژه" data-en="Main project data workbook">قالب اصلی اطلاعات پروژه</div></div></div>
+<div class="template-foot" data-fa="تمام خروجی‌های داشبورد بر اساس اطلاعات همین فایل تهیه خواهند شد." data-en="All dashboard outputs will be generated from the information in this workbook.">تمام خروجی‌های داشبورد بر اساس اطلاعات همین فایل تهیه خواهند شد.</div>
+</section>
+<section class="side-card">
+<h3 data-fa="مراحل کار" data-en="How It Works">مراحل کار</h3>
+<div class="steps">
+<div class="step"><div class="step-no">۱</div><div><strong data-fa="تکمیل قالب اکسل" data-en="Complete the Excel Template">تکمیل قالب اکسل</strong><span data-fa="اطلاعات پروژه را در شیت‌های مربوط وارد کنید." data-en="Enter project information in the relevant worksheets.">اطلاعات پروژه را در شیت‌های مربوط وارد کنید.</span></div></div>
+<div class="step"><div class="step-no">۲</div><div><strong data-fa="بارگذاری فایل" data-en="Upload the Workbook">بارگذاری فایل</strong><span data-fa="فایل تکمیل‌شده را در فضای اختصاصی بارگذاری کنید." data-en="Upload the completed workbook to your workspace.">فایل تکمیل‌شده را در فضای اختصاصی بارگذاری کنید.</span></div></div>
+<div class="step"><div class="step-no">۳</div><div><strong data-fa="بررسی و پردازش" data-en="Validation & Processing">بررسی و پردازش</strong><span data-fa="ساختار و داده‌های فایل بررسی و تحلیل می‌شوند." data-en="The workbook structure and project data are validated and processed.">ساختار و داده‌های فایل بررسی و تحلیل می‌شوند.</span></div></div>
+<div class="step"><div class="step-no">۴</div><div><strong data-fa="مشاهده داشبورد" data-en="View Your Dashboard">مشاهده داشبورد</strong><span data-fa="خروجی مدیریتی پروژه در محیط آنلاین نمایش داده می‌شود." data-en="Your project management dashboard is displayed online.">خروجی مدیریتی پروژه در محیط آنلاین نمایش داده می‌شود.</span></div></div>
+</div>
+</section>
+</aside>
+</div>
+
+<section class="feature-grid">
+<article class="feature-card"><div class="feature-icon">◫</div><h3 data-fa="نمای مدیریتی پروژه" data-en="Project Management View">نمای مدیریتی پروژه</h3><p data-fa="نمایش ساختاریافته وضعیت کلی پروژه و اطلاعات کلیدی برای تصمیم‌گیری." data-en="A structured overview of project status and key information for decision-making.">نمایش ساختاریافته وضعیت کلی پروژه و اطلاعات کلیدی برای تصمیم‌گیری.</p></article>
+<article class="feature-card"><div class="feature-icon">⌁</div><h3 data-fa="تحلیل پیشرفت و عملکرد" data-en="Progress & Performance Analysis">تحلیل پیشرفت و عملکرد</h3><p data-fa="پایش برنامه‌ای و واقعی، روند پیشرفت و انحرافات پروژه." data-en="Monitor planned and actual progress, trends, and project variances.">پایش برنامه‌ای و واقعی، روند پیشرفت و انحرافات پروژه.</p></article>
+<article class="feature-card"><div class="feature-icon">▥</div><h3 data-fa="شاخص‌های ارزش کسب‌شده" data-en="Earned Value Indicators">شاخص‌های ارزش کسب‌شده</h3><p data-fa="نمایش شاخص‌های منتخب EVM بر اساس داده‌های معتبر و قابل محاسبه فایل." data-en="Present applicable EVM indicators based on valid and available workbook data.">نمایش شاخص‌های منتخب EVM بر اساس داده‌های معتبر و قابل محاسبه فایل.</p></article>
+<article class="feature-card"><div class="feature-icon">▤</div><h3 data-fa="خروجی PDF و تصویر" data-en="PDF & Image Export">خروجی PDF و تصویر</h3><p data-fa="آماده‌سازی خروجی‌های قابل ارائه و اشتراک‌گذاری از داشبورد." data-en="Prepare presentation-ready dashboard exports for sharing.">آماده‌سازی خروجی‌های قابل ارائه و اشتراک‌گذاری از داشبورد.</p></article>
+<article class="feature-card soon"><div class="feature-icon">▣</div><h3 data-fa="صندوق داشبوردهای من" data-en="My Dashboard Vault">صندوق داشبوردهای من</h3><p data-fa="ذخیره داشبوردها و دسترسی مجدد به نسخه‌های قبلی پروژه." data-en="Save dashboards and revisit previous project versions.">ذخیره داشبوردها و دسترسی مجدد به نسخه‌های قبلی پروژه.</p><span class="soon-label" data-fa="در حال توسعه" data-en="In Development">در حال توسعه</span></article>
+<article class="feature-card soon"><div class="feature-icon">▧</div><h3 data-fa="مدیریت نسخه‌های پروژه" data-en="Project Version Management">مدیریت نسخه‌های پروژه</h3><p data-fa="نگهداری سوابق بارگذاری و مقایسه تغییرات دوره‌ای اطلاعات." data-en="Maintain upload history and compare periodic project data changes.">نگهداری سوابق بارگذاری و مقایسه تغییرات دوره‌ای اطلاعات.</p><span class="soon-label" data-fa="در حال توسعه" data-en="In Development">در حال توسعه</span></article>
+</section>
+
+<div class="workflow-note"><strong data-fa="مبنای تولید داشبورد:" data-en="Dashboard data source:">مبنای تولید داشبورد:</strong> <span data-fa="فقط فایل RAMON_TEMPLATES.xlsx که توسط کاربر تکمیل و بارگذاری می‌شود. فایل‌های نمونه دیگر مبنای پردازش این سرویس نیستند." data-en="Only the completed RAMON_TEMPLATES.xlsx workbook uploaded by the user. Other sample files are not used as the data source for this service.">فقط فایل RAMON_TEMPLATES.xlsx که توسط کاربر تکمیل و بارگذاری می‌شود. فایل‌های نمونه دیگر مبنای پردازش این سرویس نیستند.</span></div>
 </main>
+
 <footer>RAMON GROUP | International Project Services</footer>
 <div id="authError" class="container">برای مشاهده این صفحه ابتدا وارد حساب کاربری خود شوید. در حال انتقال به صفحه ورود...</div>
+
 <script>
 const API='https://api.ramongroup.ir';
 let activeUser=null;
-function setHeaderUser(user){document.getElementById('userName').textContent=user.full_name||'کاربر';const img=document.getElementById('headerAvatar');if(user.avatar_data_url){img.src=user.avatar_data_url;img.hidden=false;img.onerror=()=>{img.hidden=true}}else{img.removeAttribute('src');img.hidden=true}}
+function setHeaderUser(user){
+ document.getElementById('userName').textContent=user.full_name||'کاربر';
+ const img=document.getElementById('headerAvatar');
+ if(user.avatar_data_url){img.src=user.avatar_data_url;img.hidden=false;img.onerror=()=>{img.hidden=true}}
+ else{img.removeAttribute('src');img.hidden=true}
+}
 async function protectPage(){
  try{
   const response=await fetch(API+'/api/me',{method:'GET',mode:'cors',credentials:'include',cache:'no-store'});
   const data=await response.json();
-  if(!response.ok||data.authenticated!==true||!data.user){throw new Error('unauthorized')}
-  activeUser=data.user;
-  setHeaderUser(data.user);
-  document.body.dataset.userId=data.user.id||'';
+  if(!response.ok||data.authenticated!==true||!data.user)throw new Error('unauthorized');
+  activeUser=data.user;setHeaderUser(data.user);document.body.dataset.userId=data.user.id||'';
  }catch(error){
   document.querySelector('main').hidden=true;
+  document.querySelector('.hero').hidden=true;
   document.getElementById('authError').style.display='block';
   setTimeout(()=>location.replace('login.html'),900);
  }
@@ -78,13 +197,45 @@ document.getElementById('logoutButton').addEventListener('click',async()=>{
  try{await fetch(API+'/api/logout',{method:'POST',mode:'cors',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{}'});}catch(e){}
  location.replace('login.html');
 });
-const langButton=null;
 const savedLang=localStorage.getItem('ramonLanguageChoice')||'fa';
 if(savedLang==='en'){
- document.documentElement.lang='en';document.documentElement.dir='ltr';document.body.style.fontFamily='Inter,Vazirmatn,sans-serif';
+ document.documentElement.lang='en';document.documentElement.dir='ltr';document.body.classList.add('en');
  document.querySelectorAll('[data-fa][data-en]').forEach(el=>el.textContent=el.dataset.en);
- document.title='Build Project Dashboard | RAMON GROUP';
+ document.title='Project Dashboard Generator | RAMON GROUP';
 }
+const fileInput=document.getElementById('templateFile');
+const uploadZone=document.getElementById('uploadZone');
+const fileResult=document.getElementById('fileResult');
+function formatSize(bytes){
+ if(bytes<1024)return bytes+' B';
+ if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' KB';
+ return (bytes/(1024*1024)).toFixed(2)+' MB';
+}
+function showFile(file){
+ if(!file)return;
+ const isXlsx=file.name.toLowerCase().endsWith('.xlsx');
+ const lang=document.documentElement.lang;
+ if(!isXlsx){
+  fileResult.classList.add('show');
+  document.getElementById('fileName').textContent=file.name;
+  document.getElementById('fileSize').textContent=lang==='en'?'Unsupported file format':'فرمت فایل پشتیبانی نمی‌شود';
+  document.getElementById('fileState').textContent=lang==='en'?'Choose an .xlsx file':'لطفاً فایل XLSX انتخاب کنید';
+  document.getElementById('fileState').style.color='#ffb1b1';
+  return;
+ }
+ document.getElementById('fileName').textContent=file.name;
+ document.getElementById('fileSize').textContent=formatSize(file.size);
+ document.getElementById('fileState').textContent=lang==='en'?'Selected — ready for the next step':'انتخاب شد — آماده مرحله بعد';
+ document.getElementById('fileState').style.color='#a6e3c4';
+ fileResult.classList.add('show');
+}
+document.getElementById('chooseFile').addEventListener('click',e=>{e.stopPropagation();fileInput.click()});
+uploadZone.addEventListener('click',e=>{if(e.target.id!=='chooseFile')fileInput.click()});
+uploadZone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click()}});
+fileInput.addEventListener('change',()=>showFile(fileInput.files&&fileInput.files[0]));
+['dragenter','dragover'].forEach(name=>uploadZone.addEventListener(name,e=>{e.preventDefault();uploadZone.classList.add('dragover')}));
+['dragleave','drop'].forEach(name=>uploadZone.addEventListener(name,e=>{e.preventDefault();uploadZone.classList.remove('dragover')}));
+uploadZone.addEventListener('drop',e=>{const file=e.dataTransfer.files&&e.dataTransfer.files[0];if(file){showFile(file);try{fileInput.files=e.dataTransfer.files}catch(_){}}});
 protectPage();
 </script>
 </body></html>
