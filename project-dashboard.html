@@ -120,6 +120,7 @@ body.en .section-head{text-align:left}
 <div class="hero-tags"><span class="hero-tag" data-fa="تحلیل داده‌های پروژه" data-en="Project Data Analysis">تحلیل داده‌های پروژه</span><span class="hero-tag" data-fa="شاخص‌های کلیدی عملکرد" data-en="Key Performance Indicators">شاخص‌های کلیدی عملکرد</span><span class="hero-tag" data-fa="گزارش‌دهی مدیریتی" data-en="Management Reporting">گزارش‌دهی مدیریتی</span></div>
 </div></section>
 
+<div id="featureLock" hidden style="width:min(900px,92%);margin:55px auto;padding:30px;border:1px solid #e4b64f88;border-radius:16px;background:#0b2442;color:#fff;text-align:center;box-shadow:0 14px 36px #0003"><h2 style="color:#f2cf79;margin:0 0 10px">این بخش در حال توسعه است</h2><p style="margin:0;color:#d9e2ec">امکانات دریافت فایل، بارگذاری فایل و ساخت داشبورد پس از تکمیل و آماده‌سازی نهایی، در دسترس کاربران قرار خواهد گرفت.</p></div>
 <main class="container">
 <div class="section-head"><div><h2 data-fa="فضای کاری داشبورد پروژه" data-en="Project Dashboard Workspace">فضای کاری داشبورد پروژه</h2><p data-fa="فرآیند آماده‌سازی اطلاعات و ورود به مرحله تولید داشبورد" data-en="Prepare your project data and proceed to dashboard generation.">فرآیند آماده‌سازی اطلاعات و ورود به مرحله تولید داشبورد</p></div></div>
 
@@ -198,6 +199,13 @@ async function protectPage(){
   const data=await response.json();
   if(!response.ok||data.authenticated!==true||!data.user)throw new Error('unauthorized');
   activeUser=data.user;setHeaderUser(data.user);document.body.dataset.userId=data.user.id||'';
+  if(data.user.is_project_tools_admin!==true){
+   document.querySelector('main').hidden=true;
+   document.querySelector('.hero').hidden=true;
+   document.getElementById('featureLock').hidden=false;
+   document.querySelectorAll('nav a[href="project-dashboard.html"],nav a[href="my-project-dashboards.html"],nav a[href="periodic-report-builder.html"]').forEach(a=>a.hidden=true);
+   return;
+  }
  }catch(error){
   document.querySelector('main').hidden=true;
   document.querySelector('.hero').hidden=true;
