@@ -50,6 +50,7 @@ footer{border-top:1px solid #e4b64f55;background:#06172d;color:#c5d0dc;text-alig
 <div class="user-tools"><div class="profile-mini"><img id="headerAvatar" class="avatar-mini" alt="عکس پروفایل" hidden></div><span class="user-name" id="userName">کاربر</span><a class="profile-link" href="profile.html" data-fa="پروفایل" data-en="Profile">پروفایل</a><button class="logout" id="logoutButton" data-fa="خروج" data-en="Log out">خروج</button></div>
 </div></header>
 <section class="hero"><div class="container"><span class="eyebrow" data-fa="درگاه اختصاصی کاربران رامون" data-en="RAMON GROUP USER PORTAL">درگاه اختصاصی کاربران رامون</span><h1 data-fa="تهیه و تدوین گزارشات دوره‌ای پروژه" data-en="Periodic Report Builder">تهیه و تدوین گزارشات دوره‌ای پروژه</h1><p class="lead" data-fa="در این بخش، محیط اختصاصی تهیه، تنظیم و مدیریت گزارش‌های دوره‌ای پروژه قرار می‌گیرد." data-en="This workspace is intended for preparing, formatting, and managing periodic project reports.">در این بخش، محیط اختصاصی تهیه، تنظیم و مدیریت گزارش‌های دوره‌ای پروژه قرار می‌گیرد.</p></div></section>
+<div id="featureLock" hidden style="width:min(900px,92%);margin:55px auto;padding:30px;border:1px solid #e4b64f88;border-radius:16px;background:#0b2442;color:#fff;text-align:center"><h2 style="color:#f2cf79;margin:0 0 10px">این بخش در حال توسعه است</h2><p style="margin:0;color:#d9e2ec">امکانات دریافت و بارگذاری فایل و تهیه گزارشات پس از تکمیل و آماده‌سازی نهایی، در دسترس کاربران قرار خواهد گرفت.</p></div>
 <main class="container">
 <section class="panel"><h2 data-fa="فضای اختصاصی گزارشات دوره‌ای" data-en="Periodic reporting workspace">فضای اختصاصی گزارشات دوره‌ای</h2><p data-fa="ساختار اولیه این صفحه ایجاد شده است. نوع گزارش‌ها، دوره‌های زمانی، قالب‌ها، اطلاعات پیشرفت و هزینه، نمودارها و خروجی‌های موردنیاز را در مرحله بعد با جزئیات مشخص می‌کنیم." data-en="The initial page structure is ready. Report types, reporting periods, templates, progress and cost data, charts, and required exports will be specified in the next stage.">ساختار اولیه این صفحه ایجاد شده است. نوع گزارش‌ها، دوره‌های زمانی، قالب‌ها، اطلاعات پیشرفت و هزینه، نمودارها و خروجی‌های موردنیاز را در مرحله بعد با جزئیات مشخص می‌کنیم.</p><div class="info-row"><span class="info-chip" data-fa="صفحه اختصاصی کاربر" data-en="Private user page">صفحه اختصاصی کاربر</span><span class="info-chip" data-fa="در انتظار تعریف امکانات" data-en="Features to be defined">در انتظار تعریف امکانات</span></div></section>
 </main>
@@ -67,6 +68,13 @@ async function protectPage(){
   activeUser=data.user;
   setHeaderUser(data.user);
   document.body.dataset.userId=data.user.id||'';
+  if(data.user.is_project_tools_admin!==true){
+   document.querySelector('main').hidden=true;
+   document.querySelector('.hero').hidden=true;
+   document.getElementById('featureLock').hidden=false;
+   document.querySelectorAll('nav a[href="project-dashboard.html"],nav a[href="my-project-dashboards.html"],nav a[href="periodic-report-builder.html"]').forEach(a=>a.hidden=true);
+   return;
+  }
  }catch(error){
   document.querySelector('main').hidden=true;
   document.getElementById('authError').style.display='block';
