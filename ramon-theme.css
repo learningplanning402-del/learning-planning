@@ -451,3 +451,26 @@ body.service-page .contact-link:hover{
   body.service-page .contact-links{flex-direction:column!important;align-items:center!important}
   body.service-page .contact-link{width:100%!important;max-width:340px!important}
 }
+
+/* Training dropdown: mark all currently announced second-season courses */
+.dropdown-menu a[href="msp-training.html"]:not(.course-new)::after,
+.dropdown-menu a[href="primavera-p6-training.html"]:not(.course-new)::after,
+.dropdown-menu a[href="claims-training.html"]:not(.course-new)::after{
+  content:"دوره جدید";
+  display:inline-block;
+  margin-inline-start:10px;
+  padding:2px 7px;
+  border-radius:20px;
+  background:#e4b64f;
+  color:#071a33!important;
+  font-family:Vazirmatn,Inter,sans-serif;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.7;
+  white-space:nowrap;
+}
+body.en .dropdown-menu a[href="msp-training.html"]:not(.course-new)::after,
+body.en .dropdown-menu a[href="primavera-p6-training.html"]:not(.course-new)::after,
+body.en .dropdown-menu a[href="claims-training.html"]:not(.course-new)::after{
+  content:"NEW COURSE";
+}
