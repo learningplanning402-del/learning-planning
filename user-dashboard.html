@@ -90,6 +90,9 @@ async function protectPage(){
   activeUser=data.user;
   setHeaderUser(data.user);
   document.body.dataset.userId=data.user.id||'';
+  if(data.user.is_project_tools_admin!==true){
+   document.querySelectorAll('nav a[href="project-dashboard.html"],nav a[href="my-project-dashboards.html"],nav a[href="periodic-report-builder.html"],.grid a[href="project-dashboard.html"],.grid a[href="periodic-report-builder.html"]').forEach(a=>a.hidden=true);
+  }
  }catch(error){
   document.querySelector('main').hidden=true;
   document.getElementById('authError').style.display='block';
