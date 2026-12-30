@@ -97,6 +97,8 @@ body.en .notice{border-right:0;border-left:3px solid var(--gold)}
 body.en .workflow-note{border-right:0;border-left:3px solid var(--gold)}
 body.en .file-result{text-align:left}
 body.en .section-head{text-align:left}
+
+.generate-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}.generate-row button:disabled{opacity:.45;cursor:not-allowed}#generationStatus{font-size:12px;color:#c5d0dc}.dashboard-preview{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#0b2442,#081b32);box-shadow:0 16px 38px #0003}.dashboard-preview .section-heading{margin:0;color:var(--gold2);font-size:23px}.preview-subtitle{color:var(--muted);font-size:13px;margin:3px 0 18px}.preview-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}.preview-kpi,.preview-panel{background:#071a33;border:1px solid #e4b64f66;border-radius:11px;padding:13px}.preview-kpi span,.preview-kpi small{display:block;color:var(--muted);font-size:11px}.preview-kpi strong{display:block;color:var(--gold2);font-size:23px;line-height:1.6;overflow-wrap:anywhere}.preview-kpi small{font-size:10px}.preview-section-title{color:var(--gold2);font-size:17px;margin:23px 0 10px}.preview-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.preview-panel h4{margin:0 0 12px;color:var(--gold2);font-size:14px}.preview-bar-row{display:grid;grid-template-columns:minmax(65px,1fr) 2fr auto;gap:8px;align-items:center;margin:9px 0;color:#e8edf4;font-size:11px}.preview-bar-track{height:9px;border-radius:20px;background:#ffffff18;overflow:hidden}.preview-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#b9892e,#f2cf79)}.preview-table-panel{margin-bottom:12px}.preview-table-wrap{overflow:auto}.preview-table-wrap table{border-collapse:collapse;width:100%;min-width:500px;font-size:11px}.preview-table-wrap th{color:var(--gold2);background:#e4b64f15}.preview-table-wrap th,.preview-table-wrap td{border-bottom:1px solid #ffffff20;padding:8px;text-align:right;max-width:220px;overflow-wrap:anywhere}.preview-note{margin-top:14px;color:var(--muted);font-size:11px;line-height:2}.save-panel[hidden],.dashboard-preview[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -142,7 +144,9 @@ body.en .section-head{text-align:left}
 <div class="file-meta"><div class="file-badge">XLSX</div><div><div class="file-name" id="fileName"></div><div class="file-size" id="fileSize"></div></div></div>
 <span class="file-state" id="fileState" data-fa="فایل انتخاب شد" data-en="File selected">فایل انتخاب شد</span>
 </div>
-<div class="notice"><span class="notice-icon">ⓘ</span><div><strong data-fa="توجه:" data-en="Note:">توجه:</strong> <span data-fa="در این نسخه، انتخاب فایل در مرورگر و نمایش مشخصات آن فعال است. اتصال امن فایل به سامانه، اعتبارسنجی محتوای شیت‌ها و تولید خودکار داشبورد در مرحله بعدی توسعه متصل خواهد شد." data-en="In this first interface version, local file selection and file details are enabled. Secure upload, workbook-sheet validation, and automated dashboard generation will be connected in the next development stage.">در این نسخه، انتخاب فایل در مرورگر و نمایش مشخصات آن فعال است. اتصال امن فایل به سامانه، اعتبارسنجی محتوای شیت‌ها و تولید خودکار داشبورد در مرحله بعدی توسعه متصل خواهد شد.</span></div></div>
+<div class="notice"><span class="notice-icon">ⓘ</span><div><strong>حریم خصوصی:</strong> فایل Excel فقط در مرورگر شما خوانده می‌شود و فایل خام به سرور ارسال نمی‌شود. برای ذخیره مجدد داشبورد، فقط خلاصه و داده‌های لازم برای نمایش در حساب کاربری شما ثبت خواهد شد.</div></div>
+<div class="generate-row"><button type="button" class="primary-btn" id="generateDashboardButton" disabled>ساخت داشبورد از فایل بارگذاری‌شده</button><span id="generationStatus" aria-live="polite">ابتدا فایل تکمیل‌شده RAMON_TEMPLATES.xlsx را انتخاب کنید.</span></div>
+<section id="dashboardPreview" class="dashboard-preview" hidden></section>
 </section>
 
 <aside class="side-panel">
@@ -178,6 +182,7 @@ body.en .section-head{text-align:left}
 <footer>RAMON GROUP | International Project Services</footer>
 <div id="authError" class="container">برای مشاهده این صفحه ابتدا وارد حساب کاربری خود شوید. در حال انتقال به صفحه ورود...</div>
 
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
 const API='https://api.ramongroup.ir';
 let activeUser=null;
@@ -214,28 +219,23 @@ if(savedLang==='en'){
 const fileInput=document.getElementById('templateFile');
 const uploadZone=document.getElementById('uploadZone');
 const fileResult=document.getElementById('fileResult');
-function formatSize(bytes){
- if(bytes<1024)return bytes+' B';
- if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' KB';
- return (bytes/(1024*1024)).toFixed(2)+' MB';
-}
+const generateButton=document.getElementById('generateDashboardButton');
+const generationStatus=document.getElementById('generationStatus');
+const preview=document.getElementById('dashboardPreview');
+let selectedWorkbookFile=null;
+let generatedDashboard=null;
+function formatSize(bytes){if(bytes<1024)return bytes+' B';if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' KB';return (bytes/(1024*1024)).toFixed(2)+' MB';}
+function statusMessage(message,isError=false){generationStatus.textContent=message;generationStatus.style.color=isError?'#ffb1b1':'#a6e3c4';}
 function showFile(file){
  if(!file)return;
- const isXlsx=file.name.toLowerCase().endsWith('.xlsx');
- const lang=document.documentElement.lang;
- if(!isXlsx){
-  fileResult.classList.add('show');
-  document.getElementById('fileName').textContent=file.name;
-  document.getElementById('fileSize').textContent=lang==='en'?'Unsupported file format':'فرمت فایل پشتیبانی نمی‌شود';
-  document.getElementById('fileState').textContent=lang==='en'?'Choose an .xlsx file':'لطفاً فایل XLSX انتخاب کنید';
-  document.getElementById('fileState').style.color='#ffb1b1';
-  return;
- }
+ selectedWorkbookFile=file;generatedDashboard=null;savePanel.hidden=true;preview.hidden=true;
+ const ok=/\.xlsx$/i.test(file.name)&&file.size<=25*1024*1024;
  document.getElementById('fileName').textContent=file.name;
  document.getElementById('fileSize').textContent=formatSize(file.size);
- document.getElementById('fileState').textContent=lang==='en'?'Selected — ready for the next step':'انتخاب شد — آماده مرحله بعد';
- document.getElementById('fileState').style.color='#a6e3c4';
- fileResult.classList.add('show');
+ document.getElementById('fileState').textContent=ok?'فایل انتخاب شد؛ آماده پردازش':'فرمت یا حجم فایل قابل قبول نیست (حداکثر ۲۵ مگابایت)';
+ document.getElementById('fileState').style.color=ok?'#a6e3c4':'#ffb1b1';
+ fileResult.classList.add('show');generateButton.disabled=!ok;
+ statusMessage(ok?'فایل فقط در مرورگر شما پردازش می‌شود و به سرور ارسال نخواهد شد.':'لطفاً یک فایل XLSX حداکثر ۲۵ مگابایتی انتخاب کنید.',!ok);
 }
 document.getElementById('chooseFile').addEventListener('click',e=>{e.stopPropagation();fileInput.click()});
 uploadZone.addEventListener('click',e=>{if(e.target.id!=='chooseFile')fileInput.click()});
@@ -244,6 +244,102 @@ fileInput.addEventListener('change',()=>showFile(fileInput.files&&fileInput.file
 ['dragenter','dragover'].forEach(name=>uploadZone.addEventListener(name,e=>{e.preventDefault();uploadZone.classList.add('dragover')}));
 ['dragleave','drop'].forEach(name=>uploadZone.addEventListener(name,e=>{e.preventDefault();uploadZone.classList.remove('dragover')}));
 uploadZone.addEventListener('drop',e=>{const file=e.dataTransfer.files&&e.dataTransfer.files[0];if(file){showFile(file);try{fileInput.files=e.dataTransfer.files}catch(_){}}});
+function loadSheetJS(){
+ if(window.XLSX)return Promise.resolve(window.XLSX);
+ return new Promise((resolve,reject)=>{
+  const urls=['https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js','https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'];
+  let index=0;
+  const next=()=>{if(index>=urls.length)return reject(new Error('کتابخانه خواندن Excel بارگذاری نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.'));const s=document.createElement('script');s.src=urls[index++];s.onload=()=>window.XLSX?resolve(window.XLSX):next();s.onerror=next;document.head.appendChild(s)};
+  next();
+ });
+}
+function cleanText(v){return String(v??'').replace(/\s+/g,' ').trim().slice(0,240);}
+function numberValue(v){if(typeof v==='number'&&Number.isFinite(v))return v;let s=String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g,'').trim();if(!s)return null;const pct=s.includes('%');s=s.replace(/%/g,'').replace(/[^\d.+-]/g,'');if(!s||!Number.isFinite(Number(s)))return null;return {value:Number(s),percent:pct};}
+function safeKey(s,i){return (cleanText(s)||'ستون '+(i+1)).slice(0,80);}
+function buildDashboard(wb,file){
+ const sheets=[];let totalRows=0;let totalCells=0;const metricCandidates=[];const chartCandidates=[];
+ wb.SheetNames.forEach(sheetName=>{
+  const ws=wb.Sheets[sheetName];if(!ws||!ws['!ref'])return;
+  const matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false,blankrows:false});
+  const rows=matrix.map(r=>Array.isArray(r)?r.map(cleanText):[]).filter(r=>r.some(v=>v!==''));
+  if(!rows.length)return;
+  let headerIndex=0,best=-1;
+  for(let i=0;i<Math.min(rows.length,18);i++){const filled=rows[i].filter(v=>v!=='').length;const textCount=rows[i].filter(v=>/[A-Za-z\u0600-\u06FF]/.test(v)).length;const score=filled*2+textCount;if(filled>=2&&score>best){best=score;headerIndex=i}}
+  const headerRow=rows[headerIndex]||[];
+  const width=Math.min(12,Math.max(...rows.map(r=>r.length),headerRow.length));
+  if(width<2)return;
+  const headers=Array.from({length:width},(_,i)=>safeKey(headerRow[i],i));
+  const seen={};headers.forEach((h,i)=>{const k=h.toLowerCase();seen[k]=(seen[k]||0)+1;if(seen[k]>1)headers[i]=h+' '+seen[k]});
+  const dataRows=rows.slice(headerIndex+1).filter(r=>r.some(v=>v!=='')).slice(0,500);
+  if(!dataRows.length)return;
+  totalRows+=dataRows.length;totalCells+=dataRows.length*width;
+  const objects=dataRows.map(row=>{const obj={};headers.forEach((h,i)=>{obj[h]=cleanText(row[i]??'')});return obj});
+  const table={title:sheetName,columns:headers.map(h=>({key:h,label:h})),rows:objects.slice(0,8)};
+  if(sheets.length<12)sheets.push(table);
+  headers.forEach((header,col)=>{
+   const h=header.toLowerCase();
+   if(!/(actual|واقعی|plan|برنامه|progress|پیشرفت|spi|cpi|cost|هزینه|budget|بودجه|weight|وزن|completion|تکمیل|earned|value|مقدار)/i.test(h))return;
+   const vals=dataRows.map(r=>({raw:r[col],parsed:numberValue(r[col])})).filter(x=>x.parsed!==null);
+   if(!vals.length)return;
+   const summaryRow=dataRows.findIndex(r=>/(total|overall|جمع کل|مجموع|کل پروژه|میانگین)/i.test(String(r[0]||'')));
+   let chosen;
+   if(summaryRow>=0&&numberValue(dataRows[summaryRow][col])!==null)chosen=numberValue(dataRows[summaryRow][col]);
+   else chosen=vals[vals.length-1].parsed;
+   metricCandidates.push({label:header,value:chosen.value,percent:chosen.percent||/%|درصد/i.test(header),sheet:sheetName,method:summaryRow>=0?'مقدار ردیف جمع/کل':'آخرین مقدار عددی ثبت‌شده'});
+  });
+  const numericCols=headers.map((h,i)=>({h,i,values:dataRows.map(r=>numberValue(r[i])).filter(x=>x!==null)})).filter(x=>x.values.length>=2);
+  if(numericCols.length&&chartCandidates.length<5){
+   const selected=numericCols[0];const labels=dataRows.map((r,i)=>cleanText(r[0])||('ردیف '+(i+1))).slice(0,8);
+   const values=dataRows.slice(0,8).map(r=>{const n=numberValue(r[selected.i]);return n?n.value:0});
+   if(values.some(v=>v!==0))chartCandidates.push({title:sheetName+' — '+selected.h,labels,series:[{name:selected.h,values}]});
+  }
+ });
+ if(!sheets.length)throw new Error('هیچ جدول دارای ردیف و ستون قابل پردازشی در فایل پیدا نشد.');
+ const uniqueMetrics=[];const used=new Set();
+ metricCandidates.forEach(m=>{const key=(m.label+'|'+m.sheet).toLowerCase();if(!used.has(key)&&uniqueMetrics.length<6){used.add(key);uniqueMetrics.push({label:m.label,value:(m.percent?m.value.toFixed(2)+'%':m.value.toLocaleString('fa-IR',{maximumFractionDigits:2})),unit:m.sheet+' · '+m.method})}});
+ const kpis=[
+  {label:'شیت‌های دارای داده',value:sheets.length,unit:'برگه پردازش‌شده'},
+  {label:'ردیف‌های داده',value:totalRows.toLocaleString('fa-IR'),unit:'ردیف غیرخالی'},
+  {label:'سلول‌های بررسی‌شده',value:totalCells.toLocaleString('fa-IR'),unit:'محدوده داده استخراج‌شده'},
+  ...uniqueMetrics
+ ].slice(0,8);
+ const notes=[
+  'نام فایل: '+file.name,
+  'حجم فایل: '+formatSize(file.size),
+  'برگه‌های شناسایی‌شده: '+wb.SheetNames.join('، '),
+  'پردازش در مرورگر انجام شد؛ فایل خام به سرور ارسال یا ذخیره نشده است.',
+  'شاخص‌های استخراج‌شده بر اساس مقادیر موجود در سلول‌ها هستند؛ فرمول‌های Excel در این مرحله مجدداً محاسبه نمی‌شوند.'
+ ];
+ return {schema_version:1,project_name:file.name.replace(/\.xlsx$/i,''),source_filename:file.name,generated_at:new Date().toISOString(),sheet_names:wb.SheetNames,kpis,charts:chartCandidates.slice(0,4),tables:sheets.slice(0,8),notes};
+}
+function renderPreview(data){
+ preview.innerHTML='';
+ const title=document.createElement('h2');title.className='section-heading';title.textContent='داشبورد نمونه پروژه';preview.append(title);
+ const sub=document.createElement('p');sub.className='preview-subtitle';sub.textContent='خروجی استخراج‌شده از فایل واقعی شما؛ اطلاعات خام در مرورگر باقی مانده است.';preview.append(sub);
+ const kpiGrid=document.createElement('div');kpiGrid.className='preview-kpis';
+ data.kpis.forEach(k=>{const card=document.createElement('div');card.className='preview-kpi';const l=document.createElement('span');l.textContent=k.label;const v=document.createElement('strong');v.textContent=k.value;const u=document.createElement('small');u.textContent=k.unit||'';card.append(l,v,u);kpiGrid.append(card)});preview.append(kpiGrid);
+ if(data.charts.length){const heading=document.createElement('h3');heading.className='preview-section-title';heading.textContent='تحلیل داده‌های عددی';preview.append(heading);const grid=document.createElement('div');grid.className='preview-charts';data.charts.forEach(ch=>{const panel=document.createElement('div');panel.className='preview-panel';const h=document.createElement('h4');h.textContent=ch.title;panel.append(h);const vals=ch.series[0].values;const max=Math.max(1,...vals.map(v=>Math.abs(v)));ch.labels.forEach((label,i)=>{const row=document.createElement('div');row.className='preview-bar-row';const name=document.createElement('span');name.textContent=label;const track=document.createElement('div');track.className='preview-bar-track';const fill=document.createElement('div');fill.className='preview-bar-fill';fill.style.width=Math.max(0,Math.min(100,Math.abs(vals[i])/max*100))+'%';track.append(fill);const value=document.createElement('b');value.textContent=vals[i].toLocaleString('fa-IR');row.append(name,track,value);panel.append(row)});grid.append(panel)});preview.append(grid)}
+ const th=document.createElement('h3');th.className='preview-section-title';th.textContent='جداول استخراج‌شده از فایل';preview.append(th);
+ data.tables.forEach(t=>{const panel=document.createElement('div');panel.className='preview-panel preview-table-panel';const h=document.createElement('h4');h.textContent=t.title;panel.append(h);const wrap=document.createElement('div');wrap.className='preview-table-wrap';const table=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');t.columns.forEach(col=>{const cell=document.createElement('th');cell.textContent=col.label;tr.append(cell)});thead.append(tr);table.append(thead);const tbody=document.createElement('tbody');t.rows.forEach(row=>{const tr=document.createElement('tr');t.columns.forEach(col=>{const td=document.createElement('td');td.textContent=row[col.key]||'—';tr.append(td)});tbody.append(tr)});table.append(tbody);wrap.append(table);panel.append(wrap);preview.append(panel)});
+ const notes=document.createElement('div');notes.className='preview-note';notes.textContent=data.notes.join('  |  ');preview.append(notes);
+ preview.hidden=false;savePanel.hidden=false;document.getElementById('savedDashboardTitle').value=data.project_name+' — داشبورد پروژه';pendingDashboardResult=data;
+ window.dispatchEvent(new CustomEvent('ramon-dashboard-ready',{detail:{dashboard:data,title:document.getElementById('savedDashboardTitle').value,project_name:data.project_name}}));
+}
+generateButton.addEventListener('click',async()=>{
+ if(!selectedWorkbookFile)return;
+ generateButton.disabled=true;statusMessage('در حال خواندن و تحلیل شیت‌های فایل Excel…');
+ try{
+  const lib=await loadSheetJS();
+  const buffer=await selectedWorkbookFile.arrayBuffer();
+  const wb=lib.read(buffer,{type:'array',cellDates:false,cellFormula:false,cellNF:false,cellText:true});
+  if(!wb.SheetNames||!wb.SheetNames.length)throw new Error('فایل Excel فاقد شیت قابل خواندن است.');
+  const result=buildDashboard(wb,selectedWorkbookFile);
+  generatedDashboard=result;renderPreview(result);
+  statusMessage('داشبورد نمونه با موفقیت از اطلاعات فایل ساخته شد. برای نگهداری در حساب کاربری، دکمه ذخیره را بزنید.');
+  preview.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(error){statusMessage(error.message||'پردازش فایل ناموفق بود.',true)}
+ finally{generateButton.disabled=false}
+});
 let pendingDashboardResult = null;
 const savePanel = document.getElementById('dashboardSavePanel');
 const saveButton = document.getElementById('saveDashboardButton');
