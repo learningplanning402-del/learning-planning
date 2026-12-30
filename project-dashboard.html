@@ -237,13 +237,13 @@ function statusMessage(message,isError=false){generationStatus.textContent=messa
 function showFile(file){
  if(!file)return;
  selectedWorkbookFile=file;generatedDashboard=null;savePanel.hidden=true;preview.hidden=true;
- const ok=/\.xlsx$/i.test(file.name)&&file.size<=25*1024*1024;
+ const ok=/\.xlsx$/i.test(file.name);
  document.getElementById('fileName').textContent=file.name;
  document.getElementById('fileSize').textContent=formatSize(file.size);
- document.getElementById('fileState').textContent=ok?'فایل انتخاب شد؛ آماده پردازش':'فرمت یا حجم فایل قابل قبول نیست (حداکثر ۲۵ مگابایت)';
+ document.getElementById('fileState').textContent=ok?'فایل انتخاب شد؛ آماده پردازش':'فرمت فایل قابل قبول نیست؛ فقط فایل XLSX انتخاب کنید';
  document.getElementById('fileState').style.color=ok?'#a6e3c4':'#ffb1b1';
  fileResult.classList.add('show');generateButton.disabled=!ok;
- statusMessage(ok?'فایل فقط در مرورگر شما پردازش می‌شود و به سرور ارسال نخواهد شد.':'لطفاً یک فایل XLSX حداکثر ۲۵ مگابایتی انتخاب کنید.',!ok);
+ statusMessage(ok?'فایل بدون سقف ثابت تعیین‌شده توسط سایت، در مرورگر شما پردازش می‌شود و به سرور ارسال نخواهد شد؛ توان دستگاه و مرورگر محدودیت عملی ایجاد می‌کند.':'لطفاً یک فایل با فرمت XLSX انتخاب کنید. حجم قابل پردازش به حافظه و توان مرورگر و دستگاه شما بستگی دارد.',!ok);
 }
 document.getElementById('chooseFile').addEventListener('click',e=>{e.stopPropagation();fileInput.click()});
 uploadZone.addEventListener('click',e=>{if(e.target.id!=='chooseFile')fileInput.click()});
